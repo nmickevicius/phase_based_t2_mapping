@@ -110,7 +110,7 @@ Since $|Q|=|P|E_2$,
     \eta = \frac{2 \det G}{||G||_F^2} = \frac{1 - E_2^2}{1 + E_2^2} = \tanh \frac{TR}{T_2},
     \qquad \hat{T_2} = \frac{TR}{\mathrm{atanh\ } \eta}.
 \end{equation}
-Thus, this problem reduces to solving for the elements of $G$. As derived in the Appendix, he elements of $G$ can be estimated by solving the system $D\mathbf{g}=0$. 
+Thus, this problem reduces to solving for the elements of $G$. As derived in the Appendix, the elements of $G$ can be estimated by solving the system $D\mathbf{g}=0$. 
 \begin{equation}\label{eq:Dg}
     D\mathbf{g} = \begin{bmatrix}
         -\sin\beta_1 \cos\frac{\phi_1}{2} & -\sin\beta_1 \sin\frac{\phi_1}{2} & \cos\beta_1 \cos\frac{\phi_1}{2} & \cos\beta_1 \sin\frac{\phi_1}{2} \\
@@ -139,7 +139,14 @@ The phase difference between these two signals is given by $\Delta = \arg \left(
 \begin{equation}
   T_2 = \frac{TR}{\mathrm{asinh}\left(\cos\theta \cot \Delta\right)}
 \end{equation} 
-Thus, as long as the off-resonance phase accumulated per TR $\theta$ is known, $T_2$ can be estimated. However, when $\cos\theta=0$, the phase difference is zero at every $T_2$ value, and $T_2$ can not be estimated in these voxels. 
+While this estimator is remarkably simple, it loses sensitivity to $T_2$ as $\cos\theta$ approaches zero. The phase difference $\Delta$ becomes less responsive to changes in $T_2$, making the estimate more sensitive to phase noise (Figure \ref{fig:dual_pc_sensitivity}) At $\cos\theta=0$, $\Delta$ is identically zero for all finite $T_2$, so even exact knowledge of $\theta$ does not allow $T_2$ to be recovered from the phase difference. The general method above avoids this by using at least three distinct phase cycles.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.75\linewidth]{figures/figure_dual_pc_sensitivity.png}
+    \caption{Relative standard deviation of estimated $T_2$ times as a function of off-resonance and nominal $T_2$ time, which are both relative to the selected TR, given a 0.5$^\circ$ phase noise. Note the dramatic increase in instability at $\Delta f = \pm 1/ (4\cdot TR)$} corresponding to an off resonance phase $\theta$ where $\cos\theta=0$. 
+    \label{fig:dual_pc_sensitivity}
+\end{figure}
 
 \section{Methods} 
 
