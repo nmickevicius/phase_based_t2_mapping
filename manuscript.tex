@@ -1,0 +1,102 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath}
+\usepackage{geometry}
+\usepackage{chngcntr}
+\usepackage{graphicx}
+\usepackage{authblk}
+\usepackage{caption}
+ \usepackage{lineno}
+ \usepackage{blindtext}
+ \usepackage{xcolor}
+ \usepackage[T1]{fontenc}     % proper output encoding
+\usepackage{lmodern}         % Latin Modern (clean Computer Modern)
+\usepackage[final]{microtype}% nicer spacing; does not thicken
+\usepackage{booktabs}
+% \usepackage[
+%   backend=biber,
+%   style=ieee,            % IEEE bibliography formatting
+%   citestyle=numeric-comp,% <- compress [1],[2],[3],[4] -> [1]–[4]
+%   sorting=none,
+%   sortcites=true,
+%   doi=true, url=false, eprint=false, isbn=false
+% ]{biblatex}
+% \addbibresource{references.bib}
+% \AtEveryBibitem{\clearfield{note}} 
+
+\newcommand{\absdiv}[1]{%
+  \par\addvspace{.5\baselineskip}% adjust to suit
+  \noindent\textbf{#1}\quad\ignorespaces
+}
+
+\geometry{margin=1.25in}
+\captionsetup{width=5in}
+
+\title{Analytical phase-based $T_2$ mapping with phase-cycled balanced SSFP}
+% \title{Slice profile-insensitive phase-only 2D $T_2$ mapping with phase-cycled balanced SSFP}
+
+\author[1]{Nikolai J. Mickevicius}
+\author[2]{Kyle A. Johnson}
+\author[1]{Tyler Gallun}
+\author[1]{Jason W. Sidabras}
+
+\affil[1]{Department of Biophysics, Medical College of Wisconsin, Milwaukee, WI}
+\affil[1]{Department of Radiology, University of Wisconsin-Madison, Madison, WI}
+
+\date{}
+
+\begin{document}
+\linenumbers
+
+\maketitle
+
+\begin{abstract}
+
+    \noindent \textbf{Purpose:} 
+    
+    \noindent \textbf{Theory and Methods:} 
+    
+    \noindent \textbf{Results:}
+    
+    \noindent \textbf{Conclusion:}
+    
+\end{abstract}
+
+\section{Introduction}
+
+\section{Theory} 
+
+\subsection{Signal model and phase}
+
+The signal for a phase-cycled bSSFP measurement $j$ with RF phase cycling increment $\phi_j$ is given by
+\begin{equation}\label{eq:bssfp_Pq}
+    s_j = P \frac{1 - E_2 e^{i\left(\theta - \phi_j\right)}}{1 - q \cos\left(\theta - \phi_j\right)},
+\end{equation}
+with
+\begin{align}
+    P &= K M_0 e^{-TE/T_2}e^{i\varphi}\frac{(1-E_1)\sin\alpha}{1 - E_1 \cos\alpha - E_2^2(E_1 - \cos\alpha)} \nonumber \\ 
+    q &= \frac{E_2(1-E_1)(1+\cos\alpha)}{1 - E_1\cos\alpha - E_2^2(E_1 - \cos\alpha)}.
+\end{align}
+
+Here, $E_1=e^{-TR/T_1}$, $E_2=e^{-TR/T_2}$, $M_0$ is the equilibrium magnetization, $\alpha$ is the flip angle, $\theta$ is the off-resonance phase accumulated per TR, $K$ is a magnitude scaling factor, and $\varphi$ includes echo time-dependent and background phase. $P$ is a complex-valued parameter that incorporates equilibrium magnetization, receiver coil sensitivity, relaxation time dependence, flip angle, and background phase. $q$ is a real-valued parameter dependent on relaxation times and flip angle. Let $y_j = s_j + \xi_j$ be the reconstructed complex measurements with complex noise $\xi_j$. Since the denominator is real, the phase of the measured signal is determined entirely by the numerator. 
+
+\subsection{General phase-based $T_2$ estimation}
+
+\section{Methods} 
+
+\section{Results} 
+
+\section{Discussion} 
+
+\clearpage 
+\section*{Appendix}
+\setcounter{equation}{0}
+\setcounter{section}{1}
+\setcounter{subsection}{0}
+\renewcommand{\theequation}{A\arabic{equation}}
+\renewcommand{\thesection}{S\arabic{section}}
+
+\begin{equation}
+A^2 + B^2 = C^2
+\end{equation} 
+
+\end{document}
