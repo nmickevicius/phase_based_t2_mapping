@@ -12,16 +12,16 @@
 \usepackage{lmodern}         % Latin Modern (clean Computer Modern)
 \usepackage[final]{microtype}% nicer spacing; does not thicken
 \usepackage{booktabs}
-% \usepackage[
-%   backend=biber,
-%   style=ieee,            % IEEE bibliography formatting
-%   citestyle=numeric-comp,% <- compress [1],[2],[3],[4] -> [1]–[4]
-%   sorting=none,
-%   sortcites=true,
-%   doi=true, url=false, eprint=false, isbn=false
-% ]{biblatex}
-% \addbibresource{references.bib}
-% \AtEveryBibitem{\clearfield{note}} 
+\usepackage[
+  backend=biber,
+  style=ieee,            % IEEE bibliography formatting
+  citestyle=numeric-comp,% <- compress [1],[2],[3],[4] -> [1]–[4]
+  sorting=none,
+  sortcites=true,
+  doi=true, url=false, eprint=false, isbn=false
+]{biblatex}
+\addbibresource{references.bib}
+\AtEveryBibitem{\clearfield{note}} 
 
 \newcommand{\absdiv}[1]{%
   \par\addvspace{.5\baselineskip}% adjust to suit
@@ -63,9 +63,17 @@
 
 \section{Introduction}
 
+Quantitative magnetic resonance imaging (qMRI) enables the objective characterization of tissue properties in vivo and is increasingly used for the detection of disease and monitoring of response to treatment. Reducing acquisition times remains a central goal in qMRI since the scans are inherently longer than their qualitative counterparts, and minimizing exam times also improve patient comfort and the likelihood of patient motion corrupting the measurements. Unfortunately, rapid parameter mapping methods are generally more sensitive to confounding factors such as transmit field ($B_1^+$) inhomogeneities, imperfect slice profiles, magnetization transfer, and off-resonance. Radiofrequency (RF) phase-cycled balanced steady-state free precession (pc-bSSFP) has emerged as a promising approach for rapid transverse relaxation time ($T_2$) mapping owing to its high signal-to-noise ratio (SNR) per unit time and its high sensitivity to relaxation times. 
+
+Under ideal conditions, the pc-bSSFP signal traces an ellipse in the complex plane whose geometry encodes tissue relaxation parameters. Methods for extracting these parameters include nonlinear signal fitting, direct geometric ellipse fitting, configuration mode analysis, and data-driven estimation. These methods differ in how they use the measured signal and in how many RF phase cycling increments they require. For example, a full ellipse fit requires at least six increments, whereas some methods require a theoretical minimum of only three. 
+
+Unlike methods that jointly estimate $T_1$ and $T_2$ from the complex pc-bSSFP signal, a phase-only approach can target $T_2$ without estimating $T_1$. Previous work has shown that the pc-bSSFP signal phase is largely insensitive to variations in flip angle and $T_1$. This insensitivity motivates using signal phase to derive analytical $T_2$ estimators that are less sensitive to the intravoxel flip-angle variations caused by imperfect slice profiles and may require fewer RF phase cycling increments than a full signal model fit.
+
+The purpose of this study is to develop analytical methods for $T_2$ mapping based exclusively on the phase of the pc-bSSFP signal. A general phase-based estimator is derived for acquisitions with three or more RF phase cycling increments, along with a closed-form $T_2$ estimator requiring only two phase increments when off-resonance is known. 
+
 \section{Theory} 
 
-\subsection{Signal model and phase}
+\subsection{Signal model and phase}\label{sec:signal}
 
 The signal for a phase-cycled bSSFP measurement $j$ with RF phase cycling increment $\phi_j$ is given by
 \begin{equation}\label{eq:bssfp_Pq}
@@ -121,7 +129,7 @@ Thus, this problem reduces to solving for the elements of $G$. As derived in the
         G_{11} \\ G_{12} \\ G_{21} \\ G_{22}
     \end{bmatrix} = 0.
 \end{equation}
-An approximate solution is obtained by minimizing $||D\mathbf{g}||_2^2$ subject to $||\mathbf{g}||_2=1$ to exclude the trivial solution. Using the singular value decomposition (SVD) of $D$, the solution is given by the right singular vector associated with the smallest singular value as this is the direction that $D$ maps closest to zero. The resulting estimate of $\mathbf{g}$ is reshaped into the matrix $G$, from which $\eta$ and subsequently $T_2$ are calculated. 
+Here, $\beta_j$ is the measured phase plus half of the RF phase increment (i.e., $\beta_j=\arg z_j$). An approximate solution is obtained by minimizing $||D\mathbf{g}||_2^2$ subject to $||\mathbf{g}||_2=1$ to exclude the trivial solution. Using the singular value decomposition (SVD) of $D$, the solution is given by the right singular vector associated with the smallest singular value as this is the direction that $D$ maps closest to zero. The resulting estimate of $\mathbf{g}$ is reshaped into the matrix $G$, from which $\eta$ and subsequently $T_2$ are calculated. 
 
 In the absence of noise, $D$ has rank three for at least three distinct RF phase cycling increments. Consequently, $G$ can be uniquely determined up to a common multiplicative scale factor. Since $\eta$ is invariant to this scaling, a minimum of three phase-cycled acquisitions is theoretically sufficient for $T_2$ estimation. Additional phase cycles provide constraints that can improve estimation robustness in the presence of noise. 
 
@@ -135,7 +143,7 @@ The general approach above for phase-based $T_2$ mapping with pc-bSSFP is flexib
          = P\frac{1-iE_2e^{i\theta}}{1+q\sin\theta}.
     \label{eq:dual_signals}
 \end{align}
-The phase difference between these two signals is given by $\Delta = \arg \left( s_+ s_-^* \right)$. With known off-resonance accumulation per TR, the expression below can be used to estimate $T_2$, as derived in the Appendix.
+The phase difference between these two signals is given by $\Delta = \arg ( s_+ s_-^* )$. With known off-resonance accumulation per TR, the expression below can be used to estimate $T_2$, as derived in the Appendix.
 \begin{equation}
   T_2 = \frac{TR}{\mathrm{asinh}\left(\cos\theta \cot \Delta\right)}
 \end{equation} 
@@ -144,15 +152,71 @@ While this estimator is remarkably simple, it loses sensitivity to $T_2$ as $\co
 \begin{figure}[h]
     \centering
     \includegraphics[width=0.75\linewidth]{figures/figure_dual_pc_sensitivity.png}
-    \caption{Relative standard deviation of estimated $T_2$ times as a function of off-resonance and nominal $T_2$ time, which are both relative to the selected TR, given a 0.5$^\circ$ phase noise. Note the dramatic increase in instability at $\Delta f = \pm 1/ (4\cdot TR)$} corresponding to an off resonance phase $\theta$ where $\cos\theta=0$. 
+    \caption{Relative standard deviation of estimated $T_2$ times as a function of off-resonance and nominal $T_2$ time, which are both relative to the selected TR, given a 0.5$^\circ$ phase noise. Note the dramatic increase in instability at $\Delta f = \pm 1/ (4\cdot TR)$ corresponding to an off resonance phase $\theta$ where $\cos\theta=0$. }
     \label{fig:dual_pc_sensitivity}
 \end{figure}
+
+\subsection{Using phase to circumvent slice profile effects}
+
+For each phase cycle $j$, the 2D pc-bSSFP signal in a pixel is the integral of the local complex signal over the excited slice. Assume that only the flip angle $\alpha(z)$ varies through the slice and that $0\leq\alpha(z)\leq\pi$. Using the signal model in Equation~\eqref{eq:bssfp_Pq}, these assumptions give $P(z)=e^{i\varphi}|P(z)|$ with a common phase $\varphi$. The slice-integrated signal can therefore be written as
+\begin{equation}
+  s_j^{2D} = e^{i\varphi}\left[1-E_2e^{i(\theta-\phi_j)}\right]
+  \underbrace{\int_{z}
+    \frac{|P(z)|}{1-q(z)\cos(\theta-\phi_j)}\,\mathrm{d}z}_{I_j}.
+\end{equation}
+If the slice produces a nonzero signal, $I_j$ is positive, so the integrated signal has the same phase as every nonzero local signal for that phase cycle. However, $I_j$ can vary across phase cycles, changing the signal magnitudes by different amounts and distorting the elliptical trajectory. This is illustrated in Figure~\ref{fig:slice_profiles} with two excitation time-bandwidth products (TBPs). Slice integration changes the magnitudes while preserving the phase at each phase cycle.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\linewidth]{figures/figure_distorted_ellipse_slice_profile.png}
+    \caption{Preservation of phase-cycled bSSFP signal phase in the presence of imperfect slice profiles. (a,d) 2-ms Hanning-windowed sinc excitation pulses with time-bandwidth products (TBPs) of 4 and 8, respectively. (b,e) Corresponding simulated flip angle profiles. (c,f) Complex steady-state signal responses at the slice center (circles) and integrated across the slice (diamonds), with color indicating the RF phase cycling increment. Although slice integration distorts the elliptical signal response, corresponding points remain aligned along radial lines extending from the origin, demonstrating preservation of signal phase. Increasing TBP reduces, but does not eliminate, distortions of the ellipitcal signal response. }
+    \label{fig:slice_profiles}
+\end{figure}
+
+\subsection{Insensitivity to magnetization transfer} 
+
+In the presence of magnetization transfer (MT), the bSSFP signal for a two-pool system retains the same general functional form as that of a single-pool system\cite{gloor2010nonbalanced,mickevicius2026generalized}. Using the notation of reference \cite{mickevicius2026generalized}:
+\begin{equation}
+    s_j^{\mathrm{MT}} =
+    K e^{-TE/T_{2,f}} e^{i\varphi}
+    \frac{A(1-E_{2,f}e^{i(\theta-\phi_j)})}
+    {B\cos(\theta-\phi_j)+C},
+\end{equation}
+where $E_{2,f}=e^{-TR/T_{2,f}}$, $T_{2,f}$ is the transverse relaxation time of the free pool, and $A$, $B$, and $C$ are real-valued coefficients incorporating the effects of longitudinal magnetization exchange and RF saturation of the restricted pool\cite{mickevicius2026generalized}. By absorbing these coefficients into $P$ and $q$,
+\begin{equation}
+    P = K e^{-TE/T_{2,f}} e^{i\varphi}\frac{A}{C},
+    \qquad q = -\frac{B}{C},
+\end{equation}
+the signal expression reduces to Equation \ref{eq:bssfp_Pq}. Consequently, MT effects to not alter the phase evolution of the pc-bSSFP signal across phase cycles, and the proposed phase-based estimation recovers free-pool $T_{2,f}$ independently of the MT parameters under the assumptions of this two-pool signal model. 
 
 \section{Methods} 
 
 \section{Results} 
 
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\linewidth]{figures/figure_phase_correction_scatter_tbp.png}
+    \caption{Demonstration of worsening pc-bSSFP ellipse distortion with decreasing time-bandwidth product (TBP) value and impact of the per-batch phase drift correction on phase-based $T_2$ maps. The limits on the colormap for the these displayed $T_2$ maps were chosen to emphasize the pre-correction intra-vial $T_2$ variations rather than to show the full $T_2$ range of the phantom. }
+    \label{fig:phase_correction_tbp_scatter}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\linewidth]{figures/figure_N2_phase_based_2D.png}
+    \caption{2D pc-bSSFP $T_2$ mapping with $N=2$. Comparison of the general phase-based $T_2$ mapping with $N=4$ and $N=8$ with the analytical dual phase-cycled ($N=2$) method both with and without an off-resonance phase correction.}
+    \label{fig:dual_pc_2d}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\linewidth]{figures/figure_N2_phase_based_3D.png}
+    \caption{3D pc-bSSFP $T_2$ mapping with $N=2$. Comparison of the general phase-based $T_2$ mapping with $N=4$ and $N=16$ with the analytical dual phase-cycled ($N=2$) method both with and without an off-resonance phase correction. }
+    \label{fig:dual_pc_3d}
+\end{figure}
+
 \section{Discussion} 
+
+\printbibliography
 
 \clearpage 
 \section*{Appendix}
