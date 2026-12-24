@@ -147,7 +147,7 @@ The phase difference between these two signals is given by $\Delta = \arg ( s_+ 
 \begin{equation}
   T_2 = \frac{TR}{\mathrm{asinh}\left(\cos\theta \cot \Delta\right)}
 \end{equation} 
-While this estimator is remarkably simple, it loses sensitivity to $T_2$ as $\cos\theta$ approaches zero. The phase difference $\Delta$ becomes less responsive to changes in $T_2$, making the estimate more sensitive to phase noise (Figure \ref{fig:dual_pc_sensitivity}) At $\cos\theta=0$, $\Delta$ is identically zero for all finite $T_2$, so even exact knowledge of $\theta$ does not allow $T_2$ to be recovered from the phase difference. The general method above avoids this by using at least three distinct phase cycles.
+While this estimator is remarkably simple, it loses sensitivity to $T_2$ as $\cos\theta$ approaches zero. The phase difference $\Delta$ becomes less responsive to changes in $T_2$, making the estimate more sensitive to phase noise (Figure \ref{fig:dual_pc_sensitivity}). At $\cos\theta=0$, $\Delta$ is zero for all finite $T_2$, so even exact knowledge of $\theta$ does not allow $T_2$ to be recovered from the phase difference. The general method above avoids this by using at least three distinct phase cycles.
 
 \begin{figure}[h]
     \centering
@@ -191,7 +191,30 @@ the signal expression reduces to Equation \ref{eq:bssfp_Pq}. Consequently, MT ef
 
 \section{Methods} 
 
+\subsection{Implementation details}
+
+In practice, a two-step weighted SVD approach is employed to improve the robustness of the phase-based $T_2$ estimation. Let $G_0$ denote the initial estimate of $G$ obtained by the unweighted SVD described above. A vector of weights is constructed from the estimated squared magnitudes of the modulated signal numerator at each phase cycle:
+\begin{equation}
+    h_j = ||G_0 v_j||^2, \qquad 
+    \Bar{h} = \frac{1}{N}\sum_j h_j, \qquad 
+    w_j = \sqrt{\max{\left(h_j, \frac{\Bar{h}}{k}\right)}}, \qquad 
+    \mathbf{w} = [w_1, w_2, \dots w_N]^T
+\end{equation}
+The right singular vector of $\mathrm{diag}(\mathbf{w})D$ associated with its smallest singular value is then reshaped to obtain the final estimate of $G$, from which $T_2$ is calculated. This weighting scheme reduces the contribution of phase measurements near bSSFP signal nulls, where phase estimates are particularly susceptible to noise, while imposing a lower bound on the weights to prevent excessive down-weighting. The weighting parameter $k$ was empirically chosen to be 10 and held fixed throughout all analyses.
+
+\subsection{Data collection}
+
+Two-dimensional pc-bSSFP data were acquired for time-bandwidth products of 2, 4, and 8 in a quantitative imaging phantom (Model 137, CaliberMRI, Boulder, CO) on a 3T system (Signa Premier, GE HealthCare, Waukesha, WI). The data were collected in four batches of eight evenly spaced phase cycles for a total of 32 phase cycles.  Parameters included a matrix size of 128$\times$128, flip angle of 20$^\circ$, TR of 7.26 ms, slice thickness of 4 mm, readout bandwidth of 488 Hz/pixel, 1000 TRs to establish a steady-state per phase cycle, and a GRAPPA acceleration factor of two with 32 autocalibration lines.  
+
+Three-dimensional pc-bSSFP data were also acquired in a custom-built NiCl$_2$- and MnCl$_2$-doped water quantitative imaging phantom with $T_2$ values designed to be in the range of 50 to 125 ms. The 3D pc-bSSFP data were collected with a spiral projection imaging (SPI) k-space trajectory. Parameters included a matrix size of 128$\times$128$\times$128, a WHIRLED PEAS spiral arm requiring 128 interleaves to sample at the Nyquist rate, a readout FOV of 280 mm in all directions, a flip angle of 15$^\circ$, TR of 7.64 ms, 16 equally spaced RF phase cycling increments, a 200 $\mu$s hard pulse for excitation, and a 4 $\mu$s readout dwell time. 
+
+\subsection{Data analysis}
+
+The images were first processed to remove Gibbs ringing based on sub-voxel shifts. Global drifts in phase (e.g., from center frequency drift) were then corrected between batches by defining $a = G_{11} + i G_{21}=P(1-Q)$ and $b = G_{12} + i G_{22}=iP(1+Q)$ and noting that $Q$ can be calculated as $Q=-(a + ib)/(a - ib)$ whose phase is given by $\arg Q = \theta + \Delta \theta$. A mean $\Delta \theta$ was then estimated by a phase difference between the current batch of phase cycles and the first batch. This phase was subtracted from the respective batch. Note that within each batch of eight phase cycles, it was assumed that there was no phase drift present. The proposed phase-based $T_2$ estimation was compared with seven other pc-bSSFP fitting methods: a configuration state method MIRACLE, PLANET ellipse fitting, constrained ellipse fitting (CELF), a linearized signal model followed by nonlinear refinement (LORE-GN), the algebraic method ORACLE with explicit modeling of pc-bSSFP signal aliasing at low $N$, the robust $T_2$ method of Bieri et al. solved with variable projection (VARPRO), and inference of a neural network trained on simulated data (SVNN). $T_2$ maps were generated from each individual batch of eight phase cycles as well as for 16 and all 32 phase cycles. The estimated $T_2$ times within each vial of the phantom were compared with the calibrated vendor-provided values at 21$^\circ$C. As the expected sensitivity to $T_2$ with any of these techniques decreases as $T_2$ becomes much larger than the TR, the analysis was restricted to phantom vials with a TR below 400 ms. 
+
 \section{Results} 
+
+Figure \ref{fig:phase_correction_tbp_scatter} shows measured complex-plane scatter plots in the same voxel for each of the acquired TBP values. With decreasing TBP values, the measured data are further distorted from their ideal elliptical shape. Using the first batch of eight phase cycles as a reference, each subsequent batch of eight phase cycles were phase-aligned as described above. The impact of the phase correction can be seen in the both the scatter plots and the phase-based $T_2$ maps. In the scatter plots, the outline of the distorted ellipse is less jagged after the correction. The impact of this correction is also seen in the $T_2$ maps, which, after correction, exhibit lower intra-vial variations in $T_2$.
 
 \begin{figure}[h]
     \centering
