@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "title": "Figure 2 — Slice-profile distortion",
+  "goal": "Regenerate the manuscript's six panels comparing TBP 4 and 8.",
+  "method": "Redraw the RF waveforms, signed flip profiles and complex responses from two archived finite-RF Bloch simulations; no new simulation is run.",
+  "script": "research/scripts/distorted_ellipse_slice_profile.py",
+  "inputs": [
+    {"name": "tbp4", "resource": "pc-bssfp-2d-phantom", "path": "rf_slice_profile/combined/tbp4.npz"},
+    {"name": "tbp8", "resource": "pc-bssfp-2d-phantom", "path": "rf_slice_profile/combined/tbp8.npz"},
+    {"name": "simulation-provenance", "resource": "pc-bssfp-2d-phantom", "path": "rf_slice_profile/combined/provenance.json"}
+  ],
+  "outputs": [
+    {"path": "figure_distorted_ellipse_slice_profile.png", "title": "Slice-profile distortion (PNG)", "kind": "figure", "widthInches": 20, "heightInches": 12.5},
+    {"path": "figure_distorted_ellipse_slice_profile.pdf", "title": "Slice-profile distortion (PDF)", "kind": "figure", "widthInches": 20, "heightInches": 12.5},
+    {"path": "simulated_complex_points.csv", "title": "Simulated center and integral by RF phase", "kind": "table"},
+    {"path": "provenance.json", "title": "Simulation archive provenance", "kind": "file"}
+  ],
+  "timeoutSeconds": 300
+}

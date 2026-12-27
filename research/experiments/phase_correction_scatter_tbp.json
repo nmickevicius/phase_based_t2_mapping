@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "title": "Figure 3 — Batch phase-drift correction",
+  "goal": "Regenerate the scatter-only correction example and its T2 maps for TBP 8, 4, and 2.",
+  "method": "Use the archived measured complex points, batch labels, raw and corrected T2 maps and selected-voxel metadata. No fits or raw HDF5 reconstruction are repeated.",
+  "script": "research/scripts/phase_correction_scatter_tbp.py",
+  "inputs": [
+    {"name": "panels", "resource": "pc-bssfp-2d-phantom", "path": "exploratory_phase_only_drift/batch_size_comparison/voxel_examples/figure_data.npz"},
+    {"name": "voxels", "resource": "pc-bssfp-2d-phantom", "path": "exploratory_phase_only_drift/batch_size_comparison/voxel_examples/examples.json"}
+  ],
+  "outputs": [
+    {"path": "figure_phase_correction_scatter_tbp.png", "title": "Batch phase-drift correction (PNG)", "kind": "figure", "widthInches": 24, "heightInches": 9.3},
+    {"path": "figure_phase_correction_scatter_tbp.pdf", "title": "Batch phase-drift correction (PDF)", "kind": "figure", "widthInches": 24, "heightInches": 9.3},
+    {"path": "selected_voxel.csv", "title": "Selected-voxel T2 by TBP and correction status", "kind": "table"},
+    {"path": "provenance.json", "title": "Measured input hashes and display settings", "kind": "file"}
+  ],
+  "timeoutSeconds": 300
+}

@@ -1,0 +1,225 @@
+{
+  "version": 1,
+  "title": "Batch-resolved phantom T2 fitting comparison",
+  "goal": "Refit all four batches independently at N=8 and a fixed N=4 subset per batch for every TBP.",
+  "method": "Start at measured post-GRAPPA coil images; recompute preprocessing, ROIs and applicable T2 maps. Compare paired vial-level errors against the 21 C workbook values. Display all batches in scatter plots and select a single illustrative N=8 batch across TBPs for maps.",
+  "script": "research/scripts/render_batch_fit.py",
+  "inputs": [
+    {
+      "name": "fits"
+    },
+    {
+      "name": "metadata"
+    }
+  ],
+  "reproduction": {
+    "script": "research/scripts/calculate_batch_fit.py",
+    "sources": [
+      "research/scripts/calculate_batch_fit.py",
+      "research/scripts/calculate_n2_phase_based_2d.py",
+      "research/scripts/n2_figure4_vendor.py",
+      "research/vendor/__init__.py",
+      "research/vendor/config.py",
+      "research/vendor/dual.py",
+      "research/vendor/gibbs.py",
+      "research/vendor/numerics.py",
+      "research/vendor/phantom_reference.py",
+      "research/vendor/phantom_roi.py",
+      "research/vendor/phase.py",
+      "research/vendor/phase_drift.py",
+      "research/vendor/scan.py",
+      "research/vendor/batchfit/__init__.py",
+      "research/vendor/batchfit/_initialization.py",
+      "research/vendor/batchfit/_numerics.py",
+      "research/vendor/batchfit/_optimization.py",
+      "research/vendor/batchfit/config.py",
+      "research/vendor/batchfit/configurations.py",
+      "research/vendor/batchfit/maps.py",
+      "research/vendor/batchfit/methods/__init__.py",
+      "research/vendor/batchfit/methods/celf.py",
+      "research/vendor/batchfit/methods/lore_gn.py",
+      "research/vendor/batchfit/methods/miracle.py",
+      "research/vendor/batchfit/methods/oracle.py",
+      "research/vendor/batchfit/methods/phase.py",
+      "research/vendor/batchfit/methods/planet.py",
+      "research/vendor/batchfit/methods/svnn.py",
+      "research/vendor/batchfit/methods/varpro.py",
+      "research/vendor/batchfit/signal.py"
+    ],
+    "inputs": [
+      {
+        "name": "observations",
+        "resource": "data-20261218-bssfp",
+        "path": "reconstruction.h5",
+        "role": "raw"
+      },
+      {
+        "name": "manufacturer-workbook",
+        "resource": "pc-bssfp-2d-phantom",
+        "path": "inputs/reference_measurements_137-0071.xlsx",
+        "role": "reference"
+      },
+      {
+        "name": "model-n4",
+        "resource": "pc-bssfp-2d-phantom",
+        "path": "results/measured_2d_20261218/models/svnn_n4.pt",
+        "role": "reference"
+      },
+      {
+        "name": "model-n8",
+        "resource": "pc-bssfp-2d-phantom",
+        "path": "results/measured_2d_20261218/models/svnn_n8.pt",
+        "role": "reference"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "fits",
+        "path": "batch_fits.npz"
+      },
+      {
+        "name": "metadata",
+        "path": "batch_metadata.json"
+      }
+    ]
+  },
+  "outputs": [
+    {
+      "path": "scatter_batch1_n8_all_tbp_linear.png",
+      "title": "Batch 1: N=8 vial scatter across TBPs (PNG)",
+      "kind": "figure",
+      "widthInches": 18,
+      "heightInches": 10.5
+    },
+    {
+      "path": "scatter_batch1_n8_all_tbp_linear.pdf",
+      "title": "Batch 1: N=8 vial scatter across TBPs (PDF)",
+      "kind": "figure",
+      "widthInches": 18,
+      "heightInches": 10.5
+    },
+    {
+      "path": "scatter_batch2_n8_all_tbp_linear.png",
+      "title": "Batch 2: N=8 vial scatter across TBPs (PNG)",
+      "kind": "figure",
+      "widthInches": 18,
+      "heightInches": 10.5
+    },
+    {
+      "path": "scatter_batch2_n8_all_tbp_linear.pdf",
+      "title": "Batch 2: N=8 vial scatter across TBPs (PDF)",
+      "kind": "figure",
+      "widthInches": 18,
+      "heightInches": 10.5
+    },
+    {
+      "path": "scatter_batch3_n8_all_tbp_linear.png",
+      "title": "Batch 3: N=8 vial scatter across TBPs (PNG)",
+      "kind": "figure",
+      "widthInches": 18,
+      "heightInches": 10.5
+    },
+    {
+      "path": "scatter_batch3_n8_all_tbp_linear.pdf",
+      "title": "Batch 3: N=8 vial scatter across TBPs (PDF)",
+      "kind": "figure",
+      "widthInches": 18,
+      "heightInches": 10.5
+    },
+    {
+      "path": "scatter_batch4_n8_all_tbp_linear.png",
+      "title": "Batch 4: N=8 vial scatter across TBPs (PNG)",
+      "kind": "figure",
+      "widthInches": 18,
+      "heightInches": 10.5
+    },
+    {
+      "path": "scatter_batch4_n8_all_tbp_linear.pdf",
+      "title": "Batch 4: N=8 vial scatter across TBPs (PDF)",
+      "kind": "figure",
+      "widthInches": 18,
+      "heightInches": 10.5
+    },
+    {
+      "path": "scatter_batch1_n4_all_tbp_linear.png",
+      "title": "Batch 1: N=4 vial scatter across TBPs (PNG)",
+      "kind": "figure",
+      "widthInches": 18,
+      "heightInches": 10.5
+    },
+    {
+      "path": "scatter_batch1_n4_all_tbp_linear.pdf",
+      "title": "Batch 1: N=4 vial scatter across TBPs (PDF)",
+      "kind": "figure",
+      "widthInches": 18,
+      "heightInches": 10.5
+    },
+    {
+      "path": "scatter_batch2_n4_all_tbp_linear.png",
+      "title": "Batch 2: N=4 vial scatter across TBPs (PNG)",
+      "kind": "figure",
+      "widthInches": 18,
+      "heightInches": 10.5
+    },
+    {
+      "path": "scatter_batch2_n4_all_tbp_linear.pdf",
+      "title": "Batch 2: N=4 vial scatter across TBPs (PDF)",
+      "kind": "figure",
+      "widthInches": 18,
+      "heightInches": 10.5
+    },
+    {
+      "path": "scatter_batch3_n4_all_tbp_linear.png",
+      "title": "Batch 3: N=4 vial scatter across TBPs (PNG)",
+      "kind": "figure",
+      "widthInches": 18,
+      "heightInches": 10.5
+    },
+    {
+      "path": "scatter_batch3_n4_all_tbp_linear.pdf",
+      "title": "Batch 3: N=4 vial scatter across TBPs (PDF)",
+      "kind": "figure",
+      "widthInches": 18,
+      "heightInches": 10.5
+    },
+    {
+      "path": "scatter_batch4_n4_all_tbp_linear.png",
+      "title": "Batch 4: N=4 vial scatter across TBPs (PNG)",
+      "kind": "figure",
+      "widthInches": 18,
+      "heightInches": 10.5
+    },
+    {
+      "path": "scatter_batch4_n4_all_tbp_linear.pdf",
+      "title": "Batch 4: N=4 vial scatter across TBPs (PDF)",
+      "kind": "figure",
+      "widthInches": 18,
+      "heightInches": 10.5
+    },
+    {
+      "path": "maps_all_tbp_n8_best_batch.png",
+      "title": "Combined TBP maps: selected N=8 batch (PNG)",
+      "kind": "figure",
+      "widthInches": 24,
+      "heightInches": 10
+    },
+    {
+      "path": "maps_all_tbp_n8_best_batch.pdf",
+      "title": "Combined TBP maps: selected N=8 batch (PDF)",
+      "kind": "figure",
+      "widthInches": 24,
+      "heightInches": 10
+    },
+    {
+      "path": "statistical_report.md",
+      "title": "Statistical report: Phase-based fitting at N=4 and N=8",
+      "kind": "file"
+    },
+    {
+      "path": "method_comparisons.csv",
+      "title": "Paired method comparisons and multiplicity-adjusted tests",
+      "kind": "statistics"
+    }
+  ],
+  "timeoutSeconds": 3600
+}

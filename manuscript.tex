@@ -31,7 +31,7 @@
 \geometry{margin=1.25in}
 \captionsetup{width=5in}
 
-\title{Analytical phase-based $T_2$ mapping with phase-cycled balanced SSFP}
+\title{Phase-based $T_2$ mapping with phase-cycled balanced steady-state free precession}
 % \title{Slice profile-insensitive phase-only 2D $T_2$ mapping with phase-cycled balanced SSFP}
 
 \author[1]{Nikolai J. Mickevicius}
@@ -85,10 +85,13 @@ with
     q &= \frac{E_2(1-E_1)(1+\cos\alpha)}{1 - E_1\cos\alpha - E_2^2(E_1 - \cos\alpha)}.
 \end{align}
 
-Here, $E_1=e^{-TR/T_1}$, $E_2=e^{-TR/T_2}$, $M_0$ is the equilibrium magnetization, $\alpha$ is the flip angle, $\theta$ is the off-resonance phase accumulated per TR, $K$ is a magnitude scaling factor, and $\varphi$ includes echo time-dependent and background phase. $P$ is a complex-valued parameter that incorporates equilibrium magnetization, receiver coil sensitivity, relaxation time dependence, flip angle, and background phase. $q$ is a real-valued parameter dependent on relaxation times and flip angle. Since the denominator is real, the phase of the measured signal is determined entirely by the numerator. The phase is given by
+Here, $E_1=e^{-TR/T_1}$, $E_2=e^{-TR/T_2}$, $M_0$ is the equilibrium magnetization, $\alpha$ is the flip angle, $\theta$ is the off-resonance phase accumulated per TR, $K$ is a magnitude scaling factor, and $\varphi$ includes echo time-dependent and background phase. $P$ is a complex-valued parameter that incorporates equilibrium magnetization, receiver coil sensitivity, relaxation time dependence, flip angle, and background phase. $q$ is a real-valued parameter dependent on relaxation times and flip angle. Since the denominator is positive, the phase of the measured signal is determined entirely by the numerator. The phase is given by
 \begin{equation}
-a =b 
-\end{equation} 
+    \arg(s_j) = \operatorname{atan2}\!\left(
+    \sin\varphi - E_2\sin(\varphi + \theta - \phi_j),\;
+    \cos\varphi - E_2\cos(\varphi + \theta - \phi_j)
+    \right).
+\end{equation}
 
 \subsection{General phase-based $T_2$ estimation}
 
@@ -147,7 +150,7 @@ The phase difference between these two signals is given by $\Delta = \arg ( s_+ 
 \begin{equation}
   T_2 = \frac{TR}{\mathrm{asinh}\left(\cos\theta \cot \Delta\right)}
 \end{equation} 
-While this estimator is remarkably simple, it loses sensitivity to $T_2$ as $\cos\theta$ approaches zero. The phase difference $\Delta$ becomes less responsive to changes in $T_2$, making the estimate more sensitive to phase noise (Figure \ref{fig:dual_pc_sensitivity}). At $\cos\theta=0$, $\Delta$ is zero for all finite $T_2$, so even exact knowledge of $\theta$ does not allow $T_2$ to be recovered from the phase difference. The general method above avoids this by using at least three distinct phase cycles.
+While this estimator is remarkably simple, it loses sensitivity to $T_2$ as $\cos\theta$ approaches zero. The phase difference $\Delta$ becomes less responsive to changes in $T_2$, making the estimate more sensitive to phase noise (Figure \ref{fig:dual_pc_sensitivity}). When $\cos\theta=0$, $\Delta$ is zero for all finite $T_2$, so even exact knowledge of $\theta$ does not allow $T_2$ to be recovered from the phase difference. The general method above avoids this by using at least three distinct phase cycles.
 
 \begin{figure}[h]
     \centering
@@ -222,6 +225,59 @@ Figure \ref{fig:phase_correction_tbp_scatter} shows measured complex-plane scatt
     \caption{Demonstration of worsening pc-bSSFP ellipse distortion with decreasing time-bandwidth product (TBP) value and impact of the per-batch phase drift correction on phase-based $T_2$ maps. The limits on the colormap for the these displayed $T_2$ maps were chosen to emphasize the pre-correction intra-vial $T_2$ variations rather than to show the full $T_2$ range of the phantom. }
     \label{fig:phase_correction_tbp_scatter}
 \end{figure}
+
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\caption{Mean absolute percentage error for vials with reference $T_2<300$ ms.}
+\label{tab:tbp-mape-under300}
+\begin{tabular}{@{}rlrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{$N=4$} & \multicolumn{2}{c}{$N=8$} & \multicolumn{2}{c}{$N=16$} & \multicolumn{2}{c}{$N=32$} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+TBP & Method & MAPE (\%) & Adj. $p$ & MAPE (\%) & Adj. $p$ & MAPE (\%) & Adj. $p$ & MAPE (\%) & Adj. $p$ \\
+\midrule
+2 & Phase-based & 7.87 & --- & 3.91 & --- & 5.60 & --- & 4.81 & --- \\
+ & MIRACLE & 30.15 & 0.0693 & 13.66 & 0.0938 & 13.07 & 0.0938 & 12.04 & 0.0396$^{\dagger}$ \\
+ & VARPRO & 11.42 & 1.0000 & 16.06 & 0.0938 & 14.72 & 0.0938 & 13.93 & 0.0938 \\
+ & PLANET & N/A & --- & 31.44 & 0.0996 & 22.19 & 0.2769 & 18.85 & 0.0938 \\
+ & CELF & 39.20 & 0.2490 & 21.91 & 0.0693 & 21.58 & 0.2490 & 19.21 & 0.0693 \\
+ & LORE-GN & 7.92 & 1.0000 & 16.11 & 0.0938 & 14.75 & 0.0938 & 13.89 & 0.0938 \\
+ & ORACLE & 9.80 & 1.0000 & 13.86 & 0.0938 & 13.25 & 0.0938 & 13.31 & 0.0938 \\
+ & SVNN & 8.30 & 1.0000 & 14.19 & 0.0938 & 13.17 & 0.0938 & 13.53 & 0.0396$^{\dagger}$ \\
+\addlinespace
+4 & Phase-based & 6.22 & --- & 4.67 & --- & 4.80 & --- & 4.75 & --- \\
+ & MIRACLE & 24.31 & 0.0396$^{\dagger}$ & 11.55 & 0.0938 & 13.67 & 0.0396$^{\dagger}$ & 11.50 & 0.0938 \\
+ & VARPRO & 11.34 & 0.2598 & 13.54 & 0.0938 & 13.26 & 0.0938 & 12.81 & 0.0938 \\
+ & PLANET & N/A & --- & 23.20 & 0.0996 & 21.74 & 0.0938 & 20.93 & 0.0396$^{\dagger}$ \\
+ & CELF & 38.83 & 0.0938 & 18.57 & 0.0938 & 17.18 & 0.0938 & 21.17 & 0.0396$^{\dagger}$ \\
+ & LORE-GN & 8.30 & 1.0000 & 13.53 & 0.0938 & 13.26 & 0.0938 & 12.78 & 0.0938 \\
+ & ORACLE & 9.60 & 0.2769 & 11.84 & 0.0938 & 11.99 & 0.0996 & 12.04 & 0.0938 \\
+ & SVNN & 8.30 & 0.7329 & 12.69 & 0.0693 & 12.70 & 0.0396$^{\dagger}$ & 12.85 & 0.0396$^{\dagger}$ \\
+\addlinespace
+8 & Phase-based & 12.78 & --- & 5.47 & --- & 4.66 & --- & 4.84 & --- \\
+ & MIRACLE & 22.15 & 0.0693 & 7.06 & 1.0000 & 8.13 & 1.0000 & 6.88 & 1.0000 \\
+ & VARPRO & 9.40 & 1.0000 & 9.29 & 0.6348 & 9.81 & 0.2769 & 9.11 & 0.5479 \\
+ & PLANET & N/A & --- & 12.45 & 0.0938 & 16.74 & 0.0693 & 15.58 & 0.0396$^{\dagger}$ \\
+ & CELF & 22.40 & 0.1362 & 12.87 & 0.0938 & 14.69 & 0.0693 & 15.59 & 0.0396$^{\dagger}$ \\
+ & LORE-GN & 10.09 & 1.0000 & 9.20 & 0.7329 & 9.75 & 0.2769 & 9.08 & 0.5742 \\
+ & ORACLE & 7.97 & 0.7886 & 7.04 & 1.0000 & 7.53 & 1.0000 & 6.77 & 1.0000 \\
+ & SVNN & 8.33 & 1.0000 & 7.64 & 1.0000 & 8.85 & 0.4829 & 7.26 & 1.0000 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+MAPE uses shared valid voxels and equal vial weights. $N=4,8$ average batch errors; $N=16$ pools alternate phases and $N=32$ pools all phases; both correct between-batch phase drift. $p$ compares each method with phase-based fitting, Holm-adjusted across phase counts and TBPs. $^{\dagger}$Phase-based MAPE is lower at adjusted $p<0.05$. ---, no test; N/A, not applicable; NE, no matched estimate.
+\end{minipage}
+\end{table}
+
+
+
+
+
+
 
 \begin{figure}[h]
     \centering

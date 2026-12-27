@@ -1,0 +1,336 @@
+{
+  "version": 1,
+  "notice": "No standalone license or copyright notice found in the connected source bundle for these modules. Existing source documentation and scientific attribution retained; no new license is asserted.",
+  "files": [
+    {
+      "target": "research/vendor/gibbs.py",
+      "origins": [
+        {
+          "resource": "pc-bssfp-2d-phantom",
+          "path": "bssfp/gibbs.py",
+          "version": "bundle 0.2.0 (content pinned by SHA-256)",
+          "sha256": "5207799be34a985ee82ea03243009eb1fd51fc24feb76513e9322b1f197c29ab"
+        }
+      ],
+      "adaptation": "Unmodified source; all original documentation and attribution retained."
+    },
+    {
+      "target": "research/vendor/numerics.py",
+      "origins": [
+        {
+          "resource": "pc-bssfp-2d-phantom",
+          "path": "pc_bssfp_t2/_numerics.py",
+          "version": "bundle 0.2.0 (content pinned by SHA-256)",
+          "sha256": "d05a34d9fe9711e2dfda79184cad9fcfb2bd00c9df3073dd55266d46b5a0057c"
+        }
+      ],
+      "adaptation": "Unmodified source; all original documentation and attribution retained."
+    },
+    {
+      "target": "research/vendor/config.py",
+      "origins": [
+        {
+          "resource": "pc-bssfp-2d-phantom",
+          "path": "pc_bssfp_t2/config.py",
+          "version": "bundle 0.2.0 (content pinned by SHA-256)",
+          "sha256": "b6d7dcadbe851a5b03d41279437fbe18ab351075ea498e9023855e90de8a1884"
+        }
+      ],
+      "adaptation": "Unmodified source; all original documentation and attribution retained."
+    },
+    {
+      "target": "research/vendor/phase.py",
+      "origins": [
+        {
+          "resource": "pc-bssfp-2d-phantom",
+          "path": "pc_bssfp_t2/methods/phase.py",
+          "version": "bundle 0.2.0 (content pinned by SHA-256)",
+          "sha256": "ffeaafb15d7908dce116a076240bdfc3fc1367696d33091dce562fbc10b7d393"
+        }
+      ],
+      "adaptation": "Package-relative imports adapted; all modules are declared in reproduction.sources."
+    },
+    {
+      "target": "research/vendor/scan.py",
+      "origins": [
+        {
+          "resource": "pc-bssfp-2d-phantom",
+          "path": "pc_bssfp_t2/maps.py",
+          "version": "bundle 0.2.0 (content pinned by SHA-256)",
+          "sha256": "396d4de8d46d4f37d1fad97698c6708854e4790d636378cf09aec942b2ecfa0f"
+        }
+      ],
+      "adaptation": "Extracted Scan and fit_phase with their map helpers, excluding unrelated estimators. Uses package-relative imports."
+    },
+    {
+      "target": "research/vendor/phase_drift.py",
+      "origins": [
+        {
+          "resource": "pc-bssfp-2d-phantom",
+          "path": "exploratory_phase_only_drift/phase_drift.py",
+          "version": "bundle 0.2.0 (content pinned by SHA-256)",
+          "sha256": "d1ea58db81a4a1369a68873161f397d54b77a63d1b3b0cc379ea5418eac6bfdc"
+        }
+      ],
+      "adaptation": "Package-relative imports adapted; all modules are declared in reproduction.sources."
+    },
+    {
+      "target": "research/vendor/dual.py",
+      "origins": [
+        {
+          "resource": "pc-bssfp-2d-phantom",
+          "path": "exploratory_two_cycle_phase/estimators.py",
+          "version": "bundle 0.2.0 (content pinned by SHA-256)",
+          "sha256": "7595256160a38867f7b2c2bebc102f3e1c7a43133c8b5173255d23ce92d6afba"
+        }
+      ],
+      "adaptation": "Extracted original known-theta solver and failure rules."
+    },
+    {
+      "target": "research/vendor/phantom_reference.py",
+      "origins": [
+        {
+          "resource": "pc-bssfp-2d-phantom",
+          "path": "scripts/measured_2d_manufacturer.py",
+          "version": "bundle 0.2.0 (content pinned by SHA-256)",
+          "sha256": "86aa3070290cdb78508b5cd941f027d9178847140d136b41ba4043333f1681a4"
+        }
+      ],
+      "adaptation": "Extracted reference-only code; workbook path is supplied by StillTeX."
+    },
+    {
+      "target": "research/vendor/phantom_roi.py",
+      "origins": [
+        {
+          "resource": "pc-bssfp-2d-phantom",
+          "path": "scripts/measured_2d_20261218.py",
+          "version": "bundle 0.2.0 (content pinned by SHA-256)",
+          "sha256": "f0ef3eaaf1e4e575415c6f0fc5c6e493a70b99d41f0ff606bfe514e3f1b939a9"
+        },
+        {
+          "resource": "pc-bssfp-2d-phantom",
+          "path": "scripts/measured_2d_roi29.py",
+          "version": "bundle 0.2.0 (content pinned by SHA-256)",
+          "sha256": "e40db9b67f9eb9aa512c559392c7aa28523aa7918f0224859e5f9b3216032936"
+        }
+      ],
+      "adaptation": "Extracted geometry-only functions and acquisition TBP order; package-relative imports adapted."
+    },
+    {
+      "target": "research/scripts/calculate_n2_phase_based_2d.py",
+      "origins": [
+        {
+          "resource": "pc-bssfp-2d-phantom",
+          "path": "experiments/phantom_h5_pipeline.py",
+          "version": "bundle 0.2.0 (content pinned by SHA-256)",
+          "sha256": "13af8681b06bde83fa13a6ba897dc11e8afd6cdb5dc79b3e12447c7e65070f99"
+        },
+        {
+          "resource": "pc-bssfp-2d-phantom",
+          "path": "exploratory_two_cycle_phase/study.py",
+          "version": "bundle 0.2.0 (content pinned by SHA-256)",
+          "sha256": "076464cf01d05b2079e257373c80e10330ac737134db470b0c21d5732dca2d84"
+        },
+        {
+          "resource": "pc-bssfp-2d-phantom",
+          "path": "exploratory_two_cycle_phase/tbp4_display.py",
+          "version": "bundle 0.2.0 (content pinned by SHA-256)",
+          "sha256": "db4d53a84e37ef5eb124420bb364dc7177de76c335604a450b17ab506a9968cb"
+        }
+      ],
+      "adaptation": "Composes the study’s coil-image preprocessing, TBP-4 fits, same-batch calibration, workbook lookup and run diagnostics, without archived intermediates."
+    },
+    {
+      "target": "research/vendor/batchfit/config.py",
+      "origins": [
+        {
+          "resource": "pc-bssfp-2d-phantom",
+          "path": "pc_bssfp_t2/config.py",
+          "version": "bundle 0.2.0",
+          "sha256": "b6d7dcadbe851a5b03d41279437fbe18ab351075ea498e9023855e90de8a1884"
+        }
+      ],
+      "adaptation": "Unchanged scientific implementation."
+    },
+    {
+      "target": "research/vendor/batchfit/_numerics.py",
+      "origins": [
+        {
+          "resource": "pc-bssfp-2d-phantom",
+          "path": "pc_bssfp_t2/_numerics.py",
+          "version": "bundle 0.2.0",
+          "sha256": "d05a34d9fe9711e2dfda79184cad9fcfb2bd00c9df3073dd55266d46b5a0057c"
+        }
+      ],
+      "adaptation": "Unchanged scientific implementation."
+    },
+    {
+      "target": "research/vendor/batchfit/_initialization.py",
+      "origins": [
+        {
+          "resource": "pc-bssfp-2d-phantom",
+          "path": "pc_bssfp_t2/_initialization.py",
+          "version": "bundle 0.2.0",
+          "sha256": "2edf05368d6c45b72e3622151be623057cf082be5a20f807f36f93cbc7b65345"
+        }
+      ],
+      "adaptation": "Unchanged scientific implementation."
+    },
+    {
+      "target": "research/vendor/batchfit/_optimization.py",
+      "origins": [
+        {
+          "resource": "pc-bssfp-2d-phantom",
+          "path": "pc_bssfp_t2/_optimization.py",
+          "version": "bundle 0.2.0",
+          "sha256": "70fc069a1cf686b17c944184dabd0386727fe60064a0ee0fe0a2c48e0285965c"
+        }
+      ],
+      "adaptation": "Unchanged scientific implementation."
+    },
+    {
+      "target": "research/vendor/batchfit/signal.py",
+      "origins": [
+        {
+          "resource": "pc-bssfp-2d-phantom",
+          "path": "pc_bssfp_t2/signal.py",
+          "version": "bundle 0.2.0",
+          "sha256": "ebccd46a8f96a5bfebeb43c51be87cd62b8015c810b65dada6d7e9840408b221"
+        }
+      ],
+      "adaptation": "Unchanged scientific implementation."
+    },
+    {
+      "target": "research/vendor/batchfit/configurations.py",
+      "origins": [
+        {
+          "resource": "pc-bssfp-2d-phantom",
+          "path": "pc_bssfp_t2/configurations.py",
+          "version": "bundle 0.2.0",
+          "sha256": "6f97394f46f32e54ea78049f6c1f2ef7fc10605a1236047a7fa29d4a77723cfc"
+        }
+      ],
+      "adaptation": "Unchanged scientific implementation."
+    },
+    {
+      "target": "research/vendor/batchfit/maps.py",
+      "origins": [
+        {
+          "resource": "pc-bssfp-2d-phantom",
+          "path": "pc_bssfp_t2/maps.py",
+          "version": "bundle 0.2.0",
+          "sha256": "396d4de8d46d4f37d1fad97698c6708854e4790d636378cf09aec942b2ecfa0f"
+        }
+      ],
+      "adaptation": "Explicit declared model-file binding; no checkpoint directory fallback."
+    },
+    {
+      "target": "research/vendor/batchfit/methods/phase.py",
+      "origins": [
+        {
+          "resource": "pc-bssfp-2d-phantom",
+          "path": "pc_bssfp_t2/methods/phase.py",
+          "version": "bundle 0.2.0",
+          "sha256": "ffeaafb15d7908dce116a076240bdfc3fc1367696d33091dce562fbc10b7d393"
+        }
+      ],
+      "adaptation": "Unchanged scientific implementation."
+    },
+    {
+      "target": "research/vendor/batchfit/methods/celf.py",
+      "origins": [
+        {
+          "resource": "pc-bssfp-2d-phantom",
+          "path": "pc_bssfp_t2/methods/celf.py",
+          "version": "bundle 0.2.0",
+          "sha256": "e8caddf1983726292b070bda15213a33f2a7a579bf91366f51b3f08c34662b07"
+        }
+      ],
+      "adaptation": "Unchanged scientific implementation."
+    },
+    {
+      "target": "research/vendor/batchfit/methods/lore_gn.py",
+      "origins": [
+        {
+          "resource": "pc-bssfp-2d-phantom",
+          "path": "pc_bssfp_t2/methods/lore_gn.py",
+          "version": "bundle 0.2.0",
+          "sha256": "8d04c552b22ef37d844bca35a739d3ea5fbbe4f0fdf96f002f7841846a081f16"
+        }
+      ],
+      "adaptation": "Unchanged scientific implementation."
+    },
+    {
+      "target": "research/vendor/batchfit/methods/miracle.py",
+      "origins": [
+        {
+          "resource": "pc-bssfp-2d-phantom",
+          "path": "pc_bssfp_t2/methods/miracle.py",
+          "version": "bundle 0.2.0",
+          "sha256": "97a81a0f62ce66cb88fc1bdb585fb1b74937786d80c2480c599ed7a8820230b7"
+        }
+      ],
+      "adaptation": "Unchanged scientific implementation."
+    },
+    {
+      "target": "research/vendor/batchfit/methods/oracle.py",
+      "origins": [
+        {
+          "resource": "pc-bssfp-2d-phantom",
+          "path": "pc_bssfp_t2/methods/oracle.py",
+          "version": "bundle 0.2.0",
+          "sha256": "74af192cb76b05eac4230183f581bb61d241c88cab3011e98ff446a78451ea83"
+        }
+      ],
+      "adaptation": "Unchanged scientific implementation."
+    },
+    {
+      "target": "research/vendor/batchfit/methods/planet.py",
+      "origins": [
+        {
+          "resource": "pc-bssfp-2d-phantom",
+          "path": "pc_bssfp_t2/methods/planet.py",
+          "version": "bundle 0.2.0",
+          "sha256": "0bb6e8e59c8d894d559b2e66768cc9482d3e8d08bfaf7c5ba2d612ad93ed96dd"
+        }
+      ],
+      "adaptation": "Unchanged scientific implementation."
+    },
+    {
+      "target": "research/vendor/batchfit/methods/svnn.py",
+      "origins": [
+        {
+          "resource": "pc-bssfp-2d-phantom",
+          "path": "pc_bssfp_t2/methods/svnn.py",
+          "version": "bundle 0.2.0",
+          "sha256": "8b5d89d7af1f38e2d80d637197129193dfd6c09e7c602913f1f040d3b0742f86"
+        }
+      ],
+      "adaptation": "Unchanged scientific implementation."
+    },
+    {
+      "target": "research/vendor/batchfit/methods/varpro.py",
+      "origins": [
+        {
+          "resource": "pc-bssfp-2d-phantom",
+          "path": "pc_bssfp_t2/methods/varpro.py",
+          "version": "bundle 0.2.0",
+          "sha256": "829f11953c952e6909656c29416b4e171cd3540b68de28117827d5badc2844d9"
+        }
+      ],
+      "adaptation": "Unchanged scientific implementation."
+    },
+    {
+      "target": "research/vendor/batchfit/pooled_svnn.py",
+      "origins": [
+        {
+          "resource": "pc-bssfp-2d-phantom",
+          "path": "scripts/train_fastrelax.py",
+          "version": "bundle 0.2.0 (content pinned by SHA-256)",
+          "sha256": "495a30fa2c3c3caf8e3b2c7400fd1adecd9e71a878a209c909da334e3e54b26c"
+        }
+      ],
+      "adaptation": "Retains the simulation-based training protocol and schedule checks via the existing vendored SVNN implementation; uses only the actual RF schedule, returns a local in-memory checkpoint and deterministic training record, and omits external cache and report I/O."
+    }
+  ]
+}

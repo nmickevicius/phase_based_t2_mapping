@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "title": "Figure 1 — Dual-phase-cycle sensitivity",
+  "goal": "Regenerate the manuscript's dimensionless relative T2 precision figure.",
+  "method": "Recompute deterministic first-order error propagation for known theta and the archived phase-noise settings; verify the result against the archived grid before exporting.",
+  "script": "research/scripts/dual_pc_sensitivity.py",
+  "inputs": [
+    {"name": "settings", "resource": "pc-bssfp-2d-phantom", "path": "exploratory_two_cycle_phase/results/normalized_sensitivity/settings.json"},
+    {"name": "archived-grid", "resource": "pc-bssfp-2d-phantom", "path": "exploratory_two_cycle_phase/results/normalized_sensitivity/dimensionless_precision.npz"}
+  ],
+  "outputs": [
+    {"path": "figure_dual_pc_sensitivity.png", "title": "Dual-phase-cycle sensitivity (PNG)", "kind": "figure", "widthInches": 11, "heightInches": 8.5},
+    {"path": "figure_dual_pc_sensitivity.pdf", "title": "Dual-phase-cycle sensitivity (PDF)", "kind": "figure", "widthInches": 11, "heightInches": 8.5},
+    {"path": "precision_grid.csv", "title": "Unclipped relative T2 precision grid", "kind": "table"},
+    {"path": "provenance.json", "title": "Input hashes, settings and grid comparison", "kind": "file"}
+  ],
+  "timeoutSeconds": 300
+}

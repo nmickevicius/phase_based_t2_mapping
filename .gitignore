@@ -1,0 +1,6 @@
+
+# StillTeX local research data and execution artifacts
+/.stilltex-local/
+
+# StillTeX local research data and execution requests
+/research/run-request.json

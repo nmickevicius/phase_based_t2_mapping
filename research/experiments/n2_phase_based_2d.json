@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "title": "Figure 4 — 2D phase-based T2 comparison",
+  "goal": "Regenerate the linear-axis TBP-4 comparison from measured post-GRAPPA coil images.",
+  "method": "Derive shared coil weights and RSS, remove complex Gibbs ringing, locate vials, calculate all T2 fields and interpolate the manufacturer workbook at 21 C. Recompute shared-valid per-vial statistics and plot with same-eight-cycle theta calibration. Scanner-level GRAPPA is outside this coil-image reproduction.",
+  "script": "research/scripts/n2_phase_based_2d.py",
+  "inputs": [
+    {
+      "name": "calculated"
+    },
+    {
+      "name": "reference"
+    },
+    {
+      "name": "calculation-qc"
+    }
+  ],
+  "reproduction": {
+    "script": "research/scripts/calculate_n2_phase_based_2d.py",
+    "sources": [
+      "research/scripts/calculate_n2_phase_based_2d.py",
+      "research/scripts/n2_figure4_vendor.py",
+      "research/vendor/__init__.py",
+      "research/vendor/config.py",
+      "research/vendor/dual.py",
+      "research/vendor/gibbs.py",
+      "research/vendor/numerics.py",
+      "research/vendor/phantom_reference.py",
+      "research/vendor/phantom_roi.py",
+      "research/vendor/phase.py",
+      "research/vendor/phase_drift.py",
+      "research/vendor/scan.py"
+    ],
+    "inputs": [
+      {
+        "name": "observations",
+        "resource": "data-20261218-bssfp",
+        "path": "reconstruction.h5",
+        "role": "raw"
+      },
+      {
+        "name": "manufacturer-workbook",
+        "resource": "pc-bssfp-2d-phantom",
+        "path": "inputs/reference_measurements_137-0071.xlsx",
+        "role": "reference"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "preprocessed",
+        "path": "preprocessed_coils.npz"
+      },
+      {
+        "name": "calculated",
+        "path": "figure4_calculated.npz"
+      },
+      {
+        "name": "roi-centers",
+        "path": "roi_centers.csv"
+      },
+      {
+        "name": "reference",
+        "path": "references_21C.csv"
+      },
+      {
+        "name": "calculation-qc",
+        "path": "calculation_qc.json"
+      }
+    ]
+  },
+  "outputs": [
+    {
+      "path": "figure_N2_phase_based_2D.png",
+      "title": "2D phase-based T2 comparison (PNG)",
+      "kind": "figure",
+      "widthInches": 22,
+      "heightInches": 10.2
+    },
+    {
+      "path": "figure_N2_phase_based_2D.pdf",
+      "title": "2D phase-based T2 comparison (PDF)",
+      "kind": "figure",
+      "widthInches": 22,
+      "heightInches": 10.2
+    },
+    {
+      "path": "vial_statistics.csv",
+      "title": "Per-vial means, standard deviations, and pixel counts",
+      "kind": "table"
+    },
+    {
+      "path": "comparison_statistics.csv",
+      "title": "Regression and RMSE by method",
+      "kind": "table"
+    },
+    {
+      "path": "provenance.json",
+      "title": "Input hashes and calibration provenance",
+      "kind": "file"
+    }
+  ],
+  "timeoutSeconds": 3600
+}
