@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "title": "Vol02 Cartesian coil reconstruction and axial scout",
+  "goal": "Reconstruct all twelve complex Cartesian coil volumes and provide an indexed scout for matching the axial panel in Figure 8 (DOI:10.1002/mrm.70237).",
+  "method": "Verify Scan 04 size and CRC against the published archive member. Decode the second Siemens measurement with twixtools, require twelve complete Cartesian grids, apply a centered 3D inverse FFT and readout crop, and use the MDH quaternion to display axial slices. Preserve acquisition order and complex phase; this stage does not assign RF angles or estimate T2.",
+  "script": "research/scripts/render_brain_v02_coils.py",
+  "inputs": [
+    {
+      "name": "coil-images"
+    },
+    {
+      "name": "twix-qc"
+    }
+  ],
+  "reproduction": {
+    "script": "research/scripts/calculate_brain_v02_coils.py",
+    "sources": [
+      "research/scripts/calculate_brain_v01_coils.py",
+      "research/scripts/calculate_brain_v02_coils.py"
+    ],
+    "inputs": [
+      {
+        "name": "observations",
+        "resource": "pole-to-pole-bssfp-data",
+        "path": "V02_Scan04_Cartesian_nPCs12_DH1000_TR5_965BW_TA20min.dat",
+        "role": "raw"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "coil-images",
+        "path": "coil_images.h5"
+      },
+      {
+        "name": "twix-qc",
+        "path": "twix_qc.json"
+      }
+    ]
+  },
+  "outputs": [
+    {
+      "path": "coil_images.h5",
+      "title": "Vol02 complex coil images",
+      "kind": "file"
+    },
+    {
+      "path": "twix_qc.json",
+      "title": "Acquisition completeness and reconstruction QC",
+      "kind": "file"
+    },
+    {
+      "path": "vol02_axial_scout.png",
+      "title": "Numbered axial scout (PNG)",
+      "kind": "figure",
+      "widthInches": 16,
+      "heightInches": 18
+    },
+    {
+      "path": "vol02_axial_scout.pdf",
+      "title": "Numbered axial scout (PDF)",
+      "kind": "figure",
+      "widthInches": 16,
+      "heightInches": 18
+    }
+  ],
+  "timeoutSeconds": 7200,
+  "autoRun": true
+}

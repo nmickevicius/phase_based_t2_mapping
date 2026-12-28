@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "title": "Vol02 slice 96: N=2 pair conditioning and alignment",
+  "goal": "Determine whether a phase-geometry-selected pair or in-plane alignment improves N=2 agreement without tuning on the N=12 T2 values.",
+  "method": "Reconstruct raw Vol02 with the centered 3D FFT and save only axial slice 96. Combine coils and unring as before. Compare the previously corrected 90/270-degree pair, the same pair using six disjoint calibration cycles, and a pair chosen by maximizing absolute sin(theta minus RF phase) across three antipodal pairs outside the calibration cycles. Six-cycle theta and the adaptive selection do not use the tested cycles at each voxel. Estimate each pair offset from other spatial blocks. Repeat after integer in-plane complex-image translation estimated by matching magnitude gradients, as a sensitivity analysis rather than definitive motion correction. Report signed Pearson correlation, R-squared, RMSE relative to identity and coverage on own-valid and common voxels for reference T2 within 0 to 200 ms, using the original 12-cycle fit and disjoint six-cycle fits as comparators. None is independent ground truth.",
+  "script": "research/scripts/render_brain_v02_dual_followup.py",
+  "inputs": [
+    {
+      "name": "calculated"
+    },
+    {
+      "name": "qc"
+    }
+  ],
+  "timeoutSeconds": 7200,
+  "autoRun": true,
+  "reproduction": {
+    "script": "research/scripts/calculate_brain_v02_dual_followup.py",
+    "sources": [
+      "research/scripts/calculate_brain_v02_dual_followup.py",
+      "research/scripts/calculate_brain_v02_dual_diagnosis.py",
+      "research/scripts/calculate_brain_v02_slice96.py",
+      "research/scripts/calculate_brain_v01_coils.py",
+      "research/scripts/calculate_brain_v02_coils.py",
+      "research/vendor/__init__.py",
+      "research/vendor/config.py",
+      "research/vendor/dual.py",
+      "research/vendor/gibbs.py",
+      "research/vendor/numerics.py",
+      "research/vendor/phase.py",
+      "research/vendor/phase_drift.py",
+      "research/vendor/scan.py",
+      "research/vendor/batchfit/__init__.py",
+      "research/vendor/batchfit/_initialization.py",
+      "research/vendor/batchfit/_numerics.py",
+      "research/vendor/batchfit/_optimization.py",
+      "research/vendor/batchfit/config.py",
+      "research/vendor/batchfit/configurations.py",
+      "research/vendor/batchfit/maps.py",
+      "research/vendor/batchfit/methods/__init__.py",
+      "research/vendor/batchfit/methods/celf.py",
+      "research/vendor/batchfit/methods/lore_gn.py",
+      "research/vendor/batchfit/methods/miracle.py",
+      "research/vendor/batchfit/methods/oracle.py",
+      "research/vendor/batchfit/methods/phase.py",
+      "research/vendor/batchfit/methods/planet.py",
+      "research/vendor/batchfit/methods/svnn.py",
+      "research/vendor/batchfit/methods/varpro.py",
+      "research/vendor/batchfit/signal.py",
+      "research/vendor/batchfit/pooled_svnn.py"
+    ],
+    "inputs": [
+      {
+        "name": "observations",
+        "resource": "pole-to-pole-bssfp-data",
+        "path": "V02_Scan04_Cartesian_nPCs12_DH1000_TR5_965BW_TA20min.dat",
+        "role": "raw"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "calculated",
+        "path": "vol02_dual_followup.npz"
+      },
+      {
+        "name": "qc",
+        "path": "vol02_dual_followup_qc.json"
+      }
+    ]
+  },
+  "outputs": [
+    {
+      "path": "vol02_dual_followup.npz",
+      "title": "Voxelwise estimates and failure diagnostics",
+      "kind": "file"
+    },
+    {
+      "path": "vol02_dual_followup_qc.json",
+      "title": "Phase calibration and alignment diagnostics",
+      "kind": "file"
+    },
+    {
+      "path": "vol02_dual_followup_agreement.csv",
+      "title": "Matched-voxel correlation, agreement and coverage",
+      "kind": "table"
+    }
+  ]
+}

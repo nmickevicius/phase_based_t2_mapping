@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "title": "Vol02 slice 96: phase-corrected N=2 maps and color-matched ROIs",
+  "goal": "Display the original four map panels, measured grayscale ROI locations, and the phase-corrected N=2 versus N=12 ROI means.",
+  "method": "Reconstruct raw Vol02 slice 96, apply unringing and reuse the existing spatially cross-fitted phase correction with theta from the ten complementary cycles for the known-theta N=2 map. Retain the original uncorrected theta-zero comparator, the phase-based N=12 and N=4 maps, and the prior candidate and white-matter ROIs without re-ranking. Show matched-voxel means with within-ROI sample SD error bars and a dashed identity line. Each point matches an outline by color alone. The candidates are exploratory, not confirmed cortical gray matter.",
+  "script": "research/scripts/render_brain_v02_roi_composite.py",
+  "inputs": [
+    {
+      "name": "maps"
+    },
+    {
+      "name": "summary"
+    }
+  ],
+  "timeoutSeconds": 7200,
+  "autoRun": true,
+  "reproduction": {
+    "script": "research/scripts/calculate_brain_v02_roi_phase.py",
+    "sources": [
+      "research/scripts/calculate_brain_v02_roi_phase.py",
+      "research/scripts/calculate_brain_v02_dual_diagnosis.py",
+      "research/scripts/calculate_brain_v02_roi_comparison.py",
+      "research/scripts/calculate_brain_v02_slice96.py",
+      "research/scripts/calculate_brain_v01_coils.py",
+      "research/scripts/calculate_brain_v02_coils.py",
+      "research/vendor/__init__.py",
+      "research/vendor/config.py",
+      "research/vendor/dual.py",
+      "research/vendor/gibbs.py",
+      "research/vendor/numerics.py",
+      "research/vendor/phase.py",
+      "research/vendor/phase_drift.py",
+      "research/vendor/scan.py",
+      "research/vendor/batchfit/__init__.py",
+      "research/vendor/batchfit/_initialization.py",
+      "research/vendor/batchfit/_numerics.py",
+      "research/vendor/batchfit/_optimization.py",
+      "research/vendor/batchfit/config.py",
+      "research/vendor/batchfit/configurations.py",
+      "research/vendor/batchfit/maps.py",
+      "research/vendor/batchfit/methods/__init__.py",
+      "research/vendor/batchfit/methods/celf.py",
+      "research/vendor/batchfit/methods/lore_gn.py",
+      "research/vendor/batchfit/methods/miracle.py",
+      "research/vendor/batchfit/methods/oracle.py",
+      "research/vendor/batchfit/methods/phase.py",
+      "research/vendor/batchfit/methods/planet.py",
+      "research/vendor/batchfit/methods/svnn.py",
+      "research/vendor/batchfit/methods/varpro.py",
+      "research/vendor/batchfit/signal.py",
+      "research/vendor/batchfit/pooled_svnn.py"
+    ],
+    "inputs": [
+      {
+        "name": "observations",
+        "resource": "pole-to-pole-bssfp-data",
+        "path": "V02_Scan04_Cartesian_nPCs12_DH1000_TR5_965BW_TA20min.dat",
+        "role": "raw"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "maps",
+        "path": "roi-phase-maps.npz"
+      },
+      {
+        "name": "summary",
+        "path": "roi-phase-summary.json"
+      }
+    ]
+  },
+  "outputs": [
+    {
+      "path": "vol02_slice96_dual_pc_corrected_roi.png",
+      "title": "Phase-corrected T2 maps, ROI locations, and paired ROI means",
+      "kind": "figure",
+      "widthInches": 15,
+      "heightInches": 6.7
+    },
+    {
+      "path": "vol02_slice96_dual_pc_corrected_roi.pdf",
+      "title": "Phase-corrected T2 maps, ROI locations, and paired ROI means",
+      "kind": "figure",
+      "widthInches": 15,
+      "heightInches": 6.7
+    },
+    {
+      "path": "vol02_slice96_dual_pc_corrected_roi.csv",
+      "title": "Color key, ROI coordinates, paired T2 means and SDs",
+      "kind": "table"
+    }
+  ]
+}

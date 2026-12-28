@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "title": "Vol02 slice 96: anatomical ROI scout",
+  "goal": "Provide a coordinate-indexed anatomical scout for manual gray- and white-matter ROI annotation without using T2 agreement to place ROIs.",
+  "method": "Reconstruct all 12 raw Cartesian cycles with the existing 3D FFT, retaining axial slice 96. Apply the existing coil combination and in-plane unringing. Render the across-cycle RMS magnitude on the native voxel grid; do not assign tissue labels or fit T2.",
+  "script": "research/scripts/render_brain_v02_roi_scout.py",
+  "inputs": [
+    {
+      "name": "scout"
+    }
+  ],
+  "timeoutSeconds": 7200,
+  "autoRun": true,
+  "reproduction": {
+    "script": "research/scripts/calculate_brain_v02_roi_scout.py",
+    "sources": [
+      "research/scripts/calculate_brain_v02_roi_scout.py",
+      "research/scripts/calculate_brain_v02_slice96.py",
+      "research/scripts/calculate_brain_v01_coils.py",
+      "research/scripts/calculate_brain_v02_coils.py",
+      "research/vendor/__init__.py",
+      "research/vendor/config.py",
+      "research/vendor/dual.py",
+      "research/vendor/gibbs.py",
+      "research/vendor/numerics.py",
+      "research/vendor/phase.py",
+      "research/vendor/phase_drift.py",
+      "research/vendor/scan.py",
+      "research/vendor/batchfit/__init__.py",
+      "research/vendor/batchfit/_initialization.py",
+      "research/vendor/batchfit/_numerics.py",
+      "research/vendor/batchfit/_optimization.py",
+      "research/vendor/batchfit/config.py",
+      "research/vendor/batchfit/configurations.py",
+      "research/vendor/batchfit/maps.py",
+      "research/vendor/batchfit/methods/__init__.py",
+      "research/vendor/batchfit/methods/celf.py",
+      "research/vendor/batchfit/methods/lore_gn.py",
+      "research/vendor/batchfit/methods/miracle.py",
+      "research/vendor/batchfit/methods/oracle.py",
+      "research/vendor/batchfit/methods/phase.py",
+      "research/vendor/batchfit/methods/planet.py",
+      "research/vendor/batchfit/methods/svnn.py",
+      "research/vendor/batchfit/methods/varpro.py",
+      "research/vendor/batchfit/signal.py",
+      "research/vendor/batchfit/pooled_svnn.py"
+    ],
+    "inputs": [
+      {
+        "name": "observations",
+        "resource": "pole-to-pole-bssfp-data",
+        "path": "V02_Scan04_Cartesian_nPCs12_DH1000_TR5_965BW_TA20min.dat",
+        "role": "raw"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "scout",
+        "path": "vol02_slice96_roi_scout.npz"
+      }
+    ]
+  },
+  "outputs": [
+    {
+      "path": "vol02_slice96_roi_scout.png",
+      "title": "Vol02 slice 96 anatomical scout with voxel coordinates",
+      "kind": "figure",
+      "widthInches": 9,
+      "heightInches": 8
+    },
+    {
+      "path": "vol02_slice96_roi_scout.pdf",
+      "title": "Vol02 slice 96 anatomical scout with voxel coordinates",
+      "kind": "figure",
+      "widthInches": 9,
+      "heightInches": 8
+    }
+  ]
+}

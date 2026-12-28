@@ -140,10 +140,8 @@ In the absence of noise, $D$ has rank three for at least three distinct RF phase
 
 The general approach above for phase-based $T_2$ mapping with pc-bSSFP is flexible for arbitrary $N \geq 3$. However, when available scan time is limited, a phase-based $T_2$ map can be obtained in closed-form from only two RF phase cycling increments $\phi_+ = \pi/2$ and $\phi_-=-\pi/2$. Substituting these increments into Equation \ref{eq:bssfp_Pq} gives
 \begin{align}
-    s_+ &= \frac{P+iQ}{1-q\sin\theta}
-         = P\frac{1+iE_2e^{i\theta}}{1-q\sin\theta}, \nonumber \\
-    s_- &= \frac{P-iQ}{1+q\sin\theta}
-         = P\frac{1-iE_2e^{i\theta}}{1+q\sin\theta}.
+    s_+ &= P\frac{1+iE_2e^{i\theta}}{1-q\sin\theta}, \nonumber \\
+    s_- &= P\frac{1-iE_2e^{i\theta}}{1+q\sin\theta}.
     \label{eq:dual_signals}
 \end{align}
 The phase difference between these two signals is given by $\Delta = \arg ( s_+ s_-^* )$. With known off-resonance accumulation per TR, the expression below can be used to estimate $T_2$, as derived in the Appendix.
@@ -167,7 +165,7 @@ For each phase cycle $j$, the 2D pc-bSSFP signal in a pixel is the integral of t
   \underbrace{\int_{z}
     \frac{|P(z)|}{1-q(z)\cos(\theta-\phi_j)}\,\mathrm{d}z}_{I_j}.
 \end{equation}
-If the slice produces a nonzero signal, $I_j$ is positive, so the integrated signal has the same phase as every nonzero local signal for that phase cycle. However, $I_j$ can vary across phase cycles, changing the signal magnitudes by different amounts and distorting the elliptical trajectory. This is illustrated in Figure~\ref{fig:slice_profiles} with two excitation time-bandwidth products (TBPs). Slice integration changes the magnitudes while preserving the phase at each phase cycle.
+$I_j$ is generally positive, so the integrated signal has the same phase as every nonzero local signal for that phase cycle. However, $I_j$ can vary across phase cycles, changing the signal magnitudes by different amounts and distorting the elliptical trajectory. This is illustrated in Figure~\ref{fig:slice_profiles} with two excitation time-bandwidth products (TBPs). Slice integration changes the magnitudes while preserving the phase at each phase cycle.
 
 \begin{figure}[h]
     \centering
@@ -213,7 +211,9 @@ Three-dimensional pc-bSSFP data were also acquired in a custom-built NiCl$_2$- a
 
 \subsection{Data analysis}
 
-The images were first processed to remove Gibbs ringing based on sub-voxel shifts. Global drifts in phase (e.g., from center frequency drift) were then corrected between batches by defining $a = G_{11} + i G_{21}=P(1-Q)$ and $b = G_{12} + i G_{22}=iP(1+Q)$ and noting that $Q$ can be calculated as $Q=-(a + ib)/(a - ib)$ whose phase is given by $\arg Q = \theta + \Delta \theta$. A mean $\Delta \theta$ was then estimated by a phase difference between the current batch of phase cycles and the first batch. This phase was subtracted from the respective batch. Note that within each batch of eight phase cycles, it was assumed that there was no phase drift present. The proposed phase-based $T_2$ estimation was compared with seven other pc-bSSFP fitting methods: a configuration state method MIRACLE, PLANET ellipse fitting, constrained ellipse fitting (CELF), a linearized signal model followed by nonlinear refinement (LORE-GN), the algebraic method ORACLE with explicit modeling of pc-bSSFP signal aliasing at low $N$, the robust $T_2$ method of Bieri et al. solved with variable projection (VARPRO), and inference of a neural network trained on simulated data (SVNN). $T_2$ maps were generated from each individual batch of eight phase cycles as well as for 16 and all 32 phase cycles. The estimated $T_2$ times within each vial of the phantom were compared with the calibrated vendor-provided values at 21$^\circ$C. As the expected sensitivity to $T_2$ with any of these techniques decreases as $T_2$ becomes much larger than the TR, the analysis was restricted to phantom vials with a TR below 400 ms. 
+The images were first processed to remove Gibbs ringing based on sub-voxel shifts. Global drifts in phase (e.g., from center frequency drift) were then corrected between batches by defining $a = G_{11} + i G_{21}=P(1-Q)$ and $b = G_{12} + i G_{22}=iP(1+Q)$ and noting that $Q$ can be calculated as $Q=-(a + ib)/(a - ib)$ whose phase is given by $\arg Q = \theta + \Delta \theta$. A mean $\Delta \theta$ was then estimated by a phase difference between the current batch of phase cycles and the first batch. This phase was subtracted from the respective batch. Note that within each batch of eight phase cycles, it was assumed that there was no phase drift present. The proposed phase-based $T_2$ estimation was compared with seven other pc-bSSFP fitting methods: a configuration state method MIRACLE, PLANET ellipse fitting, constrained ellipse fitting (CELF), a linearized signal model followed by nonlinear refinement (LORE-GN), the algebraic method ORACLE with explicit modeling of pc-bSSFP signal aliasing at low $N$, the robust $T_2$ method of Bieri et al. solved with variable projection (VARPRO), and inference of a neural network trained on simulated data (SVNN). $T_2$ maps were generated from each individual batch of eight phase cycles as well as for 16 and all 32 phase cycles. 
+
+The estimated $T_2$ times within each vial of the phantom were compared with the calibrated vendor-provided values at 21$^\circ$C, and the mean absolute percent error (MAPE) was recorded. A non-parametric two-sided exact paired sign-flip test was used to compare MAPE values between the phase-based approach and the existing methods at different TBP and $N$ values. Correction for multiple comparisons was performed using a Holm p-value adjustment. As the expected sensitivity to $T_2$ with all of these techniques decreases as $T_2$ becomes much larger than the TR, the analysis was restricted to phantom vials with a TR below 300 ms. 
 
 \section{Results} 
 

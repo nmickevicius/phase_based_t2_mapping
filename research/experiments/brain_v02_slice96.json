@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "title": "Vol02 axial slice 96: phase-cycled T2 comparison",
+  "goal": "Generate eight-method N=12 T2 maps on linear/log scales and compare phase-only estimates on scout slice 96 with four maps and a paired-voxel scatter plot.",
+  "method": "Verify and reconstruct the raw Cartesian scan with twixtools. Combine complex coils with common phase-preserving weights and perform 2D complex Gibbs unringing before fitting. Use the published increasing RF phase schedule, timestamp-based TR, a fixed signal mask and a schedule-matched SVNN model. Compare the 12- and 4-cycle estimates with the 90/270-degree dual estimates at zero and full-profile theta. For masked finite pairs with N=12 T2 in the inclusive range 0 to 200 ms, fit N=2 known-theta T2 on N=12 phase-based T2 by ordinary least squares with an intercept; report regression R-squared and RMSE relative to identity. Set both scatter axes to 0 to 200 ms without filtering on N=2 T2.",
+  "script": "research/scripts/render_brain_v02_slice96.py",
+  "inputs": [
+    {
+      "name": "maps"
+    },
+    {
+      "name": "qc"
+    }
+  ],
+  "reproduction": {
+    "script": "research/scripts/calculate_brain_v02_slice96.py",
+    "sources": [
+      "research/scripts/calculate_brain_v02_slice96.py",
+      "research/scripts/calculate_brain_v01_coils.py",
+      "research/scripts/calculate_brain_v02_coils.py",
+      "research/vendor/__init__.py",
+      "research/vendor/config.py",
+      "research/vendor/dual.py",
+      "research/vendor/gibbs.py",
+      "research/vendor/numerics.py",
+      "research/vendor/phase.py",
+      "research/vendor/phase_drift.py",
+      "research/vendor/scan.py",
+      "research/vendor/batchfit/__init__.py",
+      "research/vendor/batchfit/_initialization.py",
+      "research/vendor/batchfit/_numerics.py",
+      "research/vendor/batchfit/_optimization.py",
+      "research/vendor/batchfit/config.py",
+      "research/vendor/batchfit/configurations.py",
+      "research/vendor/batchfit/maps.py",
+      "research/vendor/batchfit/methods/__init__.py",
+      "research/vendor/batchfit/methods/celf.py",
+      "research/vendor/batchfit/methods/lore_gn.py",
+      "research/vendor/batchfit/methods/miracle.py",
+      "research/vendor/batchfit/methods/oracle.py",
+      "research/vendor/batchfit/methods/phase.py",
+      "research/vendor/batchfit/methods/planet.py",
+      "research/vendor/batchfit/methods/svnn.py",
+      "research/vendor/batchfit/methods/varpro.py",
+      "research/vendor/batchfit/signal.py",
+      "research/vendor/batchfit/pooled_svnn.py"
+    ],
+    "inputs": [
+      {
+        "name": "observations",
+        "resource": "pole-to-pole-bssfp-data",
+        "path": "V02_Scan04_Cartesian_nPCs12_DH1000_TR5_965BW_TA20min.dat",
+        "role": "raw"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "maps",
+        "path": "vol02_slice96_maps.npz"
+      },
+      {
+        "name": "qc",
+        "path": "vol02_slice96_qc.json"
+      }
+    ]
+  },
+  "outputs": [
+    {
+      "path": "vol02_slice96_maps.npz",
+      "title": "Voxelwise fits, masks and failure codes",
+      "kind": "file"
+    },
+    {
+      "path": "vol02_slice96_qc.json",
+      "title": "Slice reconstruction and fitting QC",
+      "kind": "file"
+    },
+    {
+      "path": "vol02_slice96_n12_linear.png",
+      "title": "Eight methods, linear scale",
+      "kind": "figure",
+      "widthInches": 13,
+      "heightInches": 7
+    },
+    {
+      "path": "vol02_slice96_n12_linear.pdf",
+      "title": "Eight methods, linear scale",
+      "kind": "figure",
+      "widthInches": 13,
+      "heightInches": 7
+    },
+    {
+      "path": "vol02_slice96_n12_log.png",
+      "title": "Eight methods, log scale",
+      "kind": "figure",
+      "widthInches": 13,
+      "heightInches": 7
+    },
+    {
+      "path": "vol02_slice96_n12_log.pdf",
+      "title": "Eight methods, log scale",
+      "kind": "figure",
+      "widthInches": 13,
+      "heightInches": 7
+    },
+    {
+      "path": "vol02_slice96_dual_pc.png",
+      "title": "Dual-cycle phase-only comparison and paired-voxel scatter",
+      "kind": "figure",
+      "widthInches": 15,
+      "heightInches": 8
+    },
+    {
+      "path": "vol02_slice96_dual_pc.pdf",
+      "title": "Dual-cycle phase-only comparison and paired-voxel scatter",
+      "kind": "figure",
+      "widthInches": 15,
+      "heightInches": 8
+    },
+    {
+      "path": "vol02_slice96_dual_pc_scatter.csv",
+      "title": "Paired-voxel scatter fit and agreement metrics",
+      "kind": "table"
+    }
+  ],
+  "timeoutSeconds": 7200,
+  "autoRun": true
+}

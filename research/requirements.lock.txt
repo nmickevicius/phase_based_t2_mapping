@@ -1,4 +1,4 @@
-# Inputs e570e255a85033322857ba817a9c24a93fdaffdf969b463fef1cad49aa362aad
+# Inputs c4842ff057b269a81b854ebf774ec41127677059f8208c0a14dad7214d60517a
 # Python 3.12.7; darwin/arm64
 contourpy==1.3.3
 cycler==0.12.1
@@ -26,5 +26,7 @@ scipy==1.11.4
 sympy==1.14.0
 tifffile==2026.3.3
 torch==2.3.1
+tqdm==4.67.1
+twixtools==0.24
 typing_extensions==4.16.0
 tzdata==2026.6

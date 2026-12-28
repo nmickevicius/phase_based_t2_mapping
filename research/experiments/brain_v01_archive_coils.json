@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "title": "Vol01 archive: 12-volume Cartesian coil reconstruction",
+  "goal": "Reconstruct all 12 Cartesian acquisition volumes from the original Vol01 ZIP and export complex coil images and an axial scout for matching to Figure 8.",
+  "method": "Stream only the published Cartesian ZIP member to temporary workspace. Verify its published size and CRC-32, then use twixtools and the validated Cartesian grid checks before centered 3D inverse FFT, central readout crop and quaternion-based axial reformat. Require all 12 complete volumes; do not assign RF phases, fit T2, or apply scanner raw-data correction factors.",
+  "script": "research/scripts/render_brain_v01_coils.py",
+  "inputs": [
+    {
+      "name": "coil-images"
+    },
+    {
+      "name": "twix-qc"
+    }
+  ],
+  "reproduction": {
+    "script": "research/scripts/calculate_brain_v01_archive_coils.py",
+    "sources": [
+      "research/scripts/calculate_brain_v01_coils.py",
+      "research/scripts/calculate_brain_v01_archive_coils.py",
+      "research/scripts/audit_brain_v01_twix.py"
+    ],
+    "inputs": [
+      {
+        "name": "observations",
+        "resource": "pole-to-pole-bssfp-data",
+        "path": "data_brain_V01.zip",
+        "role": "raw"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "coil-images",
+        "path": "coil_images.h5"
+      },
+      {
+        "name": "twix-qc",
+        "path": "twix_qc.json"
+      }
+    ]
+  },
+  "outputs": [
+    {
+      "path": "coil_images.h5",
+      "title": "Vol01 complex coil images",
+      "kind": "file"
+    },
+    {
+      "path": "twix_qc.json",
+      "title": "Acquisition completeness and reconstruction QC",
+      "kind": "file"
+    },
+    {
+      "path": "vol01_axial_scout.png",
+      "title": "Numbered axial scout (PNG)",
+      "kind": "figure",
+      "widthInches": 16,
+      "heightInches": 18
+    },
+    {
+      "path": "vol01_axial_scout.pdf",
+      "title": "Numbered axial scout (PDF)",
+      "kind": "figure",
+      "widthInches": 16,
+      "heightInches": 18
+    }
+  ],
+  "timeoutSeconds": 7200,
+  "autoRun": true
+}

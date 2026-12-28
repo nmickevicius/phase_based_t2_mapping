@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "title": "Vol02 axial slice 96: anatomical ROI dual-cycle comparison",
+  "goal": "Compare paired N=12 and N=2 mean T2 in three manually selected cortical gray-matter ROIs and three unchanged white-matter ROIs, without between-cycle phase correction.",
+  "method": "Reconstruct raw Vol02 by 3D FFT, retain the oriented axial slice 96 and use the existing coil combination and unringing. Select three cortical ribbon masks from the measured RMS magnitude scout without using T2 maps to place them: two frontal and one posterior. Replace the earlier putative caudate ROIs; retain the original WM1–WM3 masks unchanged. Tissue labels are visual, not segmentation-validated; cortical partial volume is possible. Preserve the 2x2 map layout and use the uncorrected known-theta 90/270-degree estimate in the scatter. Use the same finite voxels in each ROI for both means and sample SDs, with no additional T2 range cutoff. Blank summaries and omit points for ROIs with fewer than two paired voxels.",
+  "script": "research/scripts/render_brain_v02_roi_comparison.py",
+  "inputs": [
+    {
+      "name": "maps"
+    }
+  ],
+  "timeoutSeconds": 7200,
+  "autoRun": true,
+  "reproduction": {
+    "script": "research/scripts/calculate_brain_v02_roi_comparison.py",
+    "sources": [
+      "research/scripts/calculate_brain_v02_roi_comparison.py",
+      "research/scripts/calculate_brain_v02_slice96.py",
+      "research/scripts/calculate_brain_v01_coils.py",
+      "research/scripts/calculate_brain_v02_coils.py",
+      "research/vendor/__init__.py",
+      "research/vendor/config.py",
+      "research/vendor/dual.py",
+      "research/vendor/gibbs.py",
+      "research/vendor/numerics.py",
+      "research/vendor/phase.py",
+      "research/vendor/phase_drift.py",
+      "research/vendor/scan.py",
+      "research/vendor/batchfit/__init__.py",
+      "research/vendor/batchfit/_initialization.py",
+      "research/vendor/batchfit/_numerics.py",
+      "research/vendor/batchfit/_optimization.py",
+      "research/vendor/batchfit/config.py",
+      "research/vendor/batchfit/configurations.py",
+      "research/vendor/batchfit/maps.py",
+      "research/vendor/batchfit/methods/__init__.py",
+      "research/vendor/batchfit/methods/celf.py",
+      "research/vendor/batchfit/methods/lore_gn.py",
+      "research/vendor/batchfit/methods/miracle.py",
+      "research/vendor/batchfit/methods/oracle.py",
+      "research/vendor/batchfit/methods/phase.py",
+      "research/vendor/batchfit/methods/planet.py",
+      "research/vendor/batchfit/methods/svnn.py",
+      "research/vendor/batchfit/methods/varpro.py",
+      "research/vendor/batchfit/signal.py",
+      "research/vendor/batchfit/pooled_svnn.py"
+    ],
+    "inputs": [
+      {
+        "name": "observations",
+        "resource": "pole-to-pole-bssfp-data",
+        "path": "V02_Scan04_Cartesian_nPCs12_DH1000_TR5_965BW_TA20min.dat",
+        "role": "raw"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "maps",
+        "path": "vol02_slice96_roi_maps.npz"
+      }
+    ]
+  },
+  "outputs": [
+    {
+      "path": "vol02_slice96_dual_pc_roi.png",
+      "title": "Uncorrected dual-cycle comparison with ROI means",
+      "kind": "figure",
+      "widthInches": 15,
+      "heightInches": 8
+    },
+    {
+      "path": "vol02_slice96_dual_pc_roi.pdf",
+      "title": "Uncorrected dual-cycle comparison with ROI means",
+      "kind": "figure",
+      "widthInches": 15,
+      "heightInches": 8
+    },
+    {
+      "path": "vol02_slice96_roi_overlay.png",
+      "title": "Anatomical ROI locations on measured magnitude",
+      "kind": "figure",
+      "widthInches": 8,
+      "heightInches": 8
+    },
+    {
+      "path": "vol02_slice96_roi_overlay.pdf",
+      "title": "Anatomical ROI locations on measured magnitude",
+      "kind": "figure",
+      "widthInches": 8,
+      "heightInches": 8
+    },
+    {
+      "path": "vol02_slice96_dual_pc_roi_summary.csv",
+      "title": "ROI coordinates, paired coverage, means and SDs",
+      "kind": "table"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "title": "Vol01 Twix integrity and readout recovery audit",
+  "goal": "Determine whether all twelve Vol01 Cartesian volumes can be reconstructed from uniquely identifiable measured readouts.",
+  "method": "Compare the linked file length and CRC-32 with the published Vol01 archive member manifest (Zenodo record 18098352). Scan the entire imaging measurement without assuming alignment after damaged bytes. Require agreement between scan and channel headers, the acquisition ordinal, and the Cartesian grid. Report coverage and ambiguous candidates without replacing any measured data.",
+  "script": "research/scripts/render_brain_v01_twix_audit.py",
+  "inputs": [
+    {
+      "name": "coverage"
+    }
+  ],
+  "reproduction": {
+    "script": "research/scripts/audit_brain_v01_twix.py",
+    "sources": [
+      "research/scripts/audit_brain_v01_twix.py"
+    ],
+    "inputs": [
+      {
+        "name": "observations",
+        "resource": "data-brain-v01",
+        "path": "V01_Scan04_Cartesian_nPCs12_DH1000_TR5_965BW_TA20min.dat",
+        "role": "raw"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "coverage",
+        "path": "twix_coverage.json"
+      }
+    ]
+  },
+  "outputs": [
+    {
+      "path": "twix_coverage.json",
+      "title": "Vol01 integrity and reconstruction coverage",
+      "kind": "file"
+    },
+    {
+      "path": "twix_volume_coverage.csv",
+      "title": "Verified Cartesian readout coverage per volume",
+      "kind": "table"
+    }
+  ],
+  "timeoutSeconds": 3600
+}

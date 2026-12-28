@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "title": "Vol01 Cartesian coil reconstruction and axial scout",
+  "goal": "Recover complete complex coil images from Vol01 and provide a numbered scout for comparison with Figure 8 (doi:10.1002/mrm.70237).",
+  "method": "Read Siemens headers and Cartesian readouts with twixtools. Validate each volume grid in acquisition order, verify channel identifiers and readout counters, stop at the first invalid readout and exclude incomplete volumes. Use centered 3D inverse FFT, central readout crop and quaternion-based axial reformat. Export complex coil images and the first-volume root-sum-of-squares scout. No fitting, RF phase assignment or scanner raw-data correction factors are applied.",
+  "script": "research/scripts/render_brain_v01_coils.py",
+  "inputs": [
+    {
+      "name": "coil-images"
+    },
+    {
+      "name": "twix-qc"
+    }
+  ],
+  "reproduction": {
+    "script": "research/scripts/calculate_brain_v01_coils.py",
+    "sources": [
+      "research/scripts/calculate_brain_v01_coils.py"
+    ],
+    "inputs": [
+      {
+        "name": "observations",
+        "resource": "data-brain-v01",
+        "path": "V01_Scan04_Cartesian_nPCs12_DH1000_TR5_965BW_TA20min.dat",
+        "role": "raw"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "coil-images",
+        "path": "coil_images.h5"
+      },
+      {
+        "name": "twix-qc",
+        "path": "twix_qc.json"
+      }
+    ]
+  },
+  "outputs": [
+    {
+      "path": "coil_images.h5",
+      "title": "Vol01 complex coil images",
+      "kind": "file"
+    },
+    {
+      "path": "twix_qc.json",
+      "title": "Acquisition completeness and reconstruction QC",
+      "kind": "file"
+    },
+    {
+      "path": "vol01_axial_scout.png",
+      "title": "Numbered axial scout (PNG)",
+      "kind": "figure",
+      "widthInches": 16,
+      "heightInches": 18
+    },
+    {
+      "path": "vol01_axial_scout.pdf",
+      "title": "Numbered axial scout (PDF)",
+      "kind": "figure",
+      "widthInches": 16,
+      "heightInches": 18
+    }
+  ],
+  "timeoutSeconds": 7200
+}

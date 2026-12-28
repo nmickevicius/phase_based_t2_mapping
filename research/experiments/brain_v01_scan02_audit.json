@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "title": "Vol01 pole-to-pole Scan 02 integrity audit",
+  "goal": "Assess whether the archive contains a verifiable 12-block radial acquisition for reconstruction.",
+  "method": "Stream only Scan 02 from the linked ZIP, preserving CRC validation. Check Siemens scan and channel headers at nominal 200-spoke by 89-shot block positions. Distinguish matching headers from verified data and do not reconstruct images.",
+  "script": "research/scripts/render_brain_v01_scan02_audit.py",
+  "inputs": [
+    {
+      "name": "integrity"
+    }
+  ],
+  "reproduction": {
+    "script": "research/scripts/audit_brain_v01_scan02.py",
+    "sources": [
+      "research/scripts/audit_brain_v01_scan02.py"
+    ],
+    "inputs": [
+      {
+        "name": "observations",
+        "resource": "pole-to-pole-bssfp-data",
+        "path": "data_brain_V01.zip",
+        "role": "raw"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "integrity",
+        "path": "scan02_integrity.json"
+      }
+    ]
+  },
+  "outputs": [
+    {
+      "path": "scan02_integrity.json",
+      "title": "Scan 02 ZIP integrity and readout diagnostics",
+      "kind": "file"
+    },
+    {
+      "path": "scan02_coverage.csv",
+      "title": "Scan 02 nominal acquisition coverage",
+      "kind": "table"
+    }
+  ],
+  "timeoutSeconds": 3600
+}
