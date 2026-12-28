@@ -1,8 +1,8 @@
 {
   "version": 1,
   "title": "Vol02 slice 96: phase-corrected N=2 maps and color-matched ROIs",
-  "goal": "Display the original four map panels, measured grayscale ROI locations, and the phase-corrected N=2 versus N=12 ROI means.",
-  "method": "Reconstruct raw Vol02 slice 96, apply unringing and reuse the existing spatially cross-fitted phase correction with theta from the ten complementary cycles for the known-theta N=2 map. Retain the original uncorrected theta-zero comparator, the phase-based N=12 and N=4 maps, and the prior candidate and white-matter ROIs without re-ranking. Show matched-voxel means with within-ROI sample SD error bars and a dashed identity line. Each point matches an outline by color alone. The candidates are exploratory, not confirmed cortical gray matter.",
+  "goal": "Display the four T2 map panels with ROI outlines on the N=12 map alongside the phase-corrected N=2 versus N=12 ROI means.",
+  "method": "Reconstruct raw Vol02 slice 96, apply unringing and reuse the existing spatially cross-fitted phase correction with theta from the ten complementary cycles for the known-theta N=2 map. Retain the original uncorrected theta-zero comparator, the phase-based N=12 and N=4 maps, and the prior candidate and white-matter ROIs without re-ranking. Show matched-voxel means with within-ROI sample SD error bars and a dashed identity line. Each point matches a colored ROI outline over the N=12 phase-based map; the separate grayscale image is omitted. The short known-theta panel title does not change the phase-corrected fit. The candidates are exploratory, not confirmed cortical gray matter.",
   "script": "research/scripts/render_brain_v02_roi_composite.py",
   "inputs": [
     {
@@ -72,16 +72,16 @@
   "outputs": [
     {
       "path": "vol02_slice96_dual_pc_corrected_roi.png",
-      "title": "Phase-corrected T2 maps, ROI locations, and paired ROI means",
+      "title": "Phase-corrected T2 map comparison with ROI overlay and paired means",
       "kind": "figure",
-      "widthInches": 15,
+      "widthInches": 11.6,
       "heightInches": 6.7
     },
     {
       "path": "vol02_slice96_dual_pc_corrected_roi.pdf",
-      "title": "Phase-corrected T2 maps, ROI locations, and paired ROI means",
+      "title": "Phase-corrected T2 map comparison with ROI overlay and paired means",
       "kind": "figure",
-      "widthInches": 15,
+      "widthInches": 11.6,
       "heightInches": 6.7
     },
     {

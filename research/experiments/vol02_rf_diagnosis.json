@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "title": "Vol02 abdominal bSSFP — RF assignment versus inter-scan phase mismatch",
+  "goal": "Determine whether a different relative RF order or a bounded receive-phase mismatch better explains poor phase-based N=4 T2 coverage, without changing production labels or reconstruction across candidates.",
+  "method": "Reconstruct selected axial slices once from raw Philips .list/.data pairs using delay-calibrated shared complex CG-SENSE. Compare all six cyclic-order representatives with scan 006 fixed at zero. Score directed predictions of the omitted cycle with matched voxel support on separate training and held-out slices, with and without training-only global phase-offset estimates. Show N=4 maps at 0–200 ms; no formal statistical tests.",
+  "script": "research/scripts/render_vol02_rf_diagnosis.py",
+  "inputs": [
+    {
+      "name": "rf-diagnosis"
+    },
+    {
+      "name": "rf-maps"
+    }
+  ],
+  "reproduction": {
+    "script": "research/scripts/calculate_vol02_rf_diagnosis.py",
+    "sources": [
+      "research/scripts/calculate_vol02_rf_diagnosis.py",
+      "research/scripts/calculate_vol02_bssfp.py",
+      "research/scripts/vol02_bssfp_parameters.json",
+      "research/vendor/__init__.py",
+      "research/vendor/vol02_stack_of_stars.py",
+      "research/vendor/vol02_calibration.py",
+      "research/vendor/vol02_vane/__init__.py",
+      "research/vendor/vol02_vane/_cancel.py",
+      "research/vendor/vol02_vane/_pilot_tone_filter.py",
+      "research/vendor/vol02_vane/_receiver_alignment.py",
+      "research/vendor/vol02_vane/_spokes.py",
+      "research/vendor/vol02_vane/radial.py",
+      "research/vendor/vol02_vane/ring.py",
+      "research/vendor/vol02_sense.py"
+    ],
+    "inputs": [
+      {
+        "name": "list-004",
+        "resource": "vol02",
+        "path": "raw_004.list",
+        "role": "raw"
+      },
+      {
+        "name": "data-004",
+        "resource": "vol02",
+        "path": "raw_004.data",
+        "role": "raw"
+      },
+      {
+        "name": "list-005",
+        "resource": "vol02",
+        "path": "raw_005.list",
+        "role": "raw"
+      },
+      {
+        "name": "data-005",
+        "resource": "vol02",
+        "path": "raw_005.data",
+        "role": "raw"
+      },
+      {
+        "name": "list-006",
+        "resource": "vol02",
+        "path": "raw_006.list",
+        "role": "raw"
+      },
+      {
+        "name": "data-006",
+        "resource": "vol02",
+        "path": "raw_006.data",
+        "role": "raw"
+      },
+      {
+        "name": "list-007",
+        "resource": "vol02",
+        "path": "raw_007.list",
+        "role": "raw"
+      },
+      {
+        "name": "data-007",
+        "resource": "vol02",
+        "path": "raw_007.data",
+        "role": "raw"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "rf-diagnosis",
+        "path": "rf-diagnosis.json"
+      },
+      {
+        "name": "rf-maps",
+        "path": "rf-maps.npz"
+      }
+    ]
+  },
+  "outputs": [
+    {
+      "path": "vol02-rf-diagnosis.png",
+      "kind": "figure",
+      "title": "Held-out N=4 comparison across phase-order hypotheses",
+      "widthInches": 14,
+      "heightInches": 8
+    },
+    {
+      "path": "vol02-rf-candidates.csv",
+      "kind": "table",
+      "title": "Prediction errors and valid fractions for RF assignment candidates"
+    },
+    {
+      "path": "vol02-rf-diagnosis.json",
+      "kind": "file",
+      "title": "RF-label diagnosis, offsets, and reconstruction QC"
+    },
+    {
+      "path": "vol02-rf-comparison-maps.npz",
+      "kind": "file",
+      "title": "Unclipped held-out N=4 maps by assignment hypothesis"
+    }
+  ],
+  "timeoutSeconds": 3600
+}

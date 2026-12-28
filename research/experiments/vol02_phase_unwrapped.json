@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "title": "Vol02 abdominal bSSFP — unwrapped grayscale phase contrast",
+  "goal": "Compare unwrapped phase before and after exploratory smooth-background subtraction, and view grayscale magnitude–phase blends, without estimating T2.",
+  "method": "Reconstruct the nominal ±90° pair from LIST/DATA with shared timing and gradient-delay calibration, whitening, coil compression, and direct radial gridding. Grow phase on the largest common high-signal component per slice, prioritizing strong complex cross-products and small wrapped edge differences. Subtract a robust, mask-normalized spatial Gaussian background (sigma = one eighth of the matrix). This is not a time-resolved B0 drift measurement. Compare shared-window grayscale phase maps and display-only blends with 0%, 35%, 70%, and 100% corrected phase.",
+  "script": "research/scripts/render_vol02_phase_unwrapped.py",
+  "inputs": [
+    {
+      "name": "phase-views"
+    },
+    {
+      "name": "phase-qc"
+    }
+  ],
+  "reproduction": {
+    "script": "research/scripts/calculate_vol02_phase_unwrapped.py",
+    "sources": [
+      "research/scripts/calculate_vol02_phase_unwrapped.py",
+      "research/scripts/calculate_vol02_phase_contrast.py",
+      "research/scripts/vol02_bssfp_parameters.json",
+      "research/vendor/__init__.py",
+      "research/vendor/vol02_stack_of_stars.py",
+      "research/vendor/vol02_calibration.py",
+      "research/vendor/vol02_vane/__init__.py",
+      "research/vendor/vol02_vane/_cancel.py",
+      "research/vendor/vol02_vane/_pilot_tone_filter.py",
+      "research/vendor/vol02_vane/_receiver_alignment.py",
+      "research/vendor/vol02_vane/_spokes.py",
+      "research/vendor/vol02_vane/radial.py",
+      "research/vendor/vol02_vane/ring.py",
+      "research/vendor/vol02_sense.py"
+    ],
+    "inputs": [
+      {
+        "name": "list-005",
+        "resource": "vol02",
+        "path": "raw_005.list",
+        "role": "raw"
+      },
+      {
+        "name": "data-005",
+        "resource": "vol02",
+        "path": "raw_005.data",
+        "role": "raw"
+      },
+      {
+        "name": "list-007",
+        "resource": "vol02",
+        "path": "raw_007.list",
+        "role": "raw"
+      },
+      {
+        "name": "data-007",
+        "resource": "vol02",
+        "path": "raw_007.data",
+        "role": "raw"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "phase-views",
+        "path": "phase-views.npz"
+      },
+      {
+        "name": "phase-qc",
+        "path": "phase-unwrapping-qc.json"
+      }
+    ]
+  },
+  "outputs": [
+    {
+      "path": "vol02-unwrapped-phase-qc.png",
+      "kind": "figure",
+      "title": "Unwrapped phase, smooth background, and corrected phase",
+      "widthInches": 12,
+      "heightInches": 9
+    },
+    {
+      "path": "vol02-unwrapped-phase-blends.png",
+      "kind": "figure",
+      "title": "Grayscale phase–magnitude blends at four phase weights",
+      "widthInches": 12,
+      "heightInches": 9
+    },
+    {
+      "path": "vol02-unwrapped-phase-arrays.npz",
+      "kind": "file",
+      "title": "Unclipped phase and magnitude arrays on the grown regions"
+    },
+    {
+      "path": "vol02-unwrapped-phase-qc.json",
+      "kind": "file",
+      "title": "Per-slice unwrapping and background subtraction diagnostics"
+    }
+  ],
+  "timeoutSeconds": 3600
+}

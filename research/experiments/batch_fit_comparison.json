@@ -2,7 +2,7 @@
   "version": 1,
   "title": "Batch-resolved phantom T2 fitting comparison",
   "goal": "Refit all four batches independently at N=8 and a fixed N=4 subset per batch for every TBP.",
-  "method": "Start at measured post-GRAPPA coil images; recompute preprocessing, ROIs and applicable T2 maps. Compare paired vial-level errors against the 21 C workbook values. Display all batches in scatter plots and select a single illustrative N=8 batch across TBPs for maps.",
+  "method": "Start at measured post-GRAPPA coil images; recompute preprocessing, ROIs and applicable T2 maps. Compare paired vial-level errors against the 21 C workbook values. Display all batches in scatter plots and select a single illustrative N=8 batch across TBPs for maps. The manuscript composite stacks the same selected maps above the Batch 2 scatter panels.",
   "script": "research/scripts/render_batch_fit.py",
   "inputs": [
     {
@@ -209,6 +209,20 @@
       "kind": "figure",
       "widthInches": 24,
       "heightInches": 10
+    },
+    {
+      "path": "phantom_t2_combined_maps_scatter.png",
+      "title": "Selected phantom maps above Batch 2 scatter (PNG)",
+      "kind": "figure",
+      "widthInches": 7.5,
+      "heightInches": 6.5
+    },
+    {
+      "path": "phantom_t2_combined_maps_scatter.pdf",
+      "title": "Selected phantom maps above Batch 2 scatter (PDF)",
+      "kind": "figure",
+      "widthInches": 7.5,
+      "heightInches": 6.5
     },
     {
       "path": "statistical_report.md",

@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "title": "Vol02 abdominal bSSFP — adjoint versus phase-preserving CG-SENSE",
+  "goal": "Improve and diagnose motion-averaged N=4 and conditional N=2 T2 at TR=4.4 ms. Compare shared-geometry adjoint and data-consistent solves and distinguish phase-model errors from reconstruction errors.",
+  "method": "Read the raw Philips ADC and NOI files, perform VANE common receiver timing and RING/scalar delay validation, transform centered kz, and compare phase-preserving shared-sensitivity complex radial CG-SENSE with its matched bandlimited adjoint baseline. Quantify in-sample complex k-space fit, phase-model closure and directed consistency, motion-scout shifts and RF-label candidates. Display all T2 maps at 0–200 ms without clipping numeric data.",
+  "script": "research/scripts/render_vol02_bssfp.py",
+  "inputs": [
+    {
+      "name": "calculated"
+    },
+    {
+      "name": "calculation-qc"
+    },
+    {
+      "name": "phase-label-audit"
+    }
+  ],
+  "reproduction": {
+    "script": "research/scripts/calculate_vol02_bssfp.py",
+    "sources": [
+      "research/scripts/calculate_vol02_bssfp.py",
+      "research/scripts/vol02_bssfp_parameters.json",
+      "research/vendor/__init__.py",
+      "research/vendor/vol02_stack_of_stars.py",
+      "research/vendor/vol02_calibration.py",
+      "research/vendor/vol02_vane/__init__.py",
+      "research/vendor/vol02_vane/_cancel.py",
+      "research/vendor/vol02_vane/_pilot_tone_filter.py",
+      "research/vendor/vol02_vane/_receiver_alignment.py",
+      "research/vendor/vol02_vane/_spokes.py",
+      "research/vendor/vol02_vane/radial.py",
+      "research/vendor/vol02_vane/ring.py",
+      "research/vendor/vol02_sense.py"
+    ],
+    "inputs": [
+      {
+        "name": "list-004",
+        "resource": "vol02",
+        "path": "raw_004.list",
+        "role": "raw"
+      },
+      {
+        "name": "data-004",
+        "resource": "vol02",
+        "path": "raw_004.data",
+        "role": "raw"
+      },
+      {
+        "name": "list-005",
+        "resource": "vol02",
+        "path": "raw_005.list",
+        "role": "raw"
+      },
+      {
+        "name": "data-005",
+        "resource": "vol02",
+        "path": "raw_005.data",
+        "role": "raw"
+      },
+      {
+        "name": "list-006",
+        "resource": "vol02",
+        "path": "raw_006.list",
+        "role": "raw"
+      },
+      {
+        "name": "data-006",
+        "resource": "vol02",
+        "path": "raw_006.data",
+        "role": "raw"
+      },
+      {
+        "name": "list-007",
+        "resource": "vol02",
+        "path": "raw_007.list",
+        "role": "raw"
+      },
+      {
+        "name": "data-007",
+        "resource": "vol02",
+        "path": "raw_007.data",
+        "role": "raw"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "calculated",
+        "path": "calculated.npz"
+      },
+      {
+        "name": "calculation-qc",
+        "path": "calculation-qc.json"
+      },
+      {
+        "name": "phase-label-audit",
+        "path": "phase-label-audit.json"
+      }
+    ]
+  },
+  "outputs": [
+    {
+      "path": "vol02-bssfp-preview.png",
+      "title": "Motion-averaged adjoint/SENSE and N=2 T2, 0–200 ms",
+      "kind": "figure",
+      "widthInches": 15,
+      "heightInches": 8
+    },
+    {
+      "path": "vol02-bssfp-summary.csv",
+      "title": "Descriptive map coverage and quantiles",
+      "kind": "table"
+    },
+    {
+      "path": "vol02-bssfp-maps.npz",
+      "title": "Full-volume adjoint and SENSE T2, complex cycle images and phase QC",
+      "kind": "file"
+    },
+    {
+      "path": "vol02-bssfp-qc.json",
+      "title": "Reconstruction and phase-estimation provenance",
+      "kind": "file"
+    },
+    {
+      "path": "vol02-bssfp-phase-labels.csv",
+      "title": "RF-label candidate scores overall and by slice",
+      "kind": "table"
+    },
+    {
+      "path": "vol02-bssfp-phase-labels.json",
+      "title": "RF label audit details and identifiability limits",
+      "kind": "file"
+    }
+  ],
+  "timeoutSeconds": 3600
+}

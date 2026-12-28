@@ -331,6 +331,126 @@
         }
       ],
       "adaptation": "Retains the simulation-based training protocol and schedule checks via the existing vendored SVNN implementation; uses only the actual RF schedule, returns a local in-memory checkpoint and deterministic training record, and omits external cache and report I/O."
+    },
+    {
+      "target": "research/vendor/vol02_stack_of_stars.py",
+      "origins": [
+        {
+          "resource": "vane-torch",
+          "path": "src/vanetorch/data/data.py",
+          "version": "0.1.0 (source content pinned by SHA-256)",
+          "sha256": "936021c29e8343ac014157aedfe7eb9e995a42baeb3ff7f24cb46d945e2965a0"
+        },
+        {
+          "resource": "vane-torch",
+          "path": "src/vanetorch/recon/operators.py",
+          "version": "0.1.0 (source content pinned by SHA-256)",
+          "sha256": "7759bd96c829bec6e29eb307c4b81e284e68359f7f642fddd10cd658a3e4cc14"
+        },
+        {
+          "resource": "vane-torch",
+          "path": "src/vanetorch/recon/bffe.py",
+          "version": "0.1.0 (source content pinned by SHA-256)",
+          "sha256": "7df9989e157b92d80c5ad3b76f19279833eee88c3cb7175f7a2291fc91bde94c"
+        }
+      ],
+      "adaptation": "NumPy/SciPy adaptation of Philips STD indexing, radial angle inference and coordinate normalization, centered kz-to-slice transform/crop, and explicit bFFE TR parsing. Nikolai Mickevicius is credited in the adapted module. Transverse Kaiser–Bessel gridding is project-specific; upstream application is not copied or called."
+    },
+    {
+      "target": "research/vendor/vol02_vane/ring.py",
+      "origins": [
+        {
+          "resource": "vane-torch",
+          "path": "src/vanetorch/recon/ring.py",
+          "version": "0.1.0 (source content pinned by SHA-256)",
+          "sha256": "707846c4e39826fe9e6402a4199ca4e6428ac9b191a1aaceb648c3b8bf68c3ed"
+        }
+      ],
+      "adaptation": "Relative import of packaged cancellation utility only; algorithm unchanged."
+    },
+    {
+      "target": "research/vendor/vol02_vane/radial.py",
+      "origins": [
+        {
+          "resource": "vane-torch",
+          "path": "src/vanetorch/recon/radial.py",
+          "version": "0.1.0 (source content pinned by SHA-256)",
+          "sha256": "070ad6a90ba21a59a19c46efce2a4336d5dfef1b954f5c14a84890d7025e1413"
+        }
+      ],
+      "adaptation": "Unmodified scalar readout calibration and shift tools."
+    },
+    {
+      "target": "research/vendor/vol02_vane/_spokes.py",
+      "origins": [
+        {
+          "resource": "vane-torch",
+          "path": "src/vanetorch/recon/_spokes.py",
+          "version": "0.1.0 (source content pinned by SHA-256)",
+          "sha256": "70dd9dee0e62507ac3111594ef628dc43de9bad0b805581bd832aa847a438ef1"
+        }
+      ],
+      "adaptation": "Unmodified valid-spoke layout utility."
+    },
+    {
+      "target": "research/vendor/vol02_vane/_receiver_alignment.py",
+      "origins": [
+        {
+          "resource": "vane-torch",
+          "path": "src/vanetorch/data/_receiver_alignment.py",
+          "version": "0.1.0 (source content pinned by SHA-256)",
+          "sha256": "422802284789841e453f2ac5eb0af214195f9982e733d916965cb595d5a32344"
+        }
+      ],
+      "adaptation": "Unmodified receiver timing validation from NOI."
+    },
+    {
+      "target": "research/vendor/vol02_vane/_pilot_tone_filter.py",
+      "origins": [
+        {
+          "resource": "vane-torch",
+          "path": "src/vanetorch/data/_pilot_tone_filter.py",
+          "version": "0.1.0 (source content pinned by SHA-256)",
+          "sha256": "9e4399ad2e9cde068160b252c5126fc283d8544f0be59cf271c29fcb034314df"
+        }
+      ],
+      "adaptation": "Unmodified tone detector needed by the receiver timing estimator."
+    },
+    {
+      "target": "research/vendor/vol02_vane/_cancel.py",
+      "origins": [
+        {
+          "resource": "vane-torch",
+          "path": "src/vanetorch/_cancel.py",
+          "version": "0.1.0 (source content pinned by SHA-256)",
+          "sha256": "c1f5fefc576e466f733766fb11e2476e52beca1092702a7b72f8bdf0a556902d"
+        }
+      ],
+      "adaptation": "Unmodified cancellation context, inactive in the StillTeX entry point."
+    },
+    {
+      "target": "research/vendor/vol02_calibration.py",
+      "origins": [
+        {
+          "resource": "vane-torch",
+          "path": "src/vanetorch/app/vane_4d.py",
+          "version": "0.1.0 (source content pinned by SHA-256)",
+          "sha256": "2824cc168873807a484ea9bd18c8c5c213f9c254be492136b0fb99aaacea2b12"
+        },
+        {
+          "resource": "vane-torch",
+          "path": "src/vanetorch/app/_motion_averaged.py",
+          "version": "0.1.0 (source content pinned by SHA-256)",
+          "sha256": "762b340d5dbf435455c0daa9f49048f652d86c3f542c62efaa44ae7c67f93b34"
+        },
+        {
+          "resource": "vane-torch",
+          "path": "src/vanetorch/data/_prewhiten.py",
+          "version": "0.1.0 (source content pinned by SHA-256)",
+          "sha256": "f61ef158d649bbe5a7d9231c2c0c81db55f89614addc19ade85f6d0c497fb9ff"
+        }
+      ],
+      "adaptation": "Project-specific unbinned Vol02 wrapper: common whitening from aligned NOI, shared validated delay operators, and per-scan gradient QC. No upstream application execution."
     }
   ]
 }

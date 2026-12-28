@@ -1,0 +1,26 @@
+{
+  "scan_phase_degrees": {
+    "006": 0,
+    "007": 90,
+    "004": 180,
+    "005": -90
+  },
+  "rf_assignment_source": "Author-proposed scan mapping; not recorded in the LIST headers",
+  "tr_ms": 4.4,
+  "tr_source": "Author-supplied abdominal protocol TR",
+  "conjugate_reconstructed_signal": false,
+  "foreground_fraction_of_p99_rss": 0.08,
+  "cycle_fraction_of_peak_rss": 0.025,
+  "minimum_abs_cos_theta": 0.15,
+  "calibration_slice_fractions": [
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7
+  ],
+  "sense_transverse_matrix": 256,
+  "sense_virtual_receivers": 4,
+  "sense_cg_iterations": 5,
+  "sense_ridge": 0.02
+}

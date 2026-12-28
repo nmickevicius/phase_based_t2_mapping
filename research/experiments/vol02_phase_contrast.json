@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "title": "Vol02 abdominal bSSFP — coil-combined phase contrast",
+  "goal": "Show the measured motion-averaged phase difference of nominal +90° raw_007 minus nominal −90° raw_005, without T2 or phase-model fitting.",
+  "method": "Calibrate shared receiver timing and gradient delay on the linked raw pair; use common noise whitening, coil compression and density-weighted radial gridding. Display the wrapped phase of the sum of matching coil cross-products, masking low signal in either scan. No respiratory bins, inter-scan phase offset correction, or parametric fitting.",
+  "script": "research/scripts/render_vol02_phase_contrast.py",
+  "inputs": [
+    {
+      "name": "phase-contrast"
+    }
+  ],
+  "reproduction": {
+    "script": "research/scripts/calculate_vol02_phase_contrast.py",
+    "sources": [
+      "research/scripts/calculate_vol02_phase_contrast.py",
+      "research/scripts/vol02_bssfp_parameters.json",
+      "research/vendor/__init__.py",
+      "research/vendor/vol02_stack_of_stars.py",
+      "research/vendor/vol02_calibration.py",
+      "research/vendor/vol02_vane/__init__.py",
+      "research/vendor/vol02_vane/_cancel.py",
+      "research/vendor/vol02_vane/_pilot_tone_filter.py",
+      "research/vendor/vol02_vane/_receiver_alignment.py",
+      "research/vendor/vol02_vane/_spokes.py",
+      "research/vendor/vol02_vane/radial.py",
+      "research/vendor/vol02_vane/ring.py",
+      "research/vendor/vol02_sense.py"
+    ],
+    "inputs": [
+      {
+        "name": "list-005",
+        "resource": "vol02",
+        "path": "raw_005.list",
+        "role": "raw"
+      },
+      {
+        "name": "data-005",
+        "resource": "vol02",
+        "path": "raw_005.data",
+        "role": "raw"
+      },
+      {
+        "name": "list-007",
+        "resource": "vol02",
+        "path": "raw_007.list",
+        "role": "raw"
+      },
+      {
+        "name": "data-007",
+        "resource": "vol02",
+        "path": "raw_007.data",
+        "role": "raw"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "phase-contrast",
+        "path": "phase-contrast.npz"
+      }
+    ]
+  },
+  "outputs": [
+    {
+      "path": "vol02-phase-contrast.png",
+      "kind": "figure",
+      "title": "Coil-combined +90° minus −90° bSSFP phase difference",
+      "widthInches": 10,
+      "heightInches": 4
+    }
+  ],
+  "timeoutSeconds": 3600
+}
