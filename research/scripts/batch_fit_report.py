@@ -4,7 +4,7 @@ from math import isfinite
 from batch_fit_stats import BOOTSTRAP_DRAWS, BOOTSTRAP_SEED, FAILURE_PENALTY_MS, compare_methods
 
 METHOD_NAMES = {
-    "celf": "CELF", "lore_gn": "LORE-GN", "miracle": "MIRACLE", "oracle": "ORACLE",
+    "slice_profile_fit": "Slice Profile Fit", "lore_gn": "LORE-GN", "miracle": "MIRACLE", "oracle": "ORACLE",
     "planet": "PLANET", "svnn": "SVNN (complex)", "varpro": "VARPRO",
 }
 ALPHA = 0.05
@@ -77,6 +77,9 @@ def write_statistical_report(run, rows):
         "The four batches are fit independently across TBP 2, 4, and 8. The N = 4 analysis uses "
         "every other acquired phase, starting at the first within each batch. The comparisons "
         "use all four batches, not just the batch illustrated in the combined map.",
+        "- **Slice Profile Fit.** Bounded complex nonlinear least squares using a cubic interpolant "
+        "of the Figure 3 finite-RF Bloch signal. Direct audits trigger local refits when the interpolant "
+        "misses the prediction tolerance. Final slice-grid checks do not establish T₂ identifiability.",
         "- **Primary outcome.** Each vial's loss within a batch and TBP is the absolute deviation "
         "of its valid-pixel mean from the manufacturer's 21 °C reference, weighted by the valid-pixel "
         f"fraction, plus {FAILURE_PENALTY_MS:g} ms times the failed-pixel fraction. This penalty is "

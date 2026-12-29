@@ -51,13 +51,13 @@
 
 \begin{abstract}
 
-    \noindent \textbf{Purpose:} 
-    
-    \noindent \textbf{Theory and Methods:} 
-    
-    \noindent \textbf{Results:}
-    
-    \noindent \textbf{Conclusion:}
+\noindent \textbf{Purpose:} 
+
+\noindent \textbf{Theory and Methods:} 
+
+\noindent \textbf{Results:}
+
+\noindent \textbf{Conclusion:} Analytical, phase-based $T_2$ mapping with phase-cycled bSSFP is feasible for the mitigation of slice profile effects in 2D acquisitions, and provides a means to obtain $T_2$ maps from as few as two phase cycling increments in both 2D and 3D scans.
     
 \end{abstract}
 
@@ -148,7 +148,7 @@ The phase difference between these two signals is given by $\Delta = \arg ( s_+ 
 \begin{equation}
   T_2 = \frac{TR}{\mathrm{asinh}\left(\cos\theta \cot \Delta\right)}
 \end{equation} 
-While this estimator is remarkably simple, it loses sensitivity to $T_2$ as $\cos\theta$ approaches zero. The phase difference $\Delta$ becomes less responsive to changes in $T_2$, making the estimate more sensitive to phase noise (Figure \ref{fig:dual_pc_sensitivity}). When $\cos\theta=0$, $\Delta$ is zero for all finite $T_2$, so even exact knowledge of $\theta$ does not allow $T_2$ to be recovered from the phase difference. The general method above avoids this by using at least three distinct phase cycles.
+While this estimator is remarkably simple, it loses sensitivity to $T_2$ as $\cos\theta$ approaches zero. The phase difference $\Delta$ becomes less responsive to changes in $T_2$, making the estimate more sensitive to phase noise (Figure \ref{fig:dual_pc_sensitivity}). When $\cos\theta=0$, $\Delta$ is zero for all $T_2$ values, so even exact knowledge of $\theta$ does not allow $T_2$ to be recovered from the phase difference. The general method above avoids this by using at least three distinct phase cycles.
 
 \begin{figure}[h]
     \centering
@@ -209,21 +209,22 @@ Two-dimensional pc-bSSFP data were acquired for time-bandwidth products of 2, 4,
 
 Three-dimensional pc-bSSFP data were also acquired in a custom-built NiCl$_2$- and MnCl$_2$-doped water quantitative imaging phantom with $T_2$ values designed to be in the range of 50 to 125 ms. The 3D pc-bSSFP data were collected with a spiral projection imaging (SPI) k-space trajectory. Parameters included a matrix size of 128$\times$128$\times$128, a WHIRLED PEAS spiral arm requiring 128 interleaves to sample at the Nyquist rate, a readout FOV of 280 mm in all directions, a flip angle of 15$^\circ$, TR of 7.64 ms, 16 equally spaced RF phase cycling increments, a 200 $\mu$s hard pulse for excitation, and a 4 $\mu$s readout dwell time. 
 
-In vivo datasets processed included 
+The dual-phase cycled phase-based $T_2$ mapping was also tested in an openly available 3D pc-bSSFP brain dataset acquired at 3T with flip angle of 20$^\circ$, TE/TR of 2.5/5.0 ms, matrix size of 192$\times$168$\times$120, isotropic resolution of 1.25 mm, and 12 phase cycles evenly spaced on the unit circle, which included phase cycling increments of $\pm90^\circ$ used for the dual-phase cycled, phase-based $T_2$ estimation. 
+
 
 \subsection{Data analysis}
 
-The images were first processed to remove Gibbs ringing based on sub-voxel shifts. Global drifts in phase (e.g., from center frequency drift) were then corrected between batches by defining $a = G_{11} + i G_{21}=P(1-Q)$ and $b = G_{12} + i G_{22}=iP(1+Q)$ and noting that $Q$ can be calculated as $Q=-(a + ib)/(a - ib)$ whose phase is given by $\arg Q = \theta + \Delta \theta$. A mean $\Delta \theta$ was then estimated by a phase difference between the current batch of phase cycles and the first batch. This phase was subtracted from the respective batch. Note that within each batch of eight phase cycles, it was assumed that there was no phase drift present. The proposed phase-based $T_2$ estimation was compared with seven other pc-bSSFP fitting methods: a configuration state method MIRACLE, PLANET ellipse fitting, constrained ellipse fitting (CELF), a linearized signal model followed by nonlinear refinement (LORE-GN), the algebraic method ORACLE with explicit modeling of pc-bSSFP signal aliasing at low $N$, the robust $T_2$ method of Bieri et al. solved with variable projection (VARPRO), and inference of a neural network trained on simulated data (SVNN). $T_2$ maps were generated from each individual batch of eight phase cycles as well as for 16 and all 32 phase cycles. 
+The images were first processed to remove Gibbs ringing based on sub-voxel shifts. Global drifts in phase (e.g., from center frequency drift) were then corrected between batches by defining $a = G_{11} + i G_{21}=P(1-Q)$ and $b = G_{12} + i G_{22}=iP(1+Q)$ and noting that $Q$ can be calculated as $Q=-(a + ib)/(a - ib)$ whose phase is given by $\arg Q = \theta + \Delta \theta$. A mean $\Delta \theta$ was then estimated by a phase difference between the current batch of phase cycles and the first batch. This phase was subtracted from the respective batch. Note that within each batch of eight phase cycles, it was assumed that there was no phase drift present. The proposed phase-based $T_2$ estimation was compared with seven other pc-bSSFP fitting methods: a configuration state method MIRACLE, PLANET ellipse fitting, a slice profile-aware fit, a linearized signal model followed by nonlinear refinement (LORE-GN), the algebraic method ORACLE with explicit modeling of pc-bSSFP signal aliasing at low $N$, the robust $T_2$ method of Bieri et al. solved with variable projection (VARPRO), and inference of a neural network trained on simulated data (SVNN). $T_2$ maps were generated from each individual batch of eight phase cycles as well as for 16 and all 32 phase cycles. The slice-profile fit used bounded nonlinear least squares to match the complex pc-bSSFP measurements to finite-RF Bloch predictions integrated across the slice for each phase cycle.
 
 The estimated $T_2$ times within each vial of the phantom were compared with the calibrated vendor-provided values at 21$^\circ$C, and the mean absolute percent error (MAPE) was recorded. A non-parametric two-sided exact paired sign-flip test was used to compare MAPE values between the phase-based approach and the existing methods at different TBP and $N$ values. Correction for multiple comparisons was performed using a Holm p-value adjustment. As the expected sensitivity to $T_2$ with all of these techniques decreases as $T_2$ becomes much larger than the TR, the analysis was restricted to phantom vials with a TR below 300 ms. 
 
 \section{Results} 
 
-Figure \ref{fig:phase_correction_tbp_scatter} shows measured complex-plane scatter plots in the same voxel for each of the acquired TBP values. With decreasing TBP values, the measured data are further distorted from their ideal elliptical shape. Using the first batch of eight phase cycles as a reference, each subsequent batch of eight phase cycles were phase-aligned as described above. The impact of the phase correction can be seen in the both the scatter plots and the phase-based $T_2$ maps. In the scatter plots, the outline of the distorted ellipse is less jagged after the correction. The impact of this correction is also seen in the $T_2$ maps, which, after correction, exhibit lower intra-vial variations in $T_2$.
+Figure \ref{fig:phase_correction_tbp_scatter} shows measured complex-plane scatter plots in the same voxel for each of the acquired TBP values. With decreasing TBP values, the measured data are further distorted from their ideal elliptical shape. Using the first batch of eight phase cycles as a reference, each subsequent batch of eight phase cycles were phase-aligned as described above. The impact of the phase correction can be seen in the both the scatter plots and the phase-based $T_2$ maps. In the scatter plots, the outline of the distorted ellipse is less jagged after the correction, and a slice-profile-aware nonlinear pc-bSSFP fit agrees well with the data and illustrates the distortion of the ellipse that worsens as TBP decreases. The impact of this correction is also seen in the phase-based $T_2$ maps, which, after correction, exhibit lower intra-vial variations in $T_2$.
 
 \begin{figure}[h]
     \centering
-    \includegraphics[width=\linewidth]{figures/figure_phase_correction_scatter_tbp.png}
+    \includegraphics[width=\linewidth]{figures/research/251a9778-1698-40c6-b6c8-313e3b497ffb-figure_phase_correction_scatter_tbp.png}
     \caption{Demonstration of worsening pc-bSSFP ellipse distortion with decreasing time-bandwidth product (TBP) value and impact of the per-batch phase drift correction on phase-based $T_2$ maps. The limits on the colormap for the these displayed $T_2$ maps were chosen to emphasize the pre-correction intra-vial $T_2$ variations rather than to show the full $T_2$ range of the phantom. }
     \label{fig:phase_correction_tbp_scatter}
 \end{figure}
@@ -231,63 +232,56 @@ Figure \ref{fig:phase_correction_tbp_scatter} shows measured complex-plane scatt
 
 \begin{figure}
   \centering
-  \includegraphics[width=\linewidth]{figures/research/b336217d-9e70-46b9-90d4-201f31c15d4b-phantom_t2_combined_maps_scatter.png}
+  \includegraphics[width=\linewidth]{figures/research/8684e913-22c6-4607-bfa1-811b2b7c36cd-phantom_t2_combined_maps_scatter.png}
   \caption{This is my caption.}
   \label{fig:n8_maps_and_scatter}
 \end{figure}
-
 
 \begin{table}[t]
 \centering
 \small
 \setlength{\tabcolsep}{3pt}
-\caption{Mean absolute percentage error for vials with reference $T_2<300$ ms.}
+\caption{Mean absolute percent error (MAPE) for vials with reference $T_2<300$ ms.}
 \label{tab:tbp-mape-under300}
 \begin{tabular}{@{}rlrrrrrrrr@{}}
 \toprule
  & & \multicolumn{2}{c}{$N=4$} & \multicolumn{2}{c}{$N=8$} & \multicolumn{2}{c}{$N=16$} & \multicolumn{2}{c}{$N=32$} \\
 \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
-TBP & Method & MAPE (\%) & Adj. $p$ & MAPE (\%) & Adj. $p$ & MAPE (\%) & Adj. $p$ & MAPE (\%) & Adj. $p$ \\
+TBP & Method & MAPE & Adj. $p$ & MAPE & Adj. $p$ & MAPE & Adj. $p$ & MAPE & Adj. $p$ \\
 \midrule
-2 & Phase-based & 7.87 & --- & 3.91 & --- & 5.60 & --- & 4.81 & --- \\
- & MIRACLE & 30.15 & 0.0693 & 13.66 & 0.0938 & 13.07 & 0.0938 & 12.04 & 0.0396$^{\dagger}$ \\
- & VARPRO & 11.42 & 1.0000 & 16.06 & 0.0938 & 14.72 & 0.0938 & 13.93 & 0.0938 \\
- & PLANET & N/A & --- & 31.44 & 0.0996 & 22.19 & 0.2769 & 18.85 & 0.0938 \\
- & CELF & 39.20 & 0.2490 & 21.91 & 0.0693 & 21.58 & 0.2490 & 19.21 & 0.0693 \\
- & LORE-GN & 7.92 & 1.0000 & 16.11 & 0.0938 & 14.75 & 0.0938 & 13.89 & 0.0938 \\
- & ORACLE & 9.80 & 1.0000 & 13.86 & 0.0938 & 13.25 & 0.0938 & 13.31 & 0.0938 \\
- & SVNN & 8.30 & 1.0000 & 14.19 & 0.0938 & 13.17 & 0.0938 & 13.53 & 0.0396$^{\dagger}$ \\
+2 & Phase-based & 6.97 & --- & 3.92 & --- & 5.55 & --- & 4.81 & --- \\
+ & MIRACLE & 29.69 & 0.0713 & 13.67 & 0.1074 & 13.06 & 0.0996 & 12.04 & 0.0396$^{\dagger}$ \\
+ & VARPRO & 10.95 & 1.0000 & 16.07 & 0.0996 & 14.67 & 0.0996 & 13.93 & 0.1074 \\
+ & PLANET & N/A & --- & 30.82 & 0.1230 & 20.37 & 0.3896 & 18.85 & 0.0996 \\
+ & Slice Profile Fit & 5.34 & 1.0000 & 8.66 & 0.6606 & 6.14 & 1.0000 & 3.57 & 1.0000 \\
+ & LORE-GN & 8.35 & 1.0000 & 16.12 & 0.0996 & 14.71 & 0.0996 & 13.89 & 0.1074 \\
+ & ORACLE & 9.55 & 1.0000 & 13.88 & 0.1074 & 13.22 & 0.1074 & 13.31 & 0.1074 \\
+ & SVNN & 8.09 & 1.0000 & 14.21 & 0.0996 & 13.16 & 0.0996 & 13.53 & 0.0396$^{\dagger}$ \\
 \addlinespace
-4 & Phase-based & 6.22 & --- & 4.67 & --- & 4.80 & --- & 4.75 & --- \\
- & MIRACLE & 24.31 & 0.0396$^{\dagger}$ & 11.55 & 0.0938 & 13.67 & 0.0396$^{\dagger}$ & 11.50 & 0.0938 \\
- & VARPRO & 11.34 & 0.2598 & 13.54 & 0.0938 & 13.26 & 0.0938 & 12.81 & 0.0938 \\
- & PLANET & N/A & --- & 23.20 & 0.0996 & 21.74 & 0.0938 & 20.93 & 0.0396$^{\dagger}$ \\
- & CELF & 38.83 & 0.0938 & 18.57 & 0.0938 & 17.18 & 0.0938 & 21.17 & 0.0396$^{\dagger}$ \\
- & LORE-GN & 8.30 & 1.0000 & 13.53 & 0.0938 & 13.26 & 0.0938 & 12.78 & 0.0938 \\
- & ORACLE & 9.60 & 0.2769 & 11.84 & 0.0938 & 11.99 & 0.0996 & 12.04 & 0.0938 \\
- & SVNN & 8.30 & 0.7329 & 12.69 & 0.0693 & 12.70 & 0.0396$^{\dagger}$ & 12.85 & 0.0396$^{\dagger}$ \\
+4 & Phase-based & 5.77 & --- & 4.69 & --- & 4.80 & --- & 4.75 & --- \\
+ & MIRACLE & 23.72 & 0.0396$^{\dagger}$ & 11.55 & 0.1074 & 13.67 & 0.0396$^{\dagger}$ & 11.50 & 0.0996 \\
+ & VARPRO & 11.20 & 0.3618 & 13.55 & 0.0996 & 13.26 & 0.1074 & 12.81 & 0.0996 \\
+ & PLANET & N/A & --- & 23.58 & 0.1230 & 21.74 & 0.1074 & 20.93 & 0.0396$^{\dagger}$ \\
+ & Slice Profile Fit & 6.47 & 1.0000 & 6.26 & 1.0000 & 5.05 & 1.0000 & 3.11 & 1.0000 \\
+ & LORE-GN & 8.04 & 0.7720 & 13.53 & 0.0996 & 13.26 & 0.1074 & 12.78 & 0.0996 \\
+ & ORACLE & 9.47 & 0.4102 & 11.84 & 0.1074 & 11.99 & 0.1230 & 12.04 & 0.1074 \\
+ & SVNN & 8.16 & 0.0713 & 12.70 & 0.0713 & 12.70 & 0.0396$^{\dagger}$ & 12.85 & 0.0396$^{\dagger}$ \\
 \addlinespace
-8 & Phase-based & 12.78 & --- & 5.47 & --- & 4.66 & --- & 4.84 & --- \\
- & MIRACLE & 22.15 & 0.0693 & 7.06 & 1.0000 & 8.13 & 1.0000 & 6.88 & 1.0000 \\
- & VARPRO & 9.40 & 1.0000 & 9.29 & 0.6348 & 9.81 & 0.2769 & 9.11 & 0.5479 \\
- & PLANET & N/A & --- & 12.45 & 0.0938 & 16.74 & 0.0693 & 15.58 & 0.0396$^{\dagger}$ \\
- & CELF & 22.40 & 0.1362 & 12.87 & 0.0938 & 14.69 & 0.0693 & 15.59 & 0.0396$^{\dagger}$ \\
- & LORE-GN & 10.09 & 1.0000 & 9.20 & 0.7329 & 9.75 & 0.2769 & 9.08 & 0.5742 \\
- & ORACLE & 7.97 & 0.7886 & 7.04 & 1.0000 & 7.53 & 1.0000 & 6.77 & 1.0000 \\
- & SVNN & 8.33 & 1.0000 & 7.64 & 1.0000 & 8.85 & 0.4829 & 7.26 & 1.0000 \\
+8 & Phase-based & 12.81 & --- & 5.47 & --- & 4.66 & --- & 4.84 & --- \\
+ & MIRACLE & 22.23 & 0.0713 & 7.06 & 1.0000 & 8.13 & 1.0000 & 6.88 & 1.0000 \\
+ & VARPRO & 9.53 & 1.0000 & 9.29 & 0.8887 & 9.81 & 0.3896 & 9.11 & 0.7720 \\
+ & PLANET & N/A & --- & 12.45 & 0.1074 & 16.74 & 0.0713 & 15.58 & 0.0396$^{\dagger}$ \\
+ & Slice Profile Fit & 7.51 & 0.4150 & 5.63 & 1.0000 & 5.15 & 1.0000 & 4.68 & 1.0000 \\
+ & LORE-GN & 10.21 & 1.0000 & 9.20 & 1.0000 & 9.75 & 0.3896 & 9.08 & 0.7930 \\
+ & ORACLE & 8.09 & 1.0000 & 7.04 & 1.0000 & 7.53 & 1.0000 & 6.77 & 1.0000 \\
+ & SVNN & 8.45 & 1.0000 & 7.64 & 1.0000 & 8.85 & 0.6719 & 7.26 & 1.0000 \\
 \bottomrule
 \end{tabular}
 \par\smallskip
 \begin{minipage}{\linewidth}\footnotesize
-MAPE uses shared valid voxels and equal vial weights. $N=4,8$ average batch errors; $N=16$ pools alternate phases and $N=32$ pools all phases; both correct between-batch phase drift. $p$ compares each method with phase-based fitting, Holm-adjusted across phase counts and TBPs. $^{\dagger}$Phase-based MAPE is lower at adjusted $p<0.05$. ---, no test; N/A, not applicable; NE, no matched estimate.
+$^{\dagger}$Phase-based MAPE is lower at adjusted $p<0.05$. ---, no test; N/A, not applicable.
 \end{minipage}
 \end{table}
-
-
-
-
-
-
 
 
 \begin{figure}[h]

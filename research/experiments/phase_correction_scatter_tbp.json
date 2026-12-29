@@ -1,18 +1,44 @@
 {
   "version": 1,
   "title": "Figure 3 — Batch phase-drift correction",
-  "goal": "Regenerate the scatter-only correction example and its T2 maps for TBP 8, 4, and 2.",
-  "method": "Use the archived measured complex points, batch labels, raw and corrected T2 maps and selected-voxel metadata. No fits or raw HDF5 reconstruction are repeated.",
+  "goal": "Overlay one slice-profile-aware bSSFP curve on each corrected 32-cycle scatter plot for TBP 8, 4, and 2.",
+  "method": "Recompute the measured scatter points, eight-cycle batch correction and phase-based T2 maps from post-GRAPPA HDF5 coil images. Fit the corrected complex data with multistart nonlinear least squares using the Figure 2 finite-RF Bloch model (2 ms PyPulseq sinc, apodization 0.5), integrating 640 subslices and checking wider and finer grids. Display the fitted loci only on the corrected scatter plots.",
   "script": "research/scripts/phase_correction_scatter_tbp.py",
   "inputs": [
-    {"name": "panels", "resource": "pc-bssfp-2d-phantom", "path": "exploratory_phase_only_drift/batch_size_comparison/voxel_examples/figure_data.npz"},
-    {"name": "voxels", "resource": "pc-bssfp-2d-phantom", "path": "exploratory_phase_only_drift/batch_size_comparison/voxel_examples/examples.json"}
+    {"name": "panels"},
+    {"name": "metadata"}
   ],
+  "reproduction": {
+    "script": "research/scripts/calculate_phase_correction_scatter_tbp.py",
+    "sources": [
+      "research/scripts/calculate_phase_correction_scatter_tbp.py",
+      "research/scripts/calculate_n2_phase_based_2d.py",
+      "research/scripts/n2_figure4_vendor.py",
+      "research/vendor/__init__.py",
+      "research/vendor/config.py",
+      "research/vendor/dual.py",
+      "research/vendor/finite_rf_bloch.py",
+      "research/vendor/gibbs.py",
+      "research/vendor/numerics.py",
+      "research/vendor/phantom_reference.py",
+      "research/vendor/phantom_roi.py",
+      "research/vendor/phase.py",
+      "research/vendor/phase_drift.py",
+      "research/vendor/scan.py"
+    ],
+    "inputs": [
+      {"name": "observations", "resource": "data-20261218-bssfp", "path": "reconstruction.h5", "role": "raw"}
+    ],
+    "outputs": [
+      {"name": "panels", "path": "figure3_panels.npz"},
+      {"name": "metadata", "path": "figure3_metadata.json"}
+    ]
+  },
   "outputs": [
     {"path": "figure_phase_correction_scatter_tbp.png", "title": "Batch phase-drift correction (PNG)", "kind": "figure", "widthInches": 24, "heightInches": 9.3},
     {"path": "figure_phase_correction_scatter_tbp.pdf", "title": "Batch phase-drift correction (PDF)", "kind": "figure", "widthInches": 24, "heightInches": 9.3},
     {"path": "selected_voxel.csv", "title": "Selected-voxel T2 by TBP and correction status", "kind": "table"},
     {"path": "provenance.json", "title": "Measured input hashes and display settings", "kind": "file"}
   ],
-  "timeoutSeconds": 300
+  "timeoutSeconds": 3600
 }

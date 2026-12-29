@@ -3,6 +3,18 @@
   "notice": "No standalone license or copyright notice found in the connected source bundle for these modules. Existing source documentation and scientific attribution retained; no new license is asserted.",
   "files": [
     {
+      "target": "research/vendor/finite_rf_bloch.py",
+      "origins": [
+        {
+          "resource": "pc-bssfp-2d-phantom",
+          "path": "rf_slice_profile/bloch.py",
+          "version": "bundle 0.2.0 (Figure 2 simulator)",
+          "sha256": "d8cab0780dd7ba970d7fa89c67efdead21193829076dfce8f41b56970697eec6"
+        }
+      ],
+      "adaptation": "Allows measured TE to override TR/2. Preserves RF generation and the finite-RF affine Bloch solver."
+    },
+    {
       "target": "research/vendor/gibbs.py",
       "origins": [
         {

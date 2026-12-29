@@ -5,12 +5,13 @@ import sys
 sys.dont_write_bytecode = True
 import numpy as np
 
+from analyze_slice_profile_tbp import analyze as analyze_tbp
 from batch_fit_report import write_statistical_report
 from batch_fit_stats import rank_batches, summarize_maps
 from figure_io import FigureRun
 
 NAMES = dict(phase="Phase-based", miracle="MIRACLE", varpro="VARPRO", planet="PLANET",
-             celf="CELF", lore_gn="LORE-GN", oracle="ORACLE", svnn=r"SVNN$_{\rm complex}$")
+             slice_profile_fit="Slice Profile Fit", lore_gn="LORE-GN", oracle="ORACLE", svnn=r"SVNN$_{\rm complex}$")
 STYLES = {8: ("#0072B2", "o"), 4: ("#B34E00", "s"), 2: ("#60499C", "^")}
 ACCENT = "#0072B2"
 
@@ -114,7 +115,8 @@ def draw_maps(fig, grid, bar_box, fits, batch, *, compact=False):
             for spine in axis.spines.values():
                 spine.set_visible(False)
             if row_index == 0:
-                axis.set_title(NAMES[method], fontsize=9 if compact else 19, pad=4 if compact else 10,
+                title_size = 6.5 if compact and method == "slice_profile_fit" else (9 if compact else 19)
+                axis.set_title(NAMES[method], fontsize=title_size, pad=4 if compact else 10,
                                color=ACCENT if method == "phase" else "0.12")
             if column_index == 0:
                 box = slot.get_position(fig)
@@ -153,7 +155,7 @@ def combined(run, fits, rows, map_batch):
     scatter_grid = fig.add_gridspec(2, 4, left=.087, right=.968, bottom=.118, top=.557,
                                    hspace=.29, wspace=.22)
     draw_maps(fig, map_grid, [.898, .64, .013, .287], fits, map_batch, compact=True)
-    handles = draw_scatter(fig, scatter_grid, rows, 8, 2, annotate=False, compact=True)
+    handles = draw_scatter(fig, scatter_grid, rows, 8, 1, annotate=False, compact=True)
     fig.text(.528, .067, r"Manufacturer reference $T_2$ (ms)", ha="center", va="center", fontsize=10)
     fig.text(.025, .337, r"Fitted vial mean $T_2$ (ms)", ha="center", va="center", rotation=90, fontsize=10)
     fig.legend(handles=handles, loc="center", bbox_to_anchor=(.528, .025), ncol=4,
@@ -168,16 +170,19 @@ def main():
     plt.rcParams.update({"font.size": 18, "axes.titlesize": 21, "xtick.labelsize": 15, "ytick.labelsize": 15})
     metadata = json.loads(run.inputs["metadata"].read_text(encoding="utf-8"))
     with np.load(run.inputs["fits"], allow_pickle=False) as data:
-        fits = {key: data[key] for key in data.files if key != "failure"}
-    rows = summarize_maps(fits, metadata)
+        fits = {key: data[key] for key in data.files}
+    rows = [row for row in summarize_maps(fits, metadata) if row["n"] in (4, 8)]
     write_statistical_report(run, rows)
+    run.provenance(starting_dataset=metadata["starting_dataset"],
+                   slice_profile_fit=metadata["slice_profile_fit"])
     ranked_batches = rank_batches(rows)
-    for count in fits["counts"].tolist():
+    for count in (8, 4):
         for batch in fits["batches"].tolist():
             scatter(run, rows, count, batch)
     map_batch = ranked_batches[0]["batch"]
     maps(run, fits, map_batch)
     combined(run, fits, rows, map_batch)
+    analyze_tbp(fits, metadata, run.output)
 
 
 if __name__ == "__main__":

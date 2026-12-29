@@ -1,8 +1,8 @@
 {
   "version": 1,
   "title": "Batch-resolved phantom T2 fitting comparison",
-  "goal": "Refit all four batches independently at N=8 and a fixed N=4 subset per batch for every TBP.",
-  "method": "Start at measured post-GRAPPA coil images; recompute preprocessing, ROIs and applicable T2 maps. Compare paired vial-level errors against the 21 C workbook values. Display all batches in scatter plots and select a single illustrative N=8 batch across TBPs for maps. The manuscript composite stacks the same selected maps above the Batch 2 scatter panels.",
+  "goal": "Refit all four batches independently at N=8 and a fixed N=4 subset, and compute the phase-aligned pooled N=16 and N=32 fits for the MAPE comparison.",
+  "method": "Share one calculation from measured post-GRAPPA coil images for batch figures and paired tests, TBP contrasts, and MAPE tables. Fit the Figure 3 finite-RF Bloch model using batched complex nonlinear least squares and cubic interpolation of the 640-subslice model response with direct-model spot checks. Display all N=4/8 batches in scatter figures, and the selected N=8 batch in maps. Use pooled N=16/32 only in MAPE, after correcting between-batch phase drift.",
   "script": "research/scripts/render_batch_fit.py",
   "inputs": [
     {
@@ -13,14 +13,17 @@
     }
   ],
   "reproduction": {
-    "script": "research/scripts/calculate_batch_fit.py",
+    "script": "research/scripts/calculate_phase_corrected_tbp.py",
     "sources": [
       "research/scripts/calculate_batch_fit.py",
+      "research/scripts/calculate_phase_corrected_tbp.py",
       "research/scripts/calculate_n2_phase_based_2d.py",
       "research/scripts/n2_figure4_vendor.py",
+      "research/scripts/slice_profile_fit.py",
       "research/vendor/__init__.py",
       "research/vendor/config.py",
       "research/vendor/dual.py",
+      "research/vendor/finite_rf_bloch.py",
       "research/vendor/gibbs.py",
       "research/vendor/numerics.py",
       "research/vendor/phantom_reference.py",
@@ -35,6 +38,7 @@
       "research/vendor/batchfit/config.py",
       "research/vendor/batchfit/configurations.py",
       "research/vendor/batchfit/maps.py",
+      "research/vendor/batchfit/pooled_svnn.py",
       "research/vendor/batchfit/methods/__init__.py",
       "research/vendor/batchfit/methods/celf.py",
       "research/vendor/batchfit/methods/lore_gn.py",
@@ -212,14 +216,14 @@
     },
     {
       "path": "phantom_t2_combined_maps_scatter.png",
-      "title": "Selected phantom maps above Batch 2 scatter (PNG)",
+      "title": "Selected phantom maps above Batch 1 scatter (PNG)",
       "kind": "figure",
       "widthInches": 7.5,
       "heightInches": 6.5
     },
     {
       "path": "phantom_t2_combined_maps_scatter.pdf",
-      "title": "Selected phantom maps above Batch 2 scatter (PDF)",
+      "title": "Selected phantom maps above Batch 1 scatter (PDF)",
       "kind": "figure",
       "widthInches": 7.5,
       "heightInches": 6.5
@@ -233,7 +237,23 @@
       "path": "method_comparisons.csv",
       "title": "Paired method comparisons and multiplicity-adjusted tests",
       "kind": "statistics"
-    }
+    },
+    {
+      "path": "provenance.json",
+      "title": "Slice Profile Fit settings and direct-model spot checks",
+      "kind": "file"
+    },
+    {"path": "tbp_contrasts.csv", "title": "Paired method contrasts and TBP interactions", "kind": "statistics"},
+    {"path": "tbp_method_errors.csv", "title": "Vial errors and fit coverage by TBP", "kind": "statistics"},
+    {"path": "tbp_test_methods.json", "title": "Test definitions, exclusions, and matched coverage", "kind": "statistics"},
+    {"path": "tbp_mape_table.md", "title": "Compact MAPE table by TBP and phase count", "kind": "file"},
+    {"path": "tbp_mape_comparisons.csv", "title": "Matched MAPE estimates and adjusted paired comparisons", "kind": "statistics"},
+    {"path": "tbp_mape_table.tex", "title": "Copy-ready LaTeX: annotated MAPE table", "kind": "file"},
+    {"path": "tbp_phase_alignment.json", "title": "Pooled phase alignment and model provenance", "kind": "file"}
   ],
-  "timeoutSeconds": 3600
+  "report": {
+    "title": "Batch-resolved phantom accuracy and MAPE",
+    "results": ["method_comparisons.csv", "tbp_contrasts.csv", "tbp_method_errors.csv", "tbp_test_methods.json", "tbp_mape_comparisons.csv"]
+  },
+  "timeoutSeconds": 21600
 }

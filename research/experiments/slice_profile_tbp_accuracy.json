@@ -2,7 +2,7 @@
   "version": 1,
   "title": "Phase-based T2 accuracy across slice-profile conditions",
   "goal": "Evaluate phase-based T2 errors across TBP. Preserve the N=4 and N=8 TBP interactions and compare reference-relative MAPE at N=4, 8, 16 and 32.",
-  "method": "Recompute maps from measured post-GRAPPA coil images. Compare vial means against manufacturer T2 at 21 C. Use fixed matched voxels within comparator, vial and batch across all TBPs; test TBP 2 versus 8 as the primary interaction, TBP 4 versus 8 and direct differences as supporting contrasts. Report fit failures and own-valid errors separately. For the secondary MAPE table, restrict reference T2 to below 300 ms and compare methods on the all-method voxel intersection within each N/TBP condition. The MAPE table adds pooled N=16 (alternate phases) and N=32 (all phases) after separately estimating phase-only drift within each pooled subset and TBP, relative to batch 1. All methods use the same adjusted images and effective RF angles; SVNN is trained for each corrected schedule using simulated training profiles only. N=4 and N=8 are unchanged.",
+  "method": "Recompute maps from measured post-GRAPPA coil images. Replace CELF with the finite-RF Slice Profile Fit comparator for all phase counts. Compare vial means against manufacturer T2 at 21 C. Use fixed matched voxels within comparator, vial and batch across all TBPs; test TBP 2 versus 8 as the primary interaction, TBP 4 versus 8 and direct differences as supporting contrasts. Report fit failures and own-valid errors separately. For the secondary MAPE table, restrict reference T2 to below 300 ms and recompute shared-valid support across all applicable methods within each N/TBP condition. For pooled N=16 (alternate phases) and N=32 (all phases), estimate phase-only drift within each subset and TBP relative to batch 1. All methods use the same adjusted images and effective RF angles; SVNN is trained for each corrected schedule using simulated training profiles only. N=4 and N=8 use independent within-batch fits.",
   "script": "research/scripts/analyze_slice_profile_tbp.py",
   "inputs": [
     {
@@ -19,9 +19,11 @@
       "research/scripts/calculate_batch_fit.py",
       "research/scripts/calculate_n2_phase_based_2d.py",
       "research/scripts/n2_figure4_vendor.py",
+      "research/scripts/slice_profile_fit.py",
       "research/vendor/__init__.py",
       "research/vendor/config.py",
       "research/vendor/dual.py",
+      "research/vendor/finite_rf_bloch.py",
       "research/vendor/gibbs.py",
       "research/vendor/numerics.py",
       "research/vendor/phantom_reference.py",

@@ -104,7 +104,7 @@ MAPE_REFERENCE_LIMIT_MS = 300
 MAPE_ALPHA = 0.05
 MAPE_METHOD_NAMES = {
     "phase": "Phase-based", "miracle": "MIRACLE", "varpro": "VARPRO", "planet": "PLANET",
-    "celf": "CELF", "lore_gn": "LORE-GN", "oracle": "ORACLE", "svnn": "SVNN",
+    "slice_profile_fit": "Slice Profile Fit", "lore_gn": "LORE-GN", "oracle": "ORACLE", "svnn": "SVNN",
 }
 
 
@@ -299,6 +299,7 @@ def analyze(fits, metadata, output):
     (output / "tbp_phase_alignment.json").write_text(
         json.dumps(alignment, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     methods_record = {
+        "slice_profile_fit": metadata["slice_profile_fit"],
         "mape_analysis": analyze_mape(fits, all_refs, output),
         "acquisition": "Measured post-GRAPPA coil images. The primary N=4/N=8 comparisons use independent batch fits, with a fixed within-batch N=4 subset; no interbatch correction is needed for those fits.",
         "estimand": "Absolute deviation in ms of fitted vial mean T2 from manufacturer reference at 21 C. Average batch-level errors within each vial, then weight vials equally.",

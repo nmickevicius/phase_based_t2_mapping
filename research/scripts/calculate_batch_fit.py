@@ -5,6 +5,8 @@ import os
 import sys
 from importlib import import_module
 from pathlib import Path
+from tempfile import TemporaryDirectory
+from time import perf_counter
 
 sys.dont_write_bytecode = True
 from calculate_n2_phase_based_2d import FLIP_DEGREES, phase_drift, preprocess, reference_rows
@@ -12,7 +14,10 @@ from calculate_n2_phase_based_2d import FLIP_DEGREES, phase_drift, preprocess, r
 import numpy as np
 import torch
 
+from slice_profile_fit import SliceProfileFit, specification
+
 fitters = import_module("vendor.batchfit.maps")
+SLICE_PROFILE = "slice_profile_fit"
 TORCH_SEED = 20261226
 
 
@@ -35,13 +40,18 @@ def align_pooled(images, rf, scan_ids, labels, tr):
 
 @torch.no_grad()
 def main(*, include_pooled=False):
+    started = perf_counter()
     torch.set_num_threads(1)
     torch.manual_seed(TORCH_SEED)
     inputs = {key: Path(value) for key, value in json.loads(os.environ["STILLTEX_INPUTS"]).items()}
     output = Path(os.environ["STILLTEX_OUTPUT_DIR"])
     output.mkdir(parents=True, exist_ok=True)
+    matplotlib_cache = TemporaryDirectory(prefix=".mpl-", dir=output)
+    os.environ["MPLCONFIGDIR"] = matplotlib_cache.name
+    os.environ["MPLBACKEND"] = "Agg"
     measured, _, preprocessing_info = preprocess(inputs["observations"])
     reference = reference_rows(inputs["manufacturer-workbook"])
+    print(f"Prepared measured images and references in {perf_counter() - started:.1f}s", flush=True)
     counts = (8, 4, 16, 32) if include_pooled else (8, 4)
     if include_pooled:
         train_svnn = import_module("vendor.batchfit.pooled_svnn").train
@@ -52,7 +62,9 @@ def main(*, include_pooled=False):
     labels = measured["analysis_labels"]
     display = measured["display_labels"]
     mask = torch.tensor((display > 0) | (labels > 0))
-    methods = fitters.METHODS
+    methods = tuple(SLICE_PROFILE if method == "celf" else method for method in fitters.METHODS)
+    slice_index = methods.index(SLICE_PROFILE)
+    slice_models, slice_checks = {}, []
     shape = (len(counts), len(batches), len(tbps), len(methods), *mask.shape)
     times = np.full(shape, np.nan, dtype=np.float64)
     failures = np.full(shape, -1, dtype=np.int16)
@@ -62,6 +74,7 @@ def main(*, include_pooled=False):
     pooled_phase_alignment = []
     for count_index, count in enumerate(counts):
         applicable = tuple(method for method, use in zip(methods, available[count_index], strict=True) if use)
+        existing_methods = tuple(method for method in applicable if method != SLICE_PROFILE)
         for batch_index, batch in enumerate(batches):
             if not active_replicates[count_index, batch_index]:
                 continue
@@ -83,6 +96,7 @@ def main(*, include_pooled=False):
             for tbp_index, tbp in enumerate(tbps):
                 images = measured["images"][tbp_index, indices]
                 scan = nominal_scan
+                effective_rf = rf
                 configuration = "native"
                 if count > 8:
                     images, effective_rf, diagnostics = align_pooled(
@@ -100,14 +114,26 @@ def main(*, include_pooled=False):
                         nonuniform=not scan.uniform, svnn_training=training, **diagnostics))
                 else:
                     checkpoint_path = inputs[f"model-n{count}"]
-                fits = fitters.fit_t2(torch.tensor(images), scan, methods=applicable, mask=mask,
+                fits = fitters.fit_t2(torch.tensor(images), scan, methods=existing_methods, mask=mask,
                                       b1=torch.ones(mask.shape), checkpoint_path=checkpoint_path,
                                       max_iter=250, max_t2_ms=2000, configuration=configuration,
-                                      celf_crossing="algebraic", phase_weight_limit=10.0)
+                                      phase_weight_limit=10.0)
                 for method, fitted in fits.items():
                     method_index = methods.index(method)
                     times[count_index, batch_index, tbp_index, method_index] = fitted.t2_ms.numpy()
                     failures[count_index, batch_index, tbp_index, method_index][mask.numpy()] = fitted.failure.numpy()[mask.numpy()]
+                if tbp not in slice_models:
+                    print(f"Tabulating finite-RF Bloch responses for TBP {tbp}", flush=True)
+                    slice_models[tbp] = SliceProfileFit(measured["tr_s"], measured["te_s"], tbp, fitters.Failure)
+                print(f"Slice Profile Fit: N={count}, batches={acquired_batches}, TBP={tbp}", flush=True)
+                fit_started = perf_counter()
+                slice_times, slice_failures, checks = slice_models[tbp].fit_map(
+                    images, effective_rf, mask.numpy(), max_t2_ms=2000)
+                times[count_index, batch_index, tbp_index, slice_index] = slice_times
+                failures[count_index, batch_index, tbp_index, slice_index] = slice_failures
+                slice_checks.append(dict(n=count, acquired_batches=acquired_batches, tbp=int(tbp), **checks))
+                print(f"Slice Profile Fit map completed in {perf_counter() - fit_started:.1f}s; "
+                      f"diagnostics={checks}", flush=True)
                 print(f"Fitted N={count}, acquisition batches={acquired_batches}, TBP={tbp}: "
                       f"{', '.join(applicable)}", flush=True)
     np.savez_compressed(output / "batch_fits.npz", t2_ms=times, failure=failures, available=available,
@@ -118,11 +144,13 @@ def main(*, include_pooled=False):
                       te_s=measured["te_s"], flip_degrees=FLIP_DEGREES, relative_b1_assumed=1.0,
                       reference_temperature_c=21, reference=reference, schedules=schedules,
                       between_batch_drift_correction=include_pooled, torch_seed=TORCH_SEED,
+                      slice_profile_fit=dict(**specification(), checks=slice_checks),
                       **preprocessing_info)
     if include_pooled:
         provenance["pooled_phase_alignment"] = pooled_phase_alignment
     (output / "batch_metadata.json").write_text(json.dumps(provenance, indent=2, allow_nan=False) + "\n",
                                                  encoding="utf-8")
+    print(f"Completed all calculation stages in {perf_counter() - started:.1f}s", flush=True)
 
 
 if __name__ == "__main__":
