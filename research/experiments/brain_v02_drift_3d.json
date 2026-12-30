@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "title": "Vol02 brain: radiological 3D drift-corrected N=2 comparison",
+  "goal": "Find nonoverlapping new Vol02 ROI candidates near N=12 reference T2 of 45 ms for white matter-like tissue and 75 ms for cortical gray matter-like tissue; these are provisional contrast labels.",
+  "method": "Reconstruct the complete raw Cartesian volumes with a two-pass, RAM-only complex coil combination. Verify MDH geometry and use a common patient-axis grid. Apply previous axial-plane complex Gibbs preprocessing throughout the volume. Fit sampled spatially cross-fitted drift from the ten complementary cycles, fit the N=12 reference nonlinearly with the slope fixed, and fit N=4 and both N=2 variants to midpoint-adjusted phases. Screen local RMS heterogeneity separately on two alternating phase-cycle subsets. Erode by voxel footprint clearance from the rejected signal mask; require stable spatial reference T2 (all voxels 30\u2013150 ms, SD at most 5 ms). Use ordered log-RMS mixtures on both alternating-cycle subsets at two bias-smoothing scales; require separable fits and unanimous high model-membership scores. Use interior and peripheral geometry to screen provisional tissue classes. Each sampled voxel footprint must clear rejected or different classes by more than 0.5 mm. Pick up to four 2-mm spheres per class, 12 mm apart, requiring 80% paired coverage; Within tier and spatial stratum, rank by N=12 target deviation, reference homogeneity and paired coverage, not N=2 T2 values. Accept full N=12 ROI means within 10 ms of the requested tissue target. Replay the untargeted selector on the same raw reconstruction and exclude any new sphere overlapping those prior spheres. Prefer strict spheres; if a class has unfilled slots, use 1.5-mm compact spheres with at least three voxels, unanimous across both split images and both smoothing scales within disjoint brightness-rank intervals. Guard those spheres from foreground edges, extreme contrast and opposing ranks. Keep the split local RMS screen but omit its extra erosion for compact ROIs. Keep the reference and paired coverage requirements and distinguish compact exploratory candidates from strict candidates in the table and plot. Report any empty class. Report paired means and SD with 0\u2013150-ms axes unless a measured mean requires expansion. Draw equal-width panels with matched physical aspect ratios. Recompute the original 40\u2013120 ms scout selection on the same scan and offset its sagittal index four slices away from the grid center, retaining its axial and coronal indices. Use bundled Computer Modern font and mathtext without invoking LaTeX. Save only 12 display planes and compact ROI and fit diagnostics, never full maps or coil images. Record all four contrast fits and tabulate sequential candidate losses through tissue-footprint clearance, signal and reference checks, paired coverage, and final selection. Add a separate three-plane figure with all four T2 estimates and signed method-minus-reference maps on paired finite voxels, using a common symmetric difference scale of +/-50 ms and recording display saturation counts. Add a matched zero-drift comparison on the same planes, refitting N=12 and complementary-cycle theta with the linear drift slope fixed to zero and using phase angles without midpoint drift adjustment for N=4 and N=2. Subtract the branch-specific N=12 reference and retain the same display limits. Render two additional zero-drift displays with T2 color scales of 5\u2013500 ms (logarithmic) and 0\u2013200 ms (linear); their signed difference maps retain the same scale and values.",
+  "script": "research/scripts/render_brain_v02_drift_3d.py",
+  "inputs": [
+    {
+      "name": "planes"
+    },
+    {
+      "name": "metadata"
+    }
+  ],
+  "reproduction": {
+    "script": "research/scripts/calculate_brain_v02_drift_3d.py",
+    "sources": [
+      "research/scripts/calculate_brain_v02_drift_3d.py",
+      "research/scripts/vol02_3d_roi_constraints.py",
+      "research/scripts/vol02_volume_recon.py",
+      "research/scripts/calculate_brain_v02_drift_composite.py",
+      "research/scripts/calculate_brain_v02_drift_exploratory.py",
+      "research/scripts/calculate_brain_v02_linear_drift.py",
+      "research/scripts/calculate_brain_v02_roi_phase.py",
+      "research/scripts/calculate_brain_v02_dual_diagnosis.py",
+      "research/scripts/calculate_brain_v02_roi_comparison.py",
+      "research/scripts/calculate_brain_v02_slice96.py",
+      "research/scripts/calculate_brain_v01_coils.py",
+      "research/scripts/calculate_brain_v02_coils.py",
+      "research/vendor/__init__.py",
+      "research/vendor/config.py",
+      "research/vendor/dual.py",
+      "research/vendor/gibbs.py",
+      "research/vendor/numerics.py",
+      "research/vendor/phase.py",
+      "research/vendor/phase_drift.py",
+      "research/vendor/scan.py",
+      "research/vendor/batchfit/__init__.py",
+      "research/vendor/batchfit/_initialization.py",
+      "research/vendor/batchfit/_numerics.py",
+      "research/vendor/batchfit/_optimization.py",
+      "research/vendor/batchfit/config.py",
+      "research/vendor/batchfit/configurations.py",
+      "research/vendor/batchfit/maps.py",
+      "research/vendor/batchfit/methods/__init__.py",
+      "research/vendor/batchfit/methods/celf.py",
+      "research/vendor/batchfit/methods/lore_gn.py",
+      "research/vendor/batchfit/methods/miracle.py",
+      "research/vendor/batchfit/methods/oracle.py",
+      "research/vendor/batchfit/methods/phase.py",
+      "research/vendor/batchfit/methods/planet.py",
+      "research/vendor/batchfit/methods/svnn.py",
+      "research/vendor/batchfit/methods/varpro.py",
+      "research/vendor/batchfit/signal.py",
+      "research/vendor/batchfit/pooled_svnn.py"
+    ],
+    "inputs": [
+      {
+        "name": "observations",
+        "resource": "pole-to-pole-bssfp-data",
+        "path": "V02_Scan04_Cartesian_nPCs12_DH1000_TR5_965BW_TA20min.dat",
+        "role": "raw"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "planes",
+        "path": "vol02-3d-planes.npz"
+      },
+      {
+        "name": "metadata",
+        "path": "vol02-3d-metadata.json"
+      }
+    ]
+  },
+  "outputs": [
+    {
+      "path": "vol02-3d-drift-n2.png",
+      "title": "Orthogonal radiological T2 maps and 3D ROI comparison",
+      "kind": "figure",
+      "widthInches": 16.4,
+      "heightInches": 7.5
+    },
+    {
+      "path": "vol02-3d-drift-n2.pdf",
+      "title": "Orthogonal radiological T2 maps and 3D ROI comparison",
+      "kind": "figure",
+      "widthInches": 16.4,
+      "heightInches": 7.5
+    },
+    {
+      "path": "vol02-3d-drift-n2-differences.png",
+      "title": "Three-plane T2 maps and signed differences from N=12",
+      "kind": "figure",
+      "widthInches": 17.85,
+      "heightInches": 7.5
+    },
+    {
+      "path": "vol02-3d-drift-n2-differences.pdf",
+      "title": "Three-plane T2 maps and signed differences from N=12",
+      "kind": "figure",
+      "widthInches": 17.85,
+      "heightInches": 7.5
+    },
+    {
+      "path": "vol02-3d-drift-n2-rois.csv",
+      "title": "Distributed spherical ROI means and within-ROI SD",
+      "kind": "table"
+    },
+    {
+      "path": "vol02-3d-drift-n2-qc.json",
+      "title": "Patient geometry, fitted drift and volumetric coverage",
+      "kind": "file"
+    },
+    {
+      "path": "vol02-3d-drift-n2-tissue-screen.csv",
+      "title": "Provisional tissue screening diagnostics",
+      "kind": "table"
+    },
+    {
+      "path": "vol02-3d-drift-n2-differences-no-drift.png",
+      "title": "Three-plane T2 differences without linear phase-drift correction",
+      "kind": "figure",
+      "widthInches": 17.85,
+      "heightInches": 7.5
+    },
+    {
+      "path": "vol02-3d-drift-n2-differences-no-drift.pdf",
+      "title": "Three-plane T2 differences without linear phase-drift correction",
+      "kind": "figure",
+      "widthInches": 17.85,
+      "heightInches": 7.5
+    },
+    {
+      "path": "vol02-3d-drift-n2-differences-no-drift-log500.png",
+      "title": "Three-plane no-drift T2 differences (log T2 scale, 5\u2013500 ms)",
+      "kind": "figure",
+      "widthInches": 17.85,
+      "heightInches": 7.5
+    },
+    {
+      "path": "vol02-3d-drift-n2-differences-no-drift-log500.pdf",
+      "title": "Three-plane no-drift T2 differences (log T2 scale, 5\u2013500 ms)",
+      "kind": "figure",
+      "widthInches": 17.85,
+      "heightInches": 7.5
+    },
+    {
+      "path": "vol02-3d-drift-n2-differences-no-drift-linear200.png",
+      "title": "Three-plane no-drift T2 differences (linear T2 scale, 0\u2013200 ms)",
+      "kind": "figure",
+      "widthInches": 17.85,
+      "heightInches": 7.5
+    },
+    {
+      "path": "vol02-3d-drift-n2-differences-no-drift-linear200.pdf",
+      "title": "Three-plane no-drift T2 differences (linear T2 scale, 0\u2013200 ms)",
+      "kind": "figure",
+      "widthInches": 17.85,
+      "heightInches": 7.5
+    }
+  ],
+  "timeoutSeconds": 14400,
+  "autoRun": false
+}

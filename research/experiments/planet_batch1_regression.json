@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "title": "PLANET: Batch 1 N=8 regression diagnosis",
+  "goal": "Identify which clipped or influential vial means drive the PLANET scatter fits and assess sensitivity to the ellipse branch and ROI summary.",
+  "method": "Refit Batch 1 for each TBP from measured post-GRAPPA coils using the figure preprocessing and native settings. Reproduce original unweighted OLS, compare visible-only and leave-one-vial-out slopes, and compare ROI medians, forced PLANET branches, nominal-T1 branch, and VARPRO on matched vial IDs. Report fit coverage and pixel-level branch residuals and failure flags. Descriptive only; no hypothesis tests.",
+  "script": "research/scripts/render_planet_batch1.py",
+  "inputs": [
+    {
+      "name": "calculated"
+    }
+  ],
+  "reproduction": {
+    "script": "research/scripts/calculate_planet_batch1.py",
+    "sources": [
+      "research/scripts/calculate_planet_batch1.py",
+      "research/scripts/calculate_n2_phase_based_2d.py",
+      "research/scripts/n2_figure4_vendor.py",
+      "research/vendor/__init__.py",
+      "research/vendor/config.py",
+      "research/vendor/dual.py",
+      "research/vendor/gibbs.py",
+      "research/vendor/numerics.py",
+      "research/vendor/phantom_reference.py",
+      "research/vendor/phantom_roi.py",
+      "research/vendor/phase.py",
+      "research/vendor/phase_drift.py",
+      "research/vendor/scan.py",
+      "research/vendor/batchfit/__init__.py",
+      "research/vendor/batchfit/_initialization.py",
+      "research/vendor/batchfit/_numerics.py",
+      "research/vendor/batchfit/_optimization.py",
+      "research/vendor/batchfit/config.py",
+      "research/vendor/batchfit/configurations.py",
+      "research/vendor/batchfit/maps.py",
+      "research/vendor/batchfit/methods/__init__.py",
+      "research/vendor/batchfit/methods/celf.py",
+      "research/vendor/batchfit/methods/lore_gn.py",
+      "research/vendor/batchfit/methods/miracle.py",
+      "research/vendor/batchfit/methods/oracle.py",
+      "research/vendor/batchfit/methods/phase.py",
+      "research/vendor/batchfit/methods/planet.py",
+      "research/vendor/batchfit/methods/svnn.py",
+      "research/vendor/batchfit/methods/varpro.py",
+      "research/vendor/batchfit/signal.py"
+    ],
+    "inputs": [
+      {
+        "name": "observations",
+        "resource": "data-20261218-bssfp",
+        "path": "reconstruction.h5",
+        "role": "raw"
+      },
+      {
+        "name": "manufacturer-workbook",
+        "resource": "pc-bssfp-2d-phantom",
+        "path": "inputs/reference_measurements_137-0071.xlsx",
+        "role": "reference"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "calculated",
+        "path": "planet_batch1.npz"
+      }
+    ]
+  },
+  "outputs": [
+    {
+      "path": "regressions.csv",
+      "title": "OLS slopes with and without clipped point centers",
+      "kind": "table"
+    },
+    {
+      "path": "vial-influence.csv",
+      "title": "Vial means, coverage, visibility and influence",
+      "kind": "table"
+    },
+    {
+      "path": "pixel-diagnostics.csv",
+      "title": "Pixel-level branch and fit diagnostics",
+      "kind": "table"
+    },
+    {
+      "path": "settings.json",
+      "title": "Analysis and acquisition settings",
+      "kind": "file"
+    }
+  ],
+  "timeoutSeconds": 1200
+}

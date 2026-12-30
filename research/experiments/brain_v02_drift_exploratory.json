@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "title": "Vol02 slice 96: exploratory 50- and 100-ms drift ROIs",
+  "goal": "Find up to four nonoverlapping low-spread ROIs at each T2 target and compare the N=2 methods with the direct nonlinear drift fit.",
+  "method": "Reconstruct raw Cartesian Scan04 and reproduce the prior off-resonance drift correction. Use the direct ten-cycle nonlinear fit (excluding \u00b190\u00b0) to compute reference T2 from E2. Screen small disks away from foreground edges and from long-T2 or invalid pixels in either the nonlinear or N=12 fit. Rank by corrected-pair agreement and within-ROI spread for both target bands; show the screening overlay for anatomical review. Compare uncorrected, prior circular-median-corrected and linear-drift-corrected N=2 estimates against nonlinear T2 on shared voxels. Selection favors agreement by design; this is neither a CSF segmentation nor independent validation.",
+  "script": "research/scripts/render_brain_v02_drift_exploratory.py",
+  "inputs": [
+    {
+      "name": "maps"
+    },
+    {
+      "name": "fit"
+    }
+  ],
+  "reproduction": {
+    "script": "research/scripts/calculate_brain_v02_drift_exploratory.py",
+    "sources": [
+      "research/scripts/calculate_brain_v02_drift_exploratory.py",
+      "research/scripts/calculate_brain_v02_linear_drift.py",
+      "research/scripts/calculate_brain_v02_roi_phase.py",
+      "research/scripts/calculate_brain_v02_dual_diagnosis.py",
+      "research/scripts/calculate_brain_v02_roi_comparison.py",
+      "research/scripts/calculate_brain_v02_slice96.py",
+      "research/scripts/calculate_brain_v01_coils.py",
+      "research/scripts/calculate_brain_v02_coils.py",
+      "research/vendor/__init__.py",
+      "research/vendor/config.py",
+      "research/vendor/dual.py",
+      "research/vendor/gibbs.py",
+      "research/vendor/numerics.py",
+      "research/vendor/phase.py",
+      "research/vendor/phase_drift.py",
+      "research/vendor/scan.py",
+      "research/vendor/batchfit/__init__.py",
+      "research/vendor/batchfit/_initialization.py",
+      "research/vendor/batchfit/_numerics.py",
+      "research/vendor/batchfit/_optimization.py",
+      "research/vendor/batchfit/config.py",
+      "research/vendor/batchfit/configurations.py",
+      "research/vendor/batchfit/maps.py",
+      "research/vendor/batchfit/methods/__init__.py",
+      "research/vendor/batchfit/methods/celf.py",
+      "research/vendor/batchfit/methods/lore_gn.py",
+      "research/vendor/batchfit/methods/miracle.py",
+      "research/vendor/batchfit/methods/oracle.py",
+      "research/vendor/batchfit/methods/phase.py",
+      "research/vendor/batchfit/methods/planet.py",
+      "research/vendor/batchfit/methods/svnn.py",
+      "research/vendor/batchfit/methods/varpro.py",
+      "research/vendor/batchfit/signal.py",
+      "research/vendor/batchfit/pooled_svnn.py"
+    ],
+    "inputs": [
+      {
+        "name": "observations",
+        "resource": "pole-to-pole-bssfp-data",
+        "path": "V02_Scan04_Cartesian_nPCs12_DH1000_TR5_965BW_TA20min.dat",
+        "role": "raw"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "maps",
+        "path": "drift-exploratory-maps.npz"
+      },
+      {
+        "name": "fit",
+        "path": "drift-exploratory-fit.json"
+      }
+    ]
+  },
+  "outputs": [
+    {
+      "path": "vol02-drift-exploratory-maps.png",
+      "title": "Nonlinear and N=2 T2 maps with anatomical ROI screen",
+      "kind": "figure",
+      "widthInches": 15,
+      "heightInches": 8
+    },
+    {
+      "path": "vol02-drift-exploratory-maps.pdf",
+      "title": "Nonlinear and N=2 T2 maps with anatomical ROI screen",
+      "kind": "figure",
+      "widthInches": 15,
+      "heightInches": 8
+    },
+    {
+      "path": "vol02-drift-exploratory-roi-scatter.png",
+      "title": "Exploratory ROI scatter versus the direct nonlinear drift fit",
+      "kind": "figure",
+      "widthInches": 15,
+      "heightInches": 5.5
+    },
+    {
+      "path": "vol02-drift-exploratory-roi-scatter.pdf",
+      "title": "Exploratory ROI scatter versus the direct nonlinear drift fit",
+      "kind": "figure",
+      "widthInches": 15,
+      "heightInches": 5.5
+    },
+    {
+      "path": "vol02-drift-exploratory-rois.csv",
+      "title": "Matched ROI T2 means, SD, agreement and coverage",
+      "kind": "table"
+    },
+    {
+      "path": "vol02-drift-exploratory-fit.json",
+      "title": "Measured block timing and fitted drift diagnostics",
+      "kind": "file"
+    }
+  ],
+  "timeoutSeconds": 7200,
+  "autoRun": true
+}

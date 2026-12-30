@@ -39,7 +39,7 @@ def crossfit_offset(residual, fold_ids):
     return offsets, records
 
 
-def calculate(raw, output):
+def calculate(raw, output, *, extra_fit=None):
     torch.set_num_threads(1)
     scan = maps.Scan.from_radians(TR, TE, FLIP, RF)
     with TemporaryDirectory(prefix=".twix-recon-", dir=output) as scratch:
@@ -95,6 +95,8 @@ def calculate(raw, output):
                    phase_convention_scores=scores, spatial_block_width_pixels=24,
                    correction="A shared circular median of observed minus predicted pair phase difference; held-out spatial blocks receive estimates from other blocks. The ten-cycle profile excludes the measured pair.",
                    phase_correction_folds=records, max_dual_t2_ms=MAX_T2_MS)
+    if extra_fit is not None:
+        extra_fit(signals, details, angles, mask, q_other, valid_other)
     return signals, mask, rms, spacing, details
 
 

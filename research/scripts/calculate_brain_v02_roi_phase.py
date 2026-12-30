@@ -57,10 +57,7 @@ def summarize_roi(row, column, radius, region, images):
     return dict(result, reference_mean=mean, reference_sd=float(reference.std(ddof=1)), methods=metrics)
 
 
-def main():
-    inputs = json.loads(os.environ['STILLTEX_INPUTS'])
-    output = Path(os.environ['STILLTEX_OUTPUT_DIR'])
-    signals, mask, rms, spacing, calibration = calculate(Path(inputs['observations']), output)
+def select_rois(signals, mask, rms, calibration):
     images = {key: as_image(mask, signals[key]) for key in ('reference12', *METHODS)}
     reference = images['reference12']
     distance = distance_transform_edt(mask)
@@ -109,6 +106,14 @@ def main():
                    screened_centers=len(screened), complete_centers=len(available),
                    neutral_centers=len(neutral), neutral_complete_centers=len(matched),
                    agreement=agreement, calibration=calibration)
+    return summary
+
+
+def main():
+    inputs = json.loads(os.environ['STILLTEX_INPUTS'])
+    output = Path(os.environ['STILLTEX_OUTPUT_DIR'])
+    signals, mask, rms, spacing, calibration = calculate(Path(inputs['observations']), output)
+    summary = select_rois(signals, mask, rms, calibration)
     (output / 'roi-phase-summary.json').write_text(json.dumps(summary, indent=2, allow_nan=False) + '\n',
                                                     encoding='utf-8')
     panels = {name: as_image(mask, signals[name])

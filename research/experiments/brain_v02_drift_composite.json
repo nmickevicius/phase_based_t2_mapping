@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "title": "Vol02 slice 96: drift-corrected N=2 composite",
+  "goal": "Remake the four-panel brain T2 map figure and right-hand exploratory ROI scatter.",
+  "method": "Reconstruct raw Scan04 slice 96 and reproduce the original exploratory 50- and 100-ms ROI selection without ranking on the new maps. Use the ten cycles other than 90 and 270 degrees and the recorded block midpoint times to fit the spatially cross-fitted linear off-resonance slope and predict midpoint phase corrections. Fit all twelve measured phases nonlinearly for reference T2 with that slope fixed. Fit drift-corrected 0/90/180/270-degree phases with the general phase-only method. Apply both zero-theta and calibrated midpoint-theta inversions to the same drift-corrected pair. Plot matched-voxel means and within-ROI SD for the known-theta pair against the all-cycle reference, with axes from 0 to 125 ms. The reference shares data and drift calibration with the pair estimate; the exploratory ROIs favor agreement by prior design.",
+  "script": "research/scripts/render_brain_v02_drift_composite.py",
+  "inputs": [
+    {
+      "name": "maps"
+    },
+    {
+      "name": "fit"
+    }
+  ],
+  "reproduction": {
+    "script": "research/scripts/calculate_brain_v02_drift_composite.py",
+    "sources": [
+      "research/scripts/calculate_brain_v02_drift_composite.py",
+      "research/scripts/calculate_brain_v02_drift_exploratory.py",
+      "research/scripts/calculate_brain_v02_linear_drift.py",
+      "research/scripts/calculate_brain_v02_roi_phase.py",
+      "research/scripts/calculate_brain_v02_dual_diagnosis.py",
+      "research/scripts/calculate_brain_v02_roi_comparison.py",
+      "research/scripts/calculate_brain_v02_slice96.py",
+      "research/scripts/calculate_brain_v01_coils.py",
+      "research/scripts/calculate_brain_v02_coils.py",
+      "research/vendor/__init__.py",
+      "research/vendor/config.py",
+      "research/vendor/dual.py",
+      "research/vendor/gibbs.py",
+      "research/vendor/numerics.py",
+      "research/vendor/phase.py",
+      "research/vendor/phase_drift.py",
+      "research/vendor/scan.py",
+      "research/vendor/batchfit/__init__.py",
+      "research/vendor/batchfit/_initialization.py",
+      "research/vendor/batchfit/_numerics.py",
+      "research/vendor/batchfit/_optimization.py",
+      "research/vendor/batchfit/config.py",
+      "research/vendor/batchfit/configurations.py",
+      "research/vendor/batchfit/maps.py",
+      "research/vendor/batchfit/methods/__init__.py",
+      "research/vendor/batchfit/methods/celf.py",
+      "research/vendor/batchfit/methods/lore_gn.py",
+      "research/vendor/batchfit/methods/miracle.py",
+      "research/vendor/batchfit/methods/oracle.py",
+      "research/vendor/batchfit/methods/phase.py",
+      "research/vendor/batchfit/methods/planet.py",
+      "research/vendor/batchfit/methods/svnn.py",
+      "research/vendor/batchfit/methods/varpro.py",
+      "research/vendor/batchfit/signal.py",
+      "research/vendor/batchfit/pooled_svnn.py"
+    ],
+    "inputs": [
+      {
+        "name": "observations",
+        "resource": "pole-to-pole-bssfp-data",
+        "path": "V02_Scan04_Cartesian_nPCs12_DH1000_TR5_965BW_TA20min.dat",
+        "role": "raw"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "maps",
+        "path": "drift-composite-maps.npz"
+      },
+      {
+        "name": "fit",
+        "path": "drift-composite-fit.json"
+      }
+    ]
+  },
+  "outputs": [
+    {
+      "path": "vol02-slice96-drift-n2.png",
+      "title": "Drift-corrected T2 maps and exploratory ROI scatter",
+      "kind": "figure",
+      "widthInches": 11.6,
+      "heightInches": 6.7
+    },
+    {
+      "path": "vol02-slice96-drift-n2.pdf",
+      "title": "Drift-corrected T2 maps and exploratory ROI scatter",
+      "kind": "figure",
+      "widthInches": 11.6,
+      "heightInches": 6.7
+    },
+    {
+      "path": "vol02-slice96-drift-n2-rois.csv",
+      "title": "Paired exploratory ROI means and within-ROI SD",
+      "kind": "table"
+    },
+    {
+      "path": "vol02-slice96-drift-n2-fit.json",
+      "title": "ROI provenance and linear drift diagnostics",
+      "kind": "file"
+    }
+  ],
+  "timeoutSeconds": 7200,
+  "autoRun": true
+}
