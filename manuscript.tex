@@ -51,13 +51,13 @@
 
 \begin{abstract}
 
-\noindent \textbf{Purpose:} The goal of this study is to develop and validate a phase only $T_2$ estimation method for phase-cycled balanced SSFP that mitigates slice profile effects in 2D imaging and permits $T_2$ quantification from as few as two phase cycling increments. 
+\noindent \textbf{Purpose:} To develop and evaluate signal-phase-only $T_2$ estimators for phase-cycled balanced steady-state free precession (pc-bSSFP) that reduce slice-profile bias in 2D imaging and enable $T_2$ mapping with as few as two RF phase cycles.
 
-\noindent \textbf{Theory and Methods:} A general least squares method for $T_2$ method from an aribitrary number of phase cycles was derived along with an algebraic solution for dual-phase cycled balanced SSFP. The proposed techniques were compared with established approaches in phantom and in vivo. 
+\noindent \textbf{Theory and Methods:} We derived a constrained least-squares estimator for three or more phase cycles and a closed-form estimator for two phase cycles that requires an estimate of the local off-resonance phase. We evaluated the estimators in 2D and 3D phantom experiments and assessed the two-cycle estimator in an in vivo 3D brain dataset, estimating off-resonance phase from the remaining phase cycles.
 
-\noindent \textbf{Results:} 
+\noindent \textbf{Results:} In 2D phantom experiments, the general phase-based estimator reduced $T_2$ underestimation at low RF time-bandwidth products and yielded mean absolute percent errors comparable to those of a nonlinear fit that explicitly modeled the slice profile. Off-resonance correction reduced the two-cycle $T_2$ root mean square error from 13.41 to 11.31~ms in the 2D phantom and from 20.84 to 8.78~ms in the 3D phantom. In vivo, the corrected two-cycle map visually resembled the four-cycle map where both yielded estimates.
 
-\noindent \textbf{Conclusion:} Analytical, phase-based $T_2$ mapping with phase-cycled bSSFP is feasible for the mitigation of slice profile effects in 2D acquisitions, and provides a means to obtain $T_2$ maps from as few as two phase cycling increments in both 2D and 3D scans.
+\noindent \textbf{Conclusion:} Phase-based pc-bSSFP reduces slice-profile $T_2$ bias without explicitly modeling the slice profile. Two-cycle $T_2$ mapping is feasible when the local off-resonance phase is available, but estimates become unreliable near off-resonance phases of $\pm\pi/2$.
     
 \end{abstract}
 
