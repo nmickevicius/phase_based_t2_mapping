@@ -51,11 +51,11 @@
 
 \begin{abstract}
 
-\noindent \textbf{Purpose:} 
+\noindent \textbf{Purpose:} The goal of this study is to develop and validate a phase only $T_2$ estimation method for phase-cycled balanced SSFP that mitigates slice profile effects in 2D imaging and permits $T_2$ quantification from as few as two phase cycling increments. 
 
-\noindent \textbf{Theory and Methods:} 
+\noindent \textbf{Theory and Methods:} A general least squares method for $T_2$ method from an aribitrary number of phase cycles was derived along with an algebraic solution for dual-phase cycled balanced SSFP. The proposed techniques were compared with established approaches in phantom and in vivo. 
 
-\noindent \textbf{Results:}
+\noindent \textbf{Results:} 
 
 \noindent \textbf{Conclusion:} Analytical, phase-based $T_2$ mapping with phase-cycled bSSFP is feasible for the mitigation of slice profile effects in 2D acquisitions, and provides a means to obtain $T_2$ maps from as few as two phase cycling increments in both 2D and 3D scans.
     
@@ -216,11 +216,11 @@ The dual-phase cycled phase-based $T_2$ mapping was also tested in an openly ava
 
 The images were first processed to remove Gibbs ringing based on sub-voxel shifts. Global drifts in phase (e.g., from center frequency drift) were then corrected between batches by defining $a = G_{11} + i G_{21}=P(1-Q)$ and $b = G_{12} + i G_{22}=iP(1+Q)$ and noting that $Q$ can be calculated as $Q=-(a + ib)/(a - ib)$ whose phase is given by $\arg Q = \theta + \Delta \theta$. A mean $\Delta \theta$ was then estimated by a phase difference between the current batch of phase cycles and the first batch. This phase was subtracted from the respective batch. Note that within each batch of eight phase cycles, it was assumed that there was no phase drift present. The proposed phase-based $T_2$ estimation was compared with seven other pc-bSSFP fitting methods: a configuration state method MIRACLE, PLANET ellipse fitting, a slice profile-aware fit, a linearized signal model followed by nonlinear refinement (LORE-GN), the algebraic method ORACLE with explicit modeling of pc-bSSFP signal aliasing at low $N$, the robust $T_2$ method of Bieri et al. solved with variable projection (VARPRO), and inference of a neural network trained on simulated data (SVNN). $T_2$ maps were generated from each individual batch of eight phase cycles as well as for 16 and all 32 phase cycles. The slice-profile fit used bounded nonlinear least squares to match the complex pc-bSSFP measurements to finite-RF Bloch predictions integrated across the slice for each phase cycle.
 
-The estimated $T_2$ times within each vial of the phantom were compared with the calibrated vendor-provided values at 21$^\circ$C, and the mean absolute percent error (MAPE) was recorded. A non-parametric two-sided exact paired sign-flip test was used to compare MAPE values between the phase-based approach and the existing methods at different TBP and $N$ values. Correction for multiple comparisons was performed using a Holm p-value adjustment. As the expected sensitivity to $T_2$ with all of these techniques decreases as $T_2$ becomes much larger than the TR, the analysis was restricted to phantom vials with a TR below 300 ms. 
+The estimated $T_2$ times within each vial of the phantom were compared with the calibrated vendor-provided values at 21$^\circ$C, and the mean absolute percent error (MAPE) was recorded. A non-parametric two-sided exact paired sign-flip test was used to compare MAPE values between the phase-based approach and the existing methods at different TBP and $N$ values. Correction for multiple comparisons was performed using a Holm p-value adjustment. As the expected sensitivity to $T_2$ with all of these techniques decreases as $T_2$ becomes much larger than the TR, the analysis was restricted to phantom vials with a $T_2$ below 300 ms. 
 
 \section{Results} 
 
-Figure \ref{fig:phase_correction_tbp_scatter} shows measured complex-plane scatter plots in the same voxel for each of the acquired TBP values. With decreasing TBP values, the measured data are further distorted from their ideal elliptical shape. Using the first batch of eight phase cycles as a reference, each subsequent batch of eight phase cycles were phase-aligned as described above. The impact of the phase correction can be seen in the both the scatter plots and the phase-based $T_2$ maps. In the scatter plots, the outline of the distorted ellipse is less jagged after the correction, and a slice-profile-aware nonlinear pc-bSSFP fit agrees well with the data and illustrates the distortion of the ellipse that worsens as TBP decreases. The impact of this correction is also seen in the phase-based $T_2$ maps, which, after correction, exhibit lower intra-vial variations in $T_2$.
+Figure~\ref{fig:phase_correction_tbp_scatter} shows complex-plane measurements from the same voxel at each TBP. The measured trajectories departed further from the ideal ellipse as TBP decreased. Aligning each subsequent batch of eight phase cycles to the first made the trajectories less jagged without eliminating the TBP-dependent distortion. The slice-profile-aware nonlinear pc-bSSFP fit agreed well with the corrected measurements and captured the greater distortion at lower TBP. Phase correction also reduced within-vial variation in the phase-based $T_2$ maps.
 
 \begin{figure}[h]
     \centering
@@ -229,8 +229,7 @@ Figure \ref{fig:phase_correction_tbp_scatter} shows measured complex-plane scatt
     \label{fig:phase_correction_tbp_scatter}
 \end{figure}
 
-Results from the 2D phase-based $T_2$ mapping comparison experiment for a single $N=8$ batch are depicted in Figure 4. Looking at the scatter plots, the lower TBP values tended to produce more strongly biased (i.e., underestimated) $T_2$ values for fitting approaches that did not circumvent or explicitly account for slice profile effects. The phase-based and nonlinear slice profile fits largely removed the bias from the intra-slice flip angle variations. Instability in the $T_2$ maps in long relaxation time phantom vials was observed for all methods. The quantitative results of this comparison across different numbers of phase cycles and fitting methods are seen in Table \ref{tab:tbp-mape-under300}. Here, the mean absolute percent error in $T_2$ was compared between all methods and the phase-based approach. The phase-based fitting approach tended to produce error values very similar to those of a fitting that explicitly accounts for the RF pulse shape, however, the phase-based approach only produced statistically significant reductions in error at a few select combinations of method, number of phase cycles, and time-bandwidth products. 
-
+Figure~\ref{fig:n8_maps_and_scatter} compares 2D $T_2$ estimates from a single batch of eight phase cycles ($N=8$). At lower TBP, methods that neither avoided nor modeled slice-profile effects tended to underestimate $T_2$ more strongly. The phase-based method and the nonlinear slice-profile fit largely reduced this bias, but all methods yielded unstable $T_2$ maps in vials with long reference $T_2$ values. For vials with reference $T_2<300$ ms, Table~\ref{tab:tbp-mape-under300} summarizes the mean absolute percent error (MAPE) across fitting methods, phase-cycle counts, and TBPs. The phase-based method generally yielded MAPE values close to those of the nonlinear slice-profile fit, which explicitly models the RF pulse shape. After adjustment for multiple comparisons, the phase-based method yielded significantly lower MAPE than competing methods in only a few combinations of method, phase-cycle count, and TBP.
 
 \begin{figure}
   \centering
@@ -238,6 +237,8 @@ Results from the 2D phase-based $T_2$ mapping comparison experiment for a single
   \caption{Comparison of phase-based $T_2$ estimation with $N=8$ pc-bSSFP. $T_2$ maps are shown at three different excitation time-bandwidth products (TBPs). The mean and standard deviation of $T_2$ values for each of the tested fitting methods are shown as a function of the phantom reference values.}
   \label{fig:n8_maps_and_scatter}
 \end{figure}
+
+Using the known phase $\theta$ to correct for off-resonance reduced the $T_2$ root mean square error (RMSE) of the algebraic dual-phase-cycle method from 13.41 to 11.31~ms in the 2D phantom experiment and from 20.84 to 8.78~ms in the 3D experiment (Supporting Information Figures~\ref{fig:dual_pc_2d} and~\ref{fig:dual_pc_3d}). With four phase cycles, the general phase-based method yielded lower RMSEs of 9.11~ms in 2D and 7.97~ms in 3D. Its RMSE decreased further to 6.67~ms with eight phase cycles in 2D and to 5.77~ms with 16 phase cycles in 3D.
 
 \begin{table}[t]
 \centering
@@ -285,20 +286,7 @@ $^{\dagger}$Phase-based MAPE is lower at adjusted $p<0.05$. ---, no test; N/A, n
 \end{minipage}
 \end{table}
 
-
-\begin{figure}[h]
-    \centering
-    \includegraphics[width=\linewidth]{figures/figure_N2_phase_based_2D.png}
-    \caption{2D pc-bSSFP $T_2$ mapping with $N=2$. Comparison of the general phase-based $T_2$ mapping with $N=4$ and $N=8$ with the analytical dual phase-cycled ($N=2$) method both with and without an off-resonance phase correction.}
-    \label{fig:dual_pc_2d}
-\end{figure}
-
-\begin{figure}[h]
-    \centering
-    \includegraphics[width=\linewidth]{figures/figure_N2_phase_based_3D.png}
-    \caption{3D pc-bSSFP $T_2$ mapping with $N=2$. Comparison of the general phase-based $T_2$ mapping with $N=4$ and $N=16$ with the analytical dual phase-cycled ($N=2$) method both with and without an off-resonance phase correction. }
-    \label{fig:dual_pc_3d}
-\end{figure}
+In the in vivo 3D brain data (Figure~\ref{fig:dual_pc_3d_brain}), the uncorrected dual-phase-cycle method ($N=2$) underestimated $T_2$ in regions with stronger off-resonance. Correcting for the spatially varying off-resonance phase $\theta$ improved the uniformity of the $N=2$ map, which visually resembled the $N=4$ map where both yielded physically viable estimates. Voxels farther from isocenter were masked in the $N=2$ map where the off-resonance frequency approached $\Delta f = \pm 1/(4\cdot TR)$ ($\theta = \pm\pi/2$), making $T_2$ estimation unreliable.
 
 \begin{figure}[h]
 % \includegraphics[width=\linewidth]{figures/research/4e617abe-9923-4a9d-ae02-f40c1114f78f-vol02_slice96_dual_pc_corrected_roi.png}
@@ -402,5 +390,29 @@ Solving for $T_2$ yields
         \cos\theta\ \cot\Delta
     \right)}.
 \end{equation}
+
+\clearpage 
+\section*{Supporting Information}
+\setcounter{equation}{0}
+\setcounter{section}{1}
+\setcounter{figure}{0}
+\setcounter{subsection}{0}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\linewidth]{figures/figure_N2_phase_based_2D.png}
+    \caption{2D pc-bSSFP $T_2$ mapping with $N=2$. Comparison of the general phase-based $T_2$ mapping with $N=4$ and $N=8$ with the analytical dual phase-cycled ($N=2$) method both with and without an off-resonance phase correction.}
+    \label{fig:dual_pc_2d}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\linewidth]{figures/figure_N2_phase_based_3D.png}
+    \caption{3D pc-bSSFP $T_2$ mapping with $N=2$. Comparison of the general phase-based $T_2$ mapping with $N=4$ and $N=16$ with the analytical dual phase-cycled ($N=2$) method both with and without an off-resonance phase correction. }
+    \label{fig:dual_pc_3d}
+\end{figure}
 
 \end{document}
