@@ -55,7 +55,7 @@
 
 \noindent \textbf{Theory and Methods:} We derived a constrained least-squares estimator for three or more phase cycles and a closed-form estimator for two phase cycles that requires an estimate of the local off-resonance phase. We evaluated the estimators in 2D and 3D phantom experiments and assessed the two-cycle estimator in an in vivo 3D brain dataset, estimating off-resonance phase from the remaining phase cycles.
 
-\noindent \textbf{Results:} In 2D phantom experiments, the general phase-based estimator reduced $T_2$ underestimation at low RF time-bandwidth products and yielded mean absolute percent errors comparable to those of a nonlinear fit that explicitly modeled the slice profile. Off-resonance correction reduced the two-cycle $T_2$ root mean square error from 13.41 to 11.31~ms in the 2D phantom and from 20.84 to 8.78~ms in the 3D phantom. In vivo, the corrected two-cycle map visually resembled the four-cycle map where both yielded estimates.
+\noindent \textbf{Results:} In 2D phantom experiments, the general phase-based estimator reduced $T_2$ underestimation at low RF time-bandwidth products and yielded mean absolute percent errors comparable to those of a nonlinear fit that explicitly modeled the slice profile. Off-resonance correction reduced the two-cycle $T_2$ root mean square error from 13.41 to 11.31~ms in the 2D phantom dataset and from 20.84 to 8.78~ms in the 3D phantom dataset. In vivo, the corrected two-cycle map visually resembled the four-cycle map where both yielded physically viable estimates.
 
 \noindent \textbf{Conclusion:} Phase-based pc-bSSFP reduces slice-profile $T_2$ bias without explicitly modeling the slice profile. Two-cycle $T_2$ mapping is feasible when the local off-resonance phase is available, but estimates become unreliable near off-resonance phases of $\pm\pi/2$.
     
@@ -152,12 +152,7 @@ The phase difference between these two signals is given by $\Delta = \arg ( s_+ 
 \end{equation} 
 While this estimator is remarkably simple, it loses sensitivity to $T_2$ as $\cos\theta$ approaches zero. The phase difference $\Delta$ becomes less responsive to changes in $T_2$, making the estimate more sensitive to phase noise (Figure \ref{fig:dual_pc_sensitivity}). When $\cos\theta=0$, $\Delta$ is zero for all $T_2$ values, so even exact knowledge of $\theta$ does not allow $T_2$ to be recovered from the phase difference. The general method above avoids this by using at least three distinct phase cycles.
 
-\begin{figure}[h]
-    \centering
-    \includegraphics[width=0.75\linewidth]{figures/figure_dual_pc_sensitivity.png}
-    \caption{Relative standard deviation of estimated $T_2$ times as a function of off-resonance and nominal $T_2$ time, which are both relative to the selected TR, given a 0.5$^\circ$ phase noise. Note the dramatic increase in instability at $\Delta f = \pm 1/ (4\cdot TR)$ corresponding to an off resonance phase $\theta$ where $\cos\theta=0$. }
-    \label{fig:dual_pc_sensitivity}
-\end{figure}
+
 
 \subsection{Using phase to circumvent slice profile effects}
 
@@ -248,45 +243,45 @@ Using the known phase $\theta$ to correct for off-resonance reduced the $T_2$ ro
 \centering
 \small
 \setlength{\tabcolsep}{3pt}
-\caption{Mean absolute percent error (MAPE) for vials with reference $T_2<300$ ms.}
-\label{tab:tbp-mape-under300}
+\caption{Root-mean-square error (RMSE) expressed as a percentage of the reference value averaged over phantom vials with $T_2$ less than 300~ms for the 2D pc-bSSFP data.}
+\label{tab:tbp-rmse-under300}
 \begin{tabular}{@{}rlrrrrrrrr@{}}
 \toprule
  & & \multicolumn{2}{c}{$N=4$} & \multicolumn{2}{c}{$N=8$} & \multicolumn{2}{c}{$N=16$} & \multicolumn{2}{c}{$N=32$} \\
 \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
-TBP & Method & MAPE & Adj. $p$ & MAPE & Adj. $p$ & MAPE & Adj. $p$ & MAPE & Adj. $p$ \\
+TBP & Method & RMSE & Adj. $p$ & RMSE & Adj. $p$ & RMSE & Adj. $p$ & RMSE & Adj. $p$ \\
 \midrule
-2 & Phase-based & 6.97 & --- & 3.92 & --- & 5.55 & --- & 4.81 & --- \\
- & MIRACLE & 29.69 & 0.0713 & 13.67 & 0.1074 & 13.06 & 0.0996 & 12.04 & 0.0396$^{\dagger}$ \\
- & VARPRO & 10.95 & 1.0000 & 16.07 & 0.0996 & 14.67 & 0.0996 & 13.93 & 0.1074 \\
- & PLANET & N/A & --- & 30.82 & 0.1230 & 20.37 & 0.3896 & 18.85 & 0.0996 \\
- & Slice Profile Fit & 5.34 & 1.0000 & 8.66 & 0.6606 & 6.14 & 1.0000 & 3.57 & 1.0000 \\
- & LORE-GN & 8.35 & 1.0000 & 16.12 & 0.0996 & 14.71 & 0.0996 & 13.89 & 0.1074 \\
- & ORACLE & 9.55 & 1.0000 & 13.88 & 0.1074 & 13.22 & 0.1074 & 13.31 & 0.1074 \\
- & SVNN & 8.09 & 1.0000 & 14.21 & 0.0996 & 13.16 & 0.0996 & 13.53 & 0.0396$^{\dagger}$ \\
+2 & Phase-based & 14.60 & --- & 7.34 & --- & 8.17 & --- & 6.54 & --- \\
+ & MIRACLE & 35.24 & 0.0396$^{\dagger}$ & 15.44 & 0.0850 & 13.70 & 0.0957 & 14.10 & 0.0396$^{\dagger}$ \\
+ & VARPRO & 13.85 & 1.0000 & 18.20 & 0.0850 & 16.09 & 0.0850 & 14.57 & 0.0850 \\
+ & PLANET & N/A & --- & 61.34 & 0.0684 & 36.14 & 0.0957 & 20.73 & 0.0396$^{\dagger}$ \\
+ & Slice Profile Fit & 12.11 & 1.0000 & 13.60 & 0.3428 & 9.73 & 1.0000 & 8.41 & 1.0000 \\
+ & LORE-GN & 13.88 & 1.0000 & 18.27 & 0.0684 & 16.16 & 0.0850 & 14.53 & 0.0850 \\
+ & ORACLE & 12.63 & 1.0000 & 15.23 & 0.0850 & 14.06 & 0.1230 & 13.79 & 0.0957 \\
+ & SVNN & 12.09 & 1.0000 & 15.26 & 0.0850 & 13.91 & 0.0850 & 13.97 & 0.0396$^{\dagger}$ \\
 \addlinespace
-4 & Phase-based & 5.77 & --- & 4.69 & --- & 4.80 & --- & 4.75 & --- \\
- & MIRACLE & 23.72 & 0.0396$^{\dagger}$ & 11.55 & 0.1074 & 13.67 & 0.0396$^{\dagger}$ & 11.50 & 0.0996 \\
- & VARPRO & 11.20 & 0.3618 & 13.55 & 0.0996 & 13.26 & 0.1074 & 12.81 & 0.0996 \\
- & PLANET & N/A & --- & 23.58 & 0.1230 & 21.74 & 0.1074 & 20.93 & 0.0396$^{\dagger}$ \\
- & Slice Profile Fit & 6.47 & 1.0000 & 6.26 & 1.0000 & 5.05 & 1.0000 & 3.11 & 1.0000 \\
- & LORE-GN & 8.04 & 0.7720 & 13.53 & 0.0996 & 13.26 & 0.1074 & 12.78 & 0.0996 \\
- & ORACLE & 9.47 & 0.4102 & 11.84 & 0.1074 & 11.99 & 0.1230 & 12.04 & 0.1074 \\
- & SVNN & 8.16 & 0.0713 & 12.70 & 0.0713 & 12.70 & 0.0396$^{\dagger}$ & 12.85 & 0.0396$^{\dagger}$ \\
+4 & Phase-based & 15.74 & --- & 8.40 & --- & 7.09 & --- & 6.01 & --- \\
+ & MIRACLE & 29.72 & 0.4395 & 13.20 & 0.0957 & 14.65 & 0.0396$^{\dagger}$ & 12.28 & 0.0684 \\
+ & VARPRO & 14.19 & 1.0000 & 15.53 & 0.0684 & 14.65 & 0.0684 & 13.40 & 0.0684 \\
+ & PLANET & N/A & --- & 38.93 & 0.0684 & 31.65 & 0.0396$^{\dagger}$ & 21.46 & 0.0396$^{\dagger}$ \\
+ & Slice Profile Fit & 12.21 & 1.0000 & 10.15 & 1.0000 & 7.60 & 1.0000 & 6.32 & 1.0000 \\
+ & LORE-GN & 13.20 & 1.0000 & 15.54 & 0.0684 & 14.66 & 0.0684 & 13.37 & 0.0684 \\
+ & ORACLE & 12.57 & 1.0000 & 13.20 & 0.1074 & 12.91 & 0.0957 & 12.49 & 0.1074 \\
+ & SVNN & 11.95 & 1.0000 & 13.70 & 0.0684 & 13.29 & 0.0396$^{\dagger}$ & 13.19 & 0.0396$^{\dagger}$ \\
 \addlinespace
-8 & Phase-based & 12.81 & --- & 5.47 & --- & 4.66 & --- & 4.84 & --- \\
- & MIRACLE & 22.23 & 0.0713 & 7.06 & 1.0000 & 8.13 & 1.0000 & 6.88 & 1.0000 \\
- & VARPRO & 9.53 & 1.0000 & 9.29 & 0.8887 & 9.81 & 0.3896 & 9.11 & 0.7720 \\
- & PLANET & N/A & --- & 12.45 & 0.1074 & 16.74 & 0.0713 & 15.58 & 0.0396$^{\dagger}$ \\
- & Slice Profile Fit & 7.51 & 0.4150 & 5.63 & 1.0000 & 5.15 & 1.0000 & 4.68 & 1.0000 \\
- & LORE-GN & 10.21 & 1.0000 & 9.20 & 1.0000 & 9.75 & 0.3896 & 9.08 & 0.7930 \\
- & ORACLE & 8.09 & 1.0000 & 7.04 & 1.0000 & 7.53 & 1.0000 & 6.77 & 1.0000 \\
- & SVNN & 8.45 & 1.0000 & 7.64 & 1.0000 & 8.85 & 0.6719 & 7.26 & 1.0000 \\
+8 & Phase-based & 22.34 & --- & 9.69 & --- & 7.49 & --- & 6.68 & --- \\
+ & MIRACLE & 26.86 & 1.0000 & 10.16 & 1.0000 & 10.77 & 0.3711 & 8.50 & 1.0000 \\
+ & VARPRO & 13.69 & 0.4395 & 12.36 & 0.7031 & 11.55 & 0.3403 & 9.96 & 1.0000 \\
+ & PLANET & N/A & --- & 23.75 & 0.0396$^{\dagger}$ & 23.27 & 0.0396$^{\dagger}$ & 16.36 & 0.0684 \\
+ & Slice Profile Fit & 13.00 & 0.3975 & 9.23 & 1.0000 & 7.51 & 1.0000 & 6.47 & 1.0000 \\
+ & LORE-GN & 14.25 & 0.4995 & 12.32 & 0.7417 & 11.52 & 0.3403 & 9.93 & 1.0000 \\
+ & ORACLE & 12.56 & 0.4395 & 9.99 & 1.0000 & 9.32 & 1.0000 & 7.84 & 1.0000 \\
+ & SVNN & 13.39 & 0.9814 & 10.08 & 1.0000 & 10.11 & 1.0000 & 8.39 & 1.0000 \\
 \bottomrule
 \end{tabular}
 \par\smallskip
 \begin{minipage}{\linewidth}\footnotesize
-$^{\dagger}$Phase-based MAPE is lower at adjusted $p<0.05$. ---, no test; N/A, not applicable.
+$^{\dagger}$Phase-based RMSE is lower at adjusted $p<0.05$. ---, no test; N/A, not applicable; NE, no matched estimate.
 \end{minipage}
 \end{table}
 
@@ -302,6 +297,14 @@ In the in vivo 3D brain data (Figure~\ref{fig:dual_pc_3d_brain}), the uncorrecte
 \end{figure}
 
 \section{Discussion} 
+
+The benefit of phase-based fitting in the 2D phantom was clearest at low excitation time-bandwidth products (TBPs), where the measured trajectories deviated most from an ellipse and several methods underestimated $T_2$ (Figure~\ref{fig:n8_maps_and_scatter}). The signal model explains why the phase-based estimator was less affected: when the local signals share a common phase at a given RF phase increment, integrating across the slice preserves that phase. The magnitude can change by a different amount at each increment, distorting the trajectory, while the phase retains its dependence on $T_2$. In vials with reference $T_2<300$~ms, the phase-based estimator generally gave mean absolute percent errors close to those of the nonlinear slice-profile fit (Table~\ref{tab:tbp-mape-under300}). This makes phase-based fitting an option when a detailed excitation model is unavailable. Across the methods tested, only a few pairwise differences remained significant after adjustment for multiple comparisons.
+
+Correcting for off-resonance lowered the dual-phase cycled $T_2$ error in both 2D and 3D phantom experiments. The general estimator gave lower errors with four cycles and improved further with the higher cycle counts tested. In the brain dataset, the corrected two-cycle map looked similar to the four-cycle map in voxels where both methods yielded estimates (Figure~\ref{fig:dual_pc_3d_brain}). Some voxels had to be masked near $\theta=\pm\pi/2$, where the measured phase difference becomes insensitive to $T_2$. At those phases, even exact knowledge of off-resonance cannot recover the lost sensitivity (Figure~\ref{fig:dual_pc_sensitivity}).
+
+All methods showed instability in phantom vials with long relaxation times, consistent with the loss of sensitivity as $T_2$ becomes large relative to TR. The quantitative 2D comparison therefore focused on shorter relaxation times, where differences in fitting performance could be assessed. The brain comparison was visual and based on a single retrospective dataset; repeatability and performance across subjects remain open questions. The predicted insensitivity to magnetization transfer also warrants experimental evaluation, as it follows from the assumptions of the two-pool signal model.
+
+In practice, the choice of estimator depends on the availability of an off-resonance phase estimate and the time needed to obtain it. The brain analysis used the remaining ten phase cycles for that estimate. A prospective protocol could save time if the off-resonance phase is already available or can be measured more quickly than the phase cycles it replaces. The general estimator avoids a separate calibration and allows additional cycles when precision or voxel coverage is a priority. Comparing the two approaches prospectively would allow the time spent on calibration to be weighed against $T_2$ agreement with a reference, test--retest repeatability, and the fraction of voxels that yield usable estimates.
 
 \printbibliography
 
@@ -404,6 +407,13 @@ Solving for $T_2$ yields
 \renewcommand{\theequation}{S\arabic{equation}}
 \renewcommand{\thesection}{S\arabic{section}}
 \renewcommand{\thefigure}{S\arabic{figure}}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.75\linewidth]{figures/figure_dual_pc_sensitivity.png}
+    \caption{Relative standard deviation of estimated $T_2$ times as a function of off-resonance and nominal $T_2$ time, which are both relative to the selected TR, given a 0.5$^\circ$ phase noise. Note the dramatic increase in instability at $\Delta f = \pm 1/ (4\cdot TR)$ corresponding to an off resonance phase $\theta$ where $\cos\theta=0$. }
+    \label{fig:dual_pc_sensitivity}
+\end{figure}
 
 \begin{figure}[h]
     \centering

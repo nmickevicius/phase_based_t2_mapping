@@ -182,7 +182,7 @@ def main():
     map_batch = ranked_batches[0]["batch"]
     maps(run, fits, map_batch)
     combined(run, fits, rows, map_batch)
-    analyze_tbp(fits, metadata, run.output)
+    analyze_tbp(fits, metadata, run.output, include_rmse=True)
 
 
 if __name__ == "__main__":

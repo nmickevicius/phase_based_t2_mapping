@@ -108,20 +108,26 @@ MAPE_METHOD_NAMES = {
 }
 
 
-def export_mape_tables(output, rows, methods):
+def export_percent_error_tables(output, rows, methods, metric):
+    display = metric.upper()
+    description = ("Mean absolute percentage error" if metric == "mape"
+                   else "Mean vial-level root-mean-square percentage error")
+    support = ("MAPE uses shared valid voxels" if metric == "mape"
+               else "RMSE uses voxelwise percentage deviations from the vial reference on shared valid voxels")
+    stem = f"tbp_{metric}_table"
     counts = sorted({row["n"] for row in rows})
     lookup = {(row["n"], row["tbp"], row["method"]): row for row in rows}
-    headers = [header for count in counts for header in (f"N={count} MAPE (%)", f"N={count} adj. p")]
-    markdown = ["### Reference-relative MAPE by phase count", "",
+    headers = [header for count in counts for header in (f"N={count} {display} (%)", f"N={count} adj. p")]
+    markdown = [f"### Reference-relative {display} by phase count", "",
                 "| TBP | Method | " + " | ".join(headers) + " |",
                 "|---:|:---|" + "---:|" * len(headers)]
     group_headers = " & ".join(rf"\multicolumn{{2}}{{c}}{{$N={count}$}}" for count in counts)
     rules = "".join(rf"\cmidrule(lr){{{3 + 2*index}-{4 + 2*index}}}" for index in range(len(counts)))
     latex = [r"\begin{table}[t]", r"\centering", r"\small", r"\setlength{\tabcolsep}{3pt}",
-             r"\caption{Mean absolute percentage error for vials with reference $T_2<300$ ms.}",
-             r"\label{tab:tbp-mape-under300}", r"\begin{tabular}{@{}rl" + "rr" * len(counts) + r"@{}}",
+             rf"\caption{{{description} for vials with reference $T_2<300$ ms.}}",
+             rf"\label{{tab:tbp-{metric}-under300}}", r"\begin{tabular}{@{}rl" + "rr" * len(counts) + r"@{}}",
              r"\toprule", " & & " + group_headers + r" \\", rules,
-             "TBP & Method & " + " & ".join([r"MAPE (\%) & Adj. $p$"] * len(counts)) + r" \\",
+             "TBP & Method & " + " & ".join([rf"{display} (\%) & Adj. $p$"] * len(counts)) + r" \\",
              r"\midrule"]
     for tbp in TBPS:
         if tbp != TBPS[0]:
@@ -135,8 +141,8 @@ def export_mape_tables(output, rows, methods):
                     markdown_cells.extend(("N/A", "—"))
                     latex_cells.extend(("N/A", "---"))
                     continue
-                mape, adjusted = row["mape_pct"], row["p_holm"]
-                value = "NE" if mape is None else f"{mape:.2f}"
+                error, adjusted = row[f"{metric}_pct"], row["p_holm"]
+                value = "NE" if error is None else f"{error:.2f}"
                 p_value = "—" if adjusted is None else f"{adjusted:.4f}"
                 latex_p = "---" if adjusted is None else p_value
                 if row["phase_significantly_better"]:
@@ -147,28 +153,28 @@ def export_mape_tables(output, rows, methods):
             markdown.append("| " + " | ".join(markdown_cells) + " |")
             latex.append(" & ".join(latex_cells) + r" \\")
     markdown.extend([
-        "", "MAPE uses shared valid voxels within each condition and weights vials equally. "
+        "", f"{support} within each condition and weights vials equally. "
         "N = 4 and 8 average independent batch errors; N = 16 pools alternate acquired phases and "
         "N = 32 pools all phases; both align the included batches before fitting.",
         "", "P-values compare each method with phase-based fitting and use Holm adjustment across all "
-        "phase counts and TBPs. † Lower phase-based MAPE at adjusted p < 0.05. "
+        f"phase counts and TBPs. † Lower phase-based {display} at adjusted p < 0.05. "
         "—, no test; N/A, method not applicable; NE, no matched estimate.", "",
     ])
     latex.extend([
         r"\bottomrule", r"\end{tabular}", r"\par\smallskip",
         r"\begin{minipage}{\linewidth}\footnotesize",
-        r"MAPE uses shared valid voxels and equal vial weights. $N=4,8$ average batch errors; "
+        rf"{support} and equal vial weights. $N=4,8$ average batch errors; "
         r"$N=16$ pools alternate phases and $N=32$ pools all phases; both correct between-batch phase drift. "
         r"$p$ compares each method with phase-based fitting, Holm-adjusted across phase counts and TBPs. "
-        r"$^{\dagger}$Phase-based MAPE is lower at adjusted $p<0.05$. "
+        rf"$^{{\dagger}}$Phase-based {display} is lower at adjusted $p<0.05$. "
         r"---, no test; N/A, not applicable; NE, no matched estimate.",
         r"\end{minipage}", r"\end{table}", "",
     ])
-    (output / "tbp_mape_table.md").write_text("\n".join(markdown), encoding="utf-8")
-    (output / "tbp_mape_table.tex").write_text("\n".join(latex), encoding="utf-8")
+    (output / f"{stem}.md").write_text("\n".join(markdown), encoding="utf-8")
+    (output / f"{stem}.tex").write_text("\n".join(latex), encoding="utf-8")
 
 
-def analyze_mape(fits, all_refs, output):
+def analyze_percent_error(fits, all_refs, output, *, metric):
     selected = [row for row in all_refs if row["primary_reference_valid"]
                 and np.isfinite(row["reference_ms"]) and 0 < row["reference_ms"] < MAPE_REFERENCE_LIMIT_MS]
     if len(selected) < 2:
@@ -176,7 +182,7 @@ def analyze_mape(fits, all_refs, output):
     labels = fits["analysis_labels"]
     masks = [labels == row["vial"] for row in selected]
     if not all(mask.any() for mask in masks):
-        raise ValueError("A MAPE reference vial has an empty analysis ROI")
+        raise ValueError("An eligible reference vial has an empty analysis ROI")
     methods = fits["methods"].tolist()
     tbps = fits["tbps"].tolist()
     maps, failures, available = fits["t2_ms"], fits["failure"], fits["available"]
@@ -200,8 +206,13 @@ def analyze_mape(fits, all_refs, output):
                     common = mask & shared[batch_index]
                     shared_fractions.append(common.sum() / mask.sum())
                     if common.sum() >= MIN_PIXELS:
-                        fitted = estimates[batch_index][:, common].mean(axis=1)
-                        cells[vial_index].append(100 * np.abs(fitted - target) / target)
+                        matched = estimates[batch_index][:, common]
+                        if metric == "mape":
+                            errors = 100 * np.abs(matched.mean(axis=1) - target) / target
+                        else:
+                            percent_deviations = 100 * (matched.astype(np.float64) - target) / target
+                            errors = np.sqrt(np.mean(np.square(percent_deviations), axis=1))
+                        cells[vial_index].append(errors)
             vial_errors = aggregate(cells)
             if not vial_errors.size:
                 vial_errors = np.empty((0, len(applicable)))
@@ -212,7 +223,10 @@ def analyze_mape(fits, all_refs, output):
                               for key, value in infer(contrasts if method != "phase" else contrasts[:0]).items()}
                 row = dict(n=count, tbp=tbp, method=method, vials=len(values),
                            paired_cells=sum(map(len, cells)), mean_shared_fraction=float(np.mean(shared_fractions)),
-                           mape_pct=float(values.mean()) if values.size else None, **statistics)
+                           **{f"{metric}_pct": float(values.mean()) if values.size else None}, **statistics)
+                if metric == "rmse":
+                    row.update(eligible_vials=len(selected), excluded_vials=len(selected) - len(values),
+                               excluded_cells=len(shared_fractions) - row["paired_cells"])
                 rows.append(row)
                 if method != "phase":
                     tests.append(row)
@@ -220,9 +234,9 @@ def analyze_mape(fits, all_refs, output):
     for row in rows:
         row["phase_significantly_better"] = (row["p_holm"] is not None and row["p_holm"] < MAPE_ALPHA
                                                and row["mean_diff_pp"] > 0)
-    write_csv(output / "tbp_mape_comparisons.csv", rows)
-    export_mape_tables(output, rows, methods)
-    return {
+    write_csv(output / f"tbp_{metric}_comparisons.csv", rows)
+    export_percent_error_tables(output, rows, methods, metric)
+    record = {
         "exclusive_reference_t2_ceiling_ms": MAPE_REFERENCE_LIMIT_MS,
         "eligible_vials": [row["vial"] for row in selected],
         "excluded": [{"vial": row["vial"], "sphere": row["sphere"],
@@ -236,8 +250,21 @@ def analyze_mape(fits, all_refs, output):
         "schedule_design": "Four independent fits at N=4 and N=8; one pooled fit per TBP at N=16 (every second recorded phase starting at the first) and N=32 (all phases). Within each pooled subset and TBP, phase-only estimates in the vial ROIs align the constituent batches to batch 1. All methods use the adjusted images and effective RF angles, with schedule-matched SVNN training and nonuniform MIRACLE/ORACLE variants where needed. Offsets are in tbp_phase_alignment.json; statistical uncertainty is conditional on the estimated alignment. No test directly compares phase counts.",
     }
 
+    if metric == "rmse":
+        record.update(
+            estimand="Within each vial and batch or pooled fit, compute sqrt(mean((100 * (fitted voxel T2 - reference T2) / reference T2)^2)) over shared valid voxels. Average replicate RMSE values within each vial and then weight retained vials equally. Unlike MAPE of the vial mean, this includes within-vial voxel dispersion.",
+            inference="Exploratory secondary endpoint. Two-sided exact sign-flip test for zero-centered, independent, sign-symmetric vial contrasts; test statistic and effect size are the mean paired comparator-minus-phase contrast in percentage points. Positive values favor phase-based. No degrees of freedom or assumption diagnostics. Pointwise 95% percentile bootstrap by vial, not simultaneous.",
+            adjustment="Separate Holm family for RMSE across applicable comparators, TBPs, and phase counts; planned nonestimable tests count in the family size. Does not control error jointly with MAPE. No tests of interactions or differences between phase counts.",
+            estimable_tests=sum(row["p_exact"] is not None for row in tests),
+            minimum_shared_pixels=MIN_PIXELS, bootstrap_draws=BOOTSTRAP_DRAWS, bootstrap_seed=BOOTSTRAP_SEED,
+        )
+        for row in record["excluded"]:
+            row["reason"] = row["reason"].replace("MAPE ceiling", "RMSE ceiling")
+    return record
 
-def analyze(fits, metadata, output):
+
+def analyze(fits, metadata, output, *, include_rmse=False):
+
     all_refs = sorted(metadata["reference"], key=lambda row: row["vial"])
     selected = [row for row in all_refs if row["primary_reference_valid"]
                 and np.isfinite(row["reference_ms"]) and 0 < row["reference_ms"] < REFERENCE_LIMIT_MS]
@@ -300,7 +327,7 @@ def analyze(fits, metadata, output):
         json.dumps(alignment, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     methods_record = {
         "slice_profile_fit": metadata["slice_profile_fit"],
-        "mape_analysis": analyze_mape(fits, all_refs, output),
+        "mape_analysis": analyze_percent_error(fits, all_refs, output, metric="mape"),
         "acquisition": "Measured post-GRAPPA coil images. The primary N=4/N=8 comparisons use independent batch fits, with a fixed within-batch N=4 subset; no interbatch correction is needed for those fits.",
         "estimand": "Absolute deviation in ms of fitted vial mean T2 from manufacturer reference at 21 C. Average batch-level errors within each vial, then weight vials equally.",
         "primary_contrast": "(Comparator minus phase absolute error at TBP 2) minus (Comparator minus phase absolute error at TBP 8); positive values mean the phase-based relative advantage is greater at TBP 2, not necessarily an absolute advantage at TBP 2.",
@@ -321,6 +348,8 @@ def analyze(fits, metadata, output):
         "matched_batch_count_per_vial": matched_vials,
         "limits": "TBP is a proxy for slice-profile distortion, not a direct measure or an isolated manipulation. Inference is conditional on successfully matched voxels, one phantom, and this acquisition. No practical superiority margin is specified.",
     }
+    if include_rmse:
+        methods_record["rmse_analysis"] = analyze_percent_error(fits, all_refs, output, metric="rmse")
     (output / "tbp_test_methods.json").write_text(json.dumps(methods_record, indent=2, allow_nan=False) + "\n",
                                                   encoding="utf-8")
 

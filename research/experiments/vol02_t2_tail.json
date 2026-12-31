@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "title": "Vol02 high-T2 fit sensitivity and error tails (no brain mask)",
+  "goal": "Determine how much unusually high finite fitted T2 values contribute to MAPE and RMSE and quantify sensitivity to excluding them.",
+  "method": "Reconstruct the original Scan04 raw 3D Cartesian data, apply the recorded Gibbs preprocessing and fit the original no-drift branch. Select eligible foreground with finite positive N=12 T2 strictly below 200 ms; no anatomical mask. Diagnose baseline signed and absolute errors, fitted T2 quantiles, near-zero error fractions, and the share of squared and absolute percentage error attributable to estimates above exploratory ceilings. Report MAPE/RMSE and coverage after excluding estimates above 300 ms, with 200, 250, 275, and 500 ms sensitivity cutoffs, separately by method and on a single retained voxel set shared across methods per cutoff. Preserve unfiltered results. No physiological cutoff is assumed and no hypothesis test is performed.",
+  "script": "research/scripts/render_vol02_t2_tail.py",
+  "inputs": [
+    {
+      "name": "calculated"
+    }
+  ],
+  "reproduction": {
+    "script": "research/scripts/calculate_vol02_t2_tail.py",
+    "sources": [
+      "research/scripts/calculate_vol02_t2_tail.py",
+      "research/scripts/calculate_brain_v02_t2_errors.py",
+      "research/scripts/calculate_brain_v02_drift_3d.py",
+      "research/scripts/vol02_3d_roi_constraints.py",
+      "research/scripts/vol02_volume_recon.py",
+      "research/scripts/calculate_brain_v02_drift_composite.py",
+      "research/scripts/calculate_brain_v02_drift_exploratory.py",
+      "research/scripts/calculate_brain_v02_linear_drift.py",
+      "research/scripts/calculate_brain_v02_roi_phase.py",
+      "research/scripts/calculate_brain_v02_dual_diagnosis.py",
+      "research/scripts/calculate_brain_v02_roi_comparison.py",
+      "research/scripts/calculate_brain_v02_slice96.py",
+      "research/scripts/calculate_brain_v01_coils.py",
+      "research/scripts/calculate_brain_v02_coils.py",
+      "research/vendor/__init__.py",
+      "research/vendor/config.py",
+      "research/vendor/dual.py",
+      "research/vendor/gibbs.py",
+      "research/vendor/numerics.py",
+      "research/vendor/phase.py",
+      "research/vendor/phase_drift.py",
+      "research/vendor/scan.py",
+      "research/vendor/batchfit/__init__.py",
+      "research/vendor/batchfit/_initialization.py",
+      "research/vendor/batchfit/_numerics.py",
+      "research/vendor/batchfit/_optimization.py",
+      "research/vendor/batchfit/config.py",
+      "research/vendor/batchfit/configurations.py",
+      "research/vendor/batchfit/maps.py",
+      "research/vendor/batchfit/methods/__init__.py",
+      "research/vendor/batchfit/methods/celf.py",
+      "research/vendor/batchfit/methods/lore_gn.py",
+      "research/vendor/batchfit/methods/miracle.py",
+      "research/vendor/batchfit/methods/oracle.py",
+      "research/vendor/batchfit/methods/phase.py",
+      "research/vendor/batchfit/methods/planet.py",
+      "research/vendor/batchfit/methods/svnn.py",
+      "research/vendor/batchfit/methods/varpro.py",
+      "research/vendor/batchfit/signal.py",
+      "research/vendor/batchfit/pooled_svnn.py"
+    ],
+    "inputs": [
+      {
+        "name": "observations",
+        "resource": "pole-to-pole-bssfp-data",
+        "path": "V02_Scan04_Cartesian_nPCs12_DH1000_TR5_965BW_TA20min.dat",
+        "role": "raw"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "calculated",
+        "path": "vol02-t2-tail-summary.json"
+      }
+    ]
+  },
+  "outputs": [
+    {
+      "path": "vol02-t2-tail-sensitivity.json",
+      "title": "High-estimate error contributions, filtered agreement, and paired coverage",
+      "kind": "statistics"
+    },
+    {
+      "path": "vol02-t2-cutoff-comparison.csv",
+      "title": "MAPE, RMSE, and paired coverage by cutoff and method",
+      "kind": "table"
+    }
+  ],
+  "autoRun": true,
+  "timeoutSeconds": 14400
+}

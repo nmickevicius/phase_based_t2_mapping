@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "title": "Vol02 fit-foreground T2 errors vs. N=12 (no brain mask)",
+  "goal": "Calculate MAPE (%) and RMSE (ms) for the three method-minus-reference maps in the manuscript no-drift figure across the full fit foreground, not just the display planes.",
+  "method": "Reproduce the raw 3D Cartesian reconstruction, Gibbs preprocessing, original signal foreground, phase convention and zero-drift fits. Do not use an anatomical brain mask. Include all fit-foreground voxels with finite 0 < N=12 T2 < 200 ms, including possible nonbrain tissue. Use unclipped numeric maps and paired finite estimates, recording exclusions and coverage for each method and metrics on their common paired voxel set. Descriptive agreement with a shared-data reference, not independent accuracy or a hypothesis test.",
+  "script": "research/scripts/render_brain_v02_t2_errors.py",
+  "inputs": [
+    {
+      "name": "calculated"
+    }
+  ],
+  "reproduction": {
+    "script": "research/scripts/calculate_brain_v02_t2_errors.py",
+    "sources": [
+      "research/scripts/calculate_brain_v02_t2_errors.py",
+      "research/scripts/calculate_brain_v02_drift_3d.py",
+      "research/scripts/vol02_3d_roi_constraints.py",
+      "research/scripts/vol02_volume_recon.py",
+      "research/scripts/calculate_brain_v02_drift_composite.py",
+      "research/scripts/calculate_brain_v02_drift_exploratory.py",
+      "research/scripts/calculate_brain_v02_linear_drift.py",
+      "research/scripts/calculate_brain_v02_roi_phase.py",
+      "research/scripts/calculate_brain_v02_dual_diagnosis.py",
+      "research/scripts/calculate_brain_v02_roi_comparison.py",
+      "research/scripts/calculate_brain_v02_slice96.py",
+      "research/scripts/calculate_brain_v01_coils.py",
+      "research/scripts/calculate_brain_v02_coils.py",
+      "research/vendor/__init__.py",
+      "research/vendor/config.py",
+      "research/vendor/dual.py",
+      "research/vendor/gibbs.py",
+      "research/vendor/numerics.py",
+      "research/vendor/phase.py",
+      "research/vendor/phase_drift.py",
+      "research/vendor/scan.py",
+      "research/vendor/batchfit/__init__.py",
+      "research/vendor/batchfit/_initialization.py",
+      "research/vendor/batchfit/_numerics.py",
+      "research/vendor/batchfit/_optimization.py",
+      "research/vendor/batchfit/config.py",
+      "research/vendor/batchfit/configurations.py",
+      "research/vendor/batchfit/maps.py",
+      "research/vendor/batchfit/methods/__init__.py",
+      "research/vendor/batchfit/methods/celf.py",
+      "research/vendor/batchfit/methods/lore_gn.py",
+      "research/vendor/batchfit/methods/miracle.py",
+      "research/vendor/batchfit/methods/oracle.py",
+      "research/vendor/batchfit/methods/phase.py",
+      "research/vendor/batchfit/methods/planet.py",
+      "research/vendor/batchfit/methods/svnn.py",
+      "research/vendor/batchfit/methods/varpro.py",
+      "research/vendor/batchfit/signal.py",
+      "research/vendor/batchfit/pooled_svnn.py"
+    ],
+    "inputs": [
+      {
+        "name": "observations",
+        "resource": "pole-to-pole-bssfp-data",
+        "path": "V02_Scan04_Cartesian_nPCs12_DH1000_TR5_965BW_TA20min.dat",
+        "role": "raw"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "calculated",
+        "path": "vol02-fit-foreground-t2-error-summary.json"
+      }
+    ]
+  },
+  "outputs": [
+    {
+      "path": "vol02-fit-foreground-t2-errors.json",
+      "title": "Fit-foreground T2 MAPE, RMSE and paired coverage (no brain mask)",
+      "kind": "statistics"
+    }
+  ],
+  "autoRun": true,
+  "timeoutSeconds": 14400
+}

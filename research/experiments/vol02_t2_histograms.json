@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "title": "Vol02 signed T2 difference histograms at 250 ms",
+  "goal": "Visualize each method’s signed difference from the N=12 reference on common retained voxels at the 250 ms cutoff.",
+  "method": "Reconstruct raw 3D Scan04 data, repeat the recorded preprocessing and no-drift fits, and select the unmasked foreground with finite positive reference T2 below 200 ms. Keep common voxels with all three method estimates finite and at or below 250 ms. Bin method minus reference differences in identical 5 ms bins centered at zero and render with shared axes. Report exact bin counts and descriptive summaries; no hypothesis test or physiological validity claim.",
+  "script": "research/scripts/render_vol02_t2_histograms.py",
+  "inputs": [
+    {
+      "name": "calculated"
+    }
+  ],
+  "reproduction": {
+    "script": "research/scripts/calculate_vol02_t2_histograms.py",
+    "sources": [
+      "research/scripts/calculate_vol02_t2_histograms.py",
+      "research/scripts/calculate_brain_v02_t2_errors.py",
+      "research/scripts/calculate_brain_v02_drift_3d.py",
+      "research/scripts/vol02_3d_roi_constraints.py",
+      "research/scripts/vol02_volume_recon.py",
+      "research/scripts/calculate_brain_v02_drift_composite.py",
+      "research/scripts/calculate_brain_v02_drift_exploratory.py",
+      "research/scripts/calculate_brain_v02_linear_drift.py",
+      "research/scripts/calculate_brain_v02_roi_phase.py",
+      "research/scripts/calculate_brain_v02_dual_diagnosis.py",
+      "research/scripts/calculate_brain_v02_roi_comparison.py",
+      "research/scripts/calculate_brain_v02_slice96.py",
+      "research/scripts/calculate_brain_v01_coils.py",
+      "research/scripts/calculate_brain_v02_coils.py",
+      "research/vendor/__init__.py",
+      "research/vendor/config.py",
+      "research/vendor/dual.py",
+      "research/vendor/gibbs.py",
+      "research/vendor/numerics.py",
+      "research/vendor/phase.py",
+      "research/vendor/phase_drift.py",
+      "research/vendor/scan.py",
+      "research/vendor/batchfit/__init__.py",
+      "research/vendor/batchfit/_initialization.py",
+      "research/vendor/batchfit/_numerics.py",
+      "research/vendor/batchfit/_optimization.py",
+      "research/vendor/batchfit/config.py",
+      "research/vendor/batchfit/configurations.py",
+      "research/vendor/batchfit/maps.py",
+      "research/vendor/batchfit/methods/__init__.py",
+      "research/vendor/batchfit/methods/celf.py",
+      "research/vendor/batchfit/methods/lore_gn.py",
+      "research/vendor/batchfit/methods/miracle.py",
+      "research/vendor/batchfit/methods/oracle.py",
+      "research/vendor/batchfit/methods/phase.py",
+      "research/vendor/batchfit/methods/planet.py",
+      "research/vendor/batchfit/methods/svnn.py",
+      "research/vendor/batchfit/methods/varpro.py",
+      "research/vendor/batchfit/signal.py",
+      "research/vendor/batchfit/pooled_svnn.py"
+    ],
+    "inputs": [
+      {
+        "name": "observations",
+        "resource": "pole-to-pole-bssfp-data",
+        "path": "V02_Scan04_Cartesian_nPCs12_DH1000_TR5_965BW_TA20min.dat",
+        "role": "raw"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "calculated",
+        "path": "vol02-t2-histogram-counts.json"
+      }
+    ]
+  },
+  "outputs": [
+    {
+      "path": "vol02-t2-difference-histograms-250ms.png",
+      "title": "Signed T2 differences at 250 ms",
+      "kind": "figure",
+      "widthInches": 10.5,
+      "heightInches": 4.1
+    },
+    {
+      "path": "vol02-t2-difference-histograms-250ms.pdf",
+      "title": "Signed T2 differences at 250 ms (vector)",
+      "kind": "figure",
+      "widthInches": 10.5,
+      "heightInches": 4.1
+    },
+    {
+      "path": "vol02-t2-difference-histograms-250ms-bins.csv",
+      "title": "Exact signed difference histogram bin counts",
+      "kind": "table"
+    },
+    {
+      "path": "vol02-t2-difference-histograms-250ms-summary.csv",
+      "title": "Signed difference summaries and common coverage",
+      "kind": "table"
+    }
+  ],
+  "autoRun": true,
+  "timeoutSeconds": 14400
+}

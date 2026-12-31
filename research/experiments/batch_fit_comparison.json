@@ -1,8 +1,8 @@
 {
   "version": 1,
   "title": "Batch-resolved phantom T2 fitting comparison",
-  "goal": "Refit all four batches independently at N=8 and a fixed N=4 subset, and compute the phase-aligned pooled N=16 and N=32 fits for the MAPE comparison.",
-  "method": "Share one calculation from measured post-GRAPPA coil images for batch figures and paired tests, TBP contrasts, and MAPE tables. Fit the Figure 3 finite-RF Bloch model using batched complex nonlinear least squares and cubic interpolation of the 640-subslice model response with direct-model spot checks. Display all N=4/8 batches in scatter figures, and the selected N=8 batch in maps. Use pooled N=16/32 only in MAPE, after correcting between-batch phase drift.",
+  "goal": "Refit all four batches independently at N=8 and a fixed N=4 subset, and compute the phase-aligned pooled N=16 and N=32 fits for the MAPE and percent-RMSE comparisons.",
+  "method": "Share one calculation from measured post-GRAPPA coil images for batch figures and paired tests, TBP contrasts, and MAPE and percent-RMSE tables. Fit the Figure 3 finite-RF Bloch model using batched complex nonlinear least squares and cubic interpolation of the 640-subslice model response with direct-model spot checks. Display all N=4/8 batches in scatter figures, and the selected N=8 batch in maps. Use pooled N=16/32 only in the percentage-error comparisons, after correcting between-batch phase drift. Percent RMSE uses shared-voxel root-mean-square reference-relative error per vial and replicate, with equal vial weights and a separate Holm family across TBPs, phase counts and comparator methods.",
   "script": "research/scripts/render_batch_fit.py",
   "inputs": [
     {
@@ -243,17 +243,68 @@
       "title": "Slice Profile Fit settings and direct-model spot checks",
       "kind": "file"
     },
-    {"path": "tbp_contrasts.csv", "title": "Paired method contrasts and TBP interactions", "kind": "statistics"},
-    {"path": "tbp_method_errors.csv", "title": "Vial errors and fit coverage by TBP", "kind": "statistics"},
-    {"path": "tbp_test_methods.json", "title": "Test definitions, exclusions, and matched coverage", "kind": "statistics"},
-    {"path": "tbp_mape_table.md", "title": "Compact MAPE table by TBP and phase count", "kind": "file"},
-    {"path": "tbp_mape_comparisons.csv", "title": "Matched MAPE estimates and adjusted paired comparisons", "kind": "statistics"},
-    {"path": "tbp_mape_table.tex", "title": "Copy-ready LaTeX: annotated MAPE table", "kind": "file"},
-    {"path": "tbp_phase_alignment.json", "title": "Pooled phase alignment and model provenance", "kind": "file"}
+    {
+      "path": "tbp_contrasts.csv",
+      "title": "Paired method contrasts and TBP interactions",
+      "kind": "statistics"
+    },
+    {
+      "path": "tbp_method_errors.csv",
+      "title": "Vial errors and fit coverage by TBP",
+      "kind": "statistics"
+    },
+    {
+      "path": "tbp_test_methods.json",
+      "title": "Test definitions, exclusions, and matched coverage",
+      "kind": "statistics"
+    },
+    {
+      "path": "tbp_mape_table.md",
+      "title": "Compact MAPE table by TBP and phase count",
+      "kind": "file"
+    },
+    {
+      "path": "tbp_mape_comparisons.csv",
+      "title": "Matched MAPE estimates and adjusted paired comparisons",
+      "kind": "statistics"
+    },
+    {
+      "path": "tbp_mape_table.tex",
+      "title": "Copy-ready LaTeX: annotated MAPE table",
+      "kind": "file"
+    },
+    {
+      "path": "tbp_phase_alignment.json",
+      "title": "Pooled phase alignment and model provenance",
+      "kind": "file"
+    },
+    {
+      "path": "tbp_rmse_comparisons.csv",
+      "title": "Matched percent-RMSE estimates and adjusted paired comparisons",
+      "kind": "statistics"
+    },
+    {
+      "path": "tbp_rmse_table.md",
+      "title": "Compact percent-RMSE table by TBP and phase count",
+      "kind": "file"
+    },
+    {
+      "path": "tbp_rmse_table.tex",
+      "title": "Copy-ready LaTeX: annotated percent-RMSE table",
+      "kind": "file"
+    }
   ],
   "report": {
-    "title": "Batch-resolved phantom accuracy and MAPE",
-    "results": ["method_comparisons.csv", "tbp_contrasts.csv", "tbp_method_errors.csv", "tbp_test_methods.json", "tbp_mape_comparisons.csv"]
+    "title": "Batch-resolved phantom accuracy, MAPE, and percent RMSE",
+    "results": [
+      "method_comparisons.csv",
+      "tbp_contrasts.csv",
+      "tbp_method_errors.csv",
+      "tbp_test_methods.json",
+      "tbp_mape_comparisons.csv",
+      "tbp_rmse_comparisons.csv"
+    ]
   },
-  "timeoutSeconds": 21600
+  "timeoutSeconds": 21600,
+  "autoRun": true
 }
