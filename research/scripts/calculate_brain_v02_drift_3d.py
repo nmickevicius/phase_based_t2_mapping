@@ -79,9 +79,13 @@ def calibrate(combined, coords, folds, timing):
     return sign, scores, details['linear_drift_folds']
 
 
-def fit_volume(combined, coords, folds, timing, sign, drift_records, *, apply_drift=True):
+def fit_volume(combined, coords, folds, timing, sign, drift_records, *, apply_drift=True,
+               include_varpro=False, varpro_only=False):
     shape = combined.shape[1:]
-    volumes = {key: np.full(shape, np.nan, np.float32) for key in MAPS}
+    names = () if varpro_only else MAPS
+    if include_varpro or varpro_only:
+        names += ('varpro4',)
+    volumes = {key: np.full(shape, np.nan, np.float32) for key in names}
     spans, times = timing
     rel = (times - times[PAIR].mean()) / spans[-1, 1]
     schedule = np.column_stack((-RF, rel))
@@ -101,15 +105,28 @@ def fit_volume(combined, coords, folds, timing, sign, drift_records, *, apply_dr
             angles = angles[valid]
             calibration, _ = profile(angles[:, other], initial[valid], schedule[other], slope)
             theta, e2 = calibration[:, 0], calibration[:, 1]
-            reference, _ = profile(angles, e2 * np.exp(1j * theta), schedule, slope)
-            volumes['reference12'][loc] = t2_ms(reference[:, 1])
+            if not varpro_only:
+                reference, _ = profile(angles, e2 * np.exp(1j * theta), schedule, slope)
+                volumes['reference12'][loc] = t2_ms(reference[:, 1])
             if apply_drift:
                 phase = theta[:, None] - RF[FOUR]
                 moving = 1 - e2[:, None] * np.exp(1j * (phase + slope * rel[FOUR]))
                 static = 1 - e2[:, None] * np.exp(1j * phase)
-                four_angles = wrap(angles[:, FOUR] - np.angle(moving * static.conj()))
+                phase_adjustment = np.angle(moving * static.conj())
+                four_angles = wrap(angles[:, FOUR] - phase_adjustment)
             else:
                 four_angles = wrap(angles[:, FOUR])
+            if 'varpro4' in volumes:
+                profiles = combined[(slice(None), *loc)][FOUR].astype(np.complex128)
+                if sign < 0:
+                    profiles = profiles.conj()
+                if apply_drift:
+                    profiles *= np.exp(-1j * phase_adjustment.T)
+                varpro = maps.fit_t2(torch.from_numpy(profiles[:, None, :].copy()), scan4,
+                                     methods=('varpro',), max_t2_ms=MAX_T2_MS)['varpro']
+                volumes['varpro4'][loc] = varpro.t2_ms.numpy().ravel()
+            if varpro_only:
+                continue
             four = maps.fit_phase(torch.from_numpy(four_angles.T[:, None, :].copy()), scan4,
                                   max_t2_ms=MAX_T2_MS)
             volumes['phase4'][loc] = four.t2_ms.numpy().ravel()
@@ -363,8 +380,15 @@ def main():
                     limitations='Contrast and geometry proxies are not anatomical segmentation. Class agreement and footprint clearance cannot exclude white matter, CSF or subvoxel mixing; all tissue labels are provisional. T2-targeted selection on the reference narrows its range and precludes interpreting agreement as whole-tissue performance. Reference SD measures spatial homogeneity, not test–retest stability. Reference shares data and drift calibration. Within-ROI SD is not measurement-noise SD.')
     del volumes
     selected_slices = np.logical_or.reduce([coords[:, plane['axis']] == plane['index'] for plane in planes])
-    no_drift = fit_volume(combined, coords[selected_slices], folds[selected_slices], timing, sign, drift,
-                          apply_drift=False)
+    display_coords, display_folds = coords[selected_slices], folds[selected_slices]
+    corrected_varpro = fit_volume(combined, display_coords, display_folds, timing, sign, drift,
+                                 varpro_only=True)['varpro4']
+    for plane in planes:
+        export[f'varpro4_{plane["name"]}'] = np.take(corrected_varpro, plane['index'], axis=plane['axis'])
+    corrected_varpro_voxels = int(np.isfinite(corrected_varpro).sum())
+    del corrected_varpro
+    no_drift = fit_volume(combined, display_coords, display_folds, timing, sign, drift,
+                          apply_drift=False, include_varpro=True)
     del combined
     for plane in planes:
         for name, volume in no_drift.items():
@@ -372,6 +396,14 @@ def main():
     metadata['no_drift_comparison'] = dict(slope_deg=0., fitted_foreground_voxels=int(selected_slices.sum()),
                                           reference='N=12 refitted without linear drift correction',
                                           known_theta='Complementary-cycle theta refitted with slope fixed to zero')
+    metadata['varpro4_comparison'] = dict(
+        phase_indices=FOUR.tolist(), rf_degrees=np.rad2deg(RF[FOUR]).tolist(),
+        method='Vendored complex VARPRO on the same four reconstructed cycles as N=4 Phase-based',
+        scope='Display-plane foreground only, with the original phase-profile eligibility and fit ceiling',
+        phase_adjustment='No-drift fits use the unadjusted complex signals in the calibrated scanner phase convention. Drift-corrected fits use the same phase-only midpoint rotation as the phase-based fit and retain measured magnitudes; the rotation uses complementary-cycle calibration.',
+        corrected_finite_voxels=corrected_varpro_voxels,
+        no_drift_finite_voxels=int(np.isfinite(no_drift['varpro4']).sum()),
+    )
     metadata_json = json.dumps(metadata, indent=2, allow_nan=False, default=metadata_scalar) + '\n'
     np.savez_compressed(out / 'vol02-3d-planes.npz', **export)
     (out / 'vol02-3d-metadata.json').write_text(metadata_json)

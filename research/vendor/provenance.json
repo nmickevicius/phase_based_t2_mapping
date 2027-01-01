@@ -463,6 +463,18 @@
         }
       ],
       "adaptation": "Project-specific unbinned Vol02 wrapper: common whitening from aligned NOI, shared validated delay operators, and per-scan gradient QC. No upstream application execution."
+    },
+    {
+      "target": "research/vendor/phase_tv3d.py",
+      "origins": [
+        {
+          "resource": "user-supplied-chat",
+          "path": "phase_tv3d.py",
+          "version": "Unversioned pasted function; hash identifies the vendored excerpt",
+          "sha256": "a4c406c7a8edbfb36bb0380af8138b290ee860bcb7d354da71bce3c01664f937"
+        }
+      ],
+      "adaptation": "Retain the supplied imports and solver; omit the standalone synthetic demonstration."
     }
   ]
 }
