@@ -475,6 +475,24 @@
         }
       ],
       "adaptation": "Retain the supplied imports and solver; omit the standalone synthetic demonstration."
+    },
+    {
+      "target": "research/scripts/vol02_hdbet.py",
+      "origins": [
+        {
+          "resource": "hd-bet-upstream",
+          "path": "HD_BET/hd_bet_prediction.py",
+          "version": "HD-BET 2.0.1 (Apache-2.0)",
+          "sha256": "c29b81d45bd980a9d944fdb105820a91f6a175e8a591b31853258d8379a0fa71"
+        },
+        {
+          "resource": "hd-bet-weights",
+          "path": "release_v1.5.0.zip",
+          "version": "HD-BET 2.0 checkpoint; Zenodo DOI 10.5281/zenodo.14445620 (CC BY 4.0)",
+          "sha256": "125c40e2a19acd8827a42a0e922c6140ed5518e20ff7ccfadc0ebdf32e17dfc8"
+        }
+      ],
+      "adaptation": "Project-owned adapter reproduces upstream predictor settings with CPU serial execution and validates the model archive and output grid. Uses the packaged nnU-Net inference implementation."
     }
   ]
 }

@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "title": "Vol02: No-drift TV vs. VARPRO, linear T2 to 150 ms",
+  "goal": "Replot the three-plane no-drift TV-vs-VARPRO figure from run f4c8ede7-82af-4a5d-8945-d229dd3057d8 with inferno and viridis T2 maps.",
+  "method": "Use the original raw Vol02 reconstruction, no-drift fitting, 3D phase TV and scout plane selection. Reuse verified calculations when available. The two displays use identical maps and geometry with a linear 0–150 ms T2 scale; values above 150 ms saturate only in the display. Keep paired finite method-minus-N=4 VARPRO panels on their original −50 to +50 ms RdBu_r scale. Do not run HD-BET or produce other result artifacts.",
+  "script": "research/scripts/render_brain_v02_tv_linear150.py",
+  "inputs": [
+    {
+      "name": "planes"
+    },
+    {
+      "name": "metadata"
+    }
+  ],
+  "reproduction": {
+    "script": "research/scripts/calculate_brain_v02_tv_linear150.py",
+    "sources": [
+      "research/scripts/calculate_brain_v02_tv_linear150.py",
+      "research/scripts/calculate_brain_v02_drift_3d_rmse.py",
+      "research/scripts/calculate_brain_v02_drift_3d.py",
+      "research/scripts/vol02_3d_roi_constraints.py",
+      "research/scripts/vol02_volume_recon.py",
+      "research/scripts/calculate_brain_v02_drift_composite.py",
+      "research/scripts/calculate_brain_v02_drift_exploratory.py",
+      "research/scripts/calculate_brain_v02_linear_drift.py",
+      "research/scripts/calculate_brain_v02_roi_phase.py",
+      "research/scripts/calculate_brain_v02_dual_diagnosis.py",
+      "research/scripts/calculate_brain_v02_roi_comparison.py",
+      "research/scripts/calculate_brain_v02_slice96.py",
+      "research/scripts/calculate_brain_v01_coils.py",
+      "research/scripts/calculate_brain_v02_coils.py",
+      "research/vendor/__init__.py",
+      "research/vendor/config.py",
+      "research/vendor/dual.py",
+      "research/vendor/gibbs.py",
+      "research/vendor/numerics.py",
+      "research/vendor/phase.py",
+      "research/vendor/phase_drift.py",
+      "research/vendor/scan.py",
+      "research/vendor/batchfit/__init__.py",
+      "research/vendor/batchfit/_initialization.py",
+      "research/vendor/batchfit/_numerics.py",
+      "research/vendor/batchfit/_optimization.py",
+      "research/vendor/batchfit/config.py",
+      "research/vendor/batchfit/configurations.py",
+      "research/vendor/batchfit/maps.py",
+      "research/vendor/batchfit/methods/__init__.py",
+      "research/vendor/batchfit/methods/celf.py",
+      "research/vendor/batchfit/methods/lore_gn.py",
+      "research/vendor/batchfit/methods/miracle.py",
+      "research/vendor/batchfit/methods/oracle.py",
+      "research/vendor/batchfit/methods/phase.py",
+      "research/vendor/batchfit/methods/planet.py",
+      "research/vendor/batchfit/methods/svnn.py",
+      "research/vendor/batchfit/methods/varpro.py",
+      "research/vendor/batchfit/signal.py",
+      "research/vendor/batchfit/pooled_svnn.py",
+      "research/scripts/vol02_tv_phase_contrast.py",
+      "research/vendor/phase_tv3d.py",
+      "research/scripts/calculate_vol02_rss.py",
+      "research/scripts/vol02_mask_grid.py",
+      "research/scripts/vol02_hdbet.py"
+    ],
+    "inputs": [
+      {
+        "name": "observations",
+        "resource": "pole-to-pole-bssfp-data",
+        "path": "V02_Scan04_Cartesian_nPCs12_DH1000_TR5_965BW_TA20min.dat",
+        "role": "raw"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "planes",
+        "path": "vol02-3d-planes.npz"
+      },
+      {
+        "name": "metadata",
+        "path": "vol02-3d-metadata.json"
+      }
+    ]
+  },
+  "outputs": [
+    {
+      "path": "vol02-3d-drift-n2-differences-vs-varpro4-no-drift-tv-linear150-inferno.png",
+      "title": "Vol02 no-drift TV vs. VARPRO: linear T2 0–150 ms (inferno)",
+      "kind": "figure",
+      "widthInches": 17.85,
+      "heightInches": 7.5
+    },
+    {
+      "path": "vol02-3d-drift-n2-differences-vs-varpro4-no-drift-tv-linear150-inferno.pdf",
+      "title": "Vol02 no-drift TV vs. VARPRO: linear T2 0–150 ms (inferno)",
+      "kind": "figure",
+      "widthInches": 17.85,
+      "heightInches": 7.5
+    },
+    {
+      "path": "vol02-3d-drift-n2-differences-vs-varpro4-no-drift-tv-linear150-viridis.png",
+      "title": "Vol02 no-drift TV vs. VARPRO: linear T2 0–150 ms (viridis)",
+      "kind": "figure",
+      "widthInches": 17.85,
+      "heightInches": 7.5
+    },
+    {
+      "path": "vol02-3d-drift-n2-differences-vs-varpro4-no-drift-tv-linear150-viridis.pdf",
+      "title": "Vol02 no-drift TV vs. VARPRO: linear T2 0–150 ms (viridis)",
+      "kind": "figure",
+      "widthInches": 17.85,
+      "heightInches": 7.5
+    }
+  ],
+  "timeoutSeconds": 14400,
+  "autoRun": false
+}

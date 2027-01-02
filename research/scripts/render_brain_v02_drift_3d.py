@@ -143,6 +143,67 @@ def render_difference_figure(run, arrays, specs, spacing, limits, t2_cmap, t2_no
                 plane_voxel_counts=counts)
 
 
+def render_brain_agreement(run, specs, spacing):
+    from matplotlib import pyplot as plt
+
+    labels = (('phase4', 'N=4 Phase-based'), ('dual_zero', r'N=2 ($\theta=0$)'),
+              ('dual_known', r'N=2 (Known $\theta$)'))
+    with np.load(run.inputs['brain-agreement'], allow_pickle=False) as arrays:
+        info = json.loads(arrays['metadata'].item())
+        if info['planes'] != specs:
+            raise ValueError('HD-BET and T2 slice indices differ')
+        figure, axes = plt.subplots(3, 3, figsize=(11, 9), layout='constrained')
+        for row, spec in enumerate(specs):
+            name = spec['name']
+            rss, mask = arrays[f'rss_{name}'], arrays[f'mask_{name}']
+            dims, flip = DISPLAY[name]
+            aspect = spacing[dims[0]] / spacing[dims[1]]
+            panels = (rss, mask, np.where(mask, rss, 0))
+            for column, (panel, title) in enumerate(zip(panels, ('Unmasked RSS', 'HD-BET mask', 'Masked RSS'), strict=True)):
+                axis = axes[row, column]
+                axis.imshow(panel[::-1] if flip else panel, origin='upper', cmap='gray', vmin=0,
+                            vmax=1 if column == 1 else info['rss_display_max'],
+                            aspect=aspect, interpolation='nearest')
+                axis.set(xticks=[], yticks=[])
+                if row == 0:
+                    axis.set_title(title, fontsize=17)
+                if column == 0:
+                    axis.set_ylabel(f"{name.title()} · slice {spec['index']}", fontsize=15)
+        run.export(figure, 'vol02-hdbet-mask-rss-qc')
+
+        extent = max(1., *(float(np.max(np.abs(arrays[key]))) for key, _ in labels))
+        edges = np.linspace(-extent, extent, 162)
+        metrics = []
+        for key, _ in labels:
+            values = arrays[key]
+            counts, _ = np.histogram(values, bins=edges)
+            metrics.append(dict(method=key, n=int(values.size), mean_bias_ms=float(np.mean(values)),
+                                median_bias_ms=float(np.median(values)),
+                                rmse_ms=float(np.sqrt(np.mean(values**2))),
+                                histogram_counts=counts.tolist()))
+    for annotated in (False, True):
+        figure, axes = plt.subplots(1, 3, figsize=(14, 4.2), sharex=True, sharey=True, layout='constrained')
+        for axis, (_, label), metric in zip(axes, labels, metrics, strict=True):
+            axis.stairs(metric['histogram_counts'], edges, fill=True, color='#3978a7')
+            axis.axvline(0, color='black', linestyle='--', linewidth=1)
+            axis.set_title(label, fontsize=18)
+            axis.set_xlabel(r'$\Delta T_2$ vs. N=4 VARPRO (ms)', fontsize=15)
+            axis.set_xlim(edges[0], edges[-1])
+            axis.tick_params(labelsize=13)
+            if annotated:
+                axis.text(.98, .97, f"Mean bias  {metric['mean_bias_ms']:+.2f} ms\n"
+                          f"Median bias  {metric['median_bias_ms']:+.2f} ms\n"
+                          f"RMSE  {metric['rmse_ms']:.2f} ms", transform=axis.transAxes,
+                          ha='right', va='top', fontsize=12,
+                          bbox=dict(facecolor='white', edgecolor='.8', alpha=.95, pad=4))
+        axes[0].set_ylabel('Voxels per bin', fontsize=15)
+        suffix = '-annotated' if annotated else ''
+        run.export(figure, f'vol02-hdbet-difference-histograms{suffix}')
+    info.update(methods=metrics, histogram_bin_edges_ms=edges.tolist(),
+                interpretation='Descriptive within-scan agreement with a fitted reference, not accuracy or inference.')
+    (run.output / 'vol02-hdbet-agreement.json').write_text(json.dumps(info, indent=2, allow_nan=False) + '\n')
+
+
 def main():
     run = FigureRun()
     from matplotlib import pyplot as plt
@@ -270,6 +331,8 @@ def main():
         json.dumps(info['rmse_vs_varpro4'], indent=2, allow_nan=False) + '\n')
     (run.output / f'{STEM}-tv-rmse.json').write_text(
         json.dumps(info['tv_comparison'], indent=2, allow_nan=False) + '\n')
+
+    render_brain_agreement(run, plane_specs, spacing)
 
 
 if __name__ == '__main__':

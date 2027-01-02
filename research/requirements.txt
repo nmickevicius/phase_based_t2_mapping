@@ -8,3 +8,6 @@ scikit-image==0.24.0
 twixtools==0.24
 tqdm==4.67.1
 pypulseq==1.4.2.post1
+nibabel==5.3.2
+nnunetv2==2.9.2
+SimpleITK==2.5.3

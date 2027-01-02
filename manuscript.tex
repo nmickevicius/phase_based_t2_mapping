@@ -148,7 +148,7 @@ The general approach above for phase-based $T_2$ mapping with pc-bSSFP is flexib
 \end{align}
 The phase difference between these two signals is given by $\Delta = \arg ( s_+ s_-^* )$. With known off-resonance accumulation per TR, the expression below can be used to estimate $T_2$, as derived in the Appendix.
 \begin{equation}
-  T_2 = \frac{TR}{\mathrm{asinh}\left(\cos\theta \cot \Delta\right)}
+  T_2 = \frac{TR}{\sinh^{-1}\left(\cos\theta \cot \Delta\right)}
 \end{equation} 
 While this estimator is remarkably simple, it loses sensitivity to $T_2$ as $\cos\theta$ approaches zero. The phase difference $\Delta$ becomes less responsive to changes in $T_2$, making the estimate more sensitive to phase noise (Figure \ref{fig:dual_pc_sensitivity}). When $\cos\theta=0$, $\Delta$ is zero for all $T_2$ values, so even exact knowledge of $\theta$ does not allow $T_2$ to be recovered from the phase difference. The general method above avoids this by using at least three distinct phase cycles.
 
@@ -291,15 +291,19 @@ $^{\dagger}$Phase-based RMSE is lower at adjusted $p<0.05$. ---, no test; N/A, n
 
 In the in vivo 3D brain data (Figure~\ref{fig:dual_pc_3d_brain}), the uncorrected dual-phase-cycle method ($N=2$) underestimated $T_2$ in regions with stronger off-resonance. Correcting for the spatially varying off-resonance phase $\theta$ improved the uniformity of the $N=2$ map, which visually resembled the $N=4$ map where both yielded physically viable estimates. Voxels farther from isocenter were masked in the $N=2$ map where the off-resonance frequency approached $\Delta f = \pm 1/(4\cdot TR)$ ($\theta = \pm\pi/2$), making $T_2$ estimation unreliable. The in vivo $N=2$ $T_2$ maps generated from phase images without TV denoising can be seen in Figure~\ref{fig:dual_pc_3d_brain_no_tv}.
 
+% \begin{figure}[h]
+% \includegraphics[width=\linewidth]{figures/research/05a0f939-fdbb-47f8-8b82-78db4b834828-vol02-3d-drift-n2-differences-vs-varpro4-no-drift-tv.png}
+% \caption{In vivo performance of the rapid phase-based $T_2$ mapping methods. A reference rapid $N=4$ $T_2$ map was generated using the VARPRO technique and is shown along with the $N=4$ phase-based map, $N=2$ map while ignoring spatially varying off-resonance, and $N=2$ while including off-resonance phase correction. Note that the $T_2$ maps are displayed with a logrithmic color scale to better distinguish between tissue types while the difference maps are on a linear color scale.  }
+% \label{fig:dual_pc_3d_brain}
+% \end{figure}
+
 \begin{figure}[h]
-% \includegraphics[width=\linewidth]{figures/research/4e617abe-9923-4a9d-ae02-f40c1114f78f-vol02_slice96_dual_pc_corrected_roi.png}
-% \includegraphics[width=\linewidth]{figures/research/1d35609b-dce6-449b-8a92-137c26a8fdf5-vol02-slice96-drift-n2.png}
-% \includegraphics[width=\linewidth]{figures/research/3b348bd2-4197-4327-8081-6c79ef507492-vol02-3d-drift-n2-differences-no-drift.png}
-% \includegraphics[width=\linewidth]{figures/research/37be465c-c194-49cd-be16-49401d206616-vol02-3d-drift-n2-differences-no-drift-log500.png}
-\includegraphics[width=\linewidth]{figures/research/05a0f939-fdbb-47f8-8b82-78db4b834828-vol02-3d-drift-n2-differences-vs-varpro4-no-drift-tv.png}
-\caption{In vivo performance of the rapid phase-based $T_2$ mapping methods. A reference rapid $N=4$ $T_2$ map was generated using the VARPRO technique and is shown along with the $N=4$ phase-based map, $N=2$ map while ignoring spatially varying off-resonance, and $N=2$ while including off-resonance phase correction. Note that the $T_2$ maps are displayed with a logrithmic color scale to better distinguish between tissue types while the difference maps are on a linear color scale.  }
+\includegraphics[width=\linewidth]{figures/research/6ffdcb80-066d-45c5-8585-88cc2dedc668-vol02-3d-drift-n2-differences-vs-varpro4-no-drift-tv-linear150-viridis.png}
+\caption{In vivo performance of the rapid phase-based $T_2$ mapping methods. A reference rapid $N=4$ $T_2$ map was generated using the VARPRO technique and is shown along with the $N=4$ phase-based map, $N=2$ map while ignoring spatially varying off-resonance, and $N=2$ while including off-resonance phase correction. }
 \label{fig:dual_pc_3d_brain}
 \end{figure}
+
+
 
 
 \section{Discussion} 
@@ -399,8 +403,8 @@ Substituting (\ref{eq:sinh}) into (\ref{eq:tan_delta}) and rearranging:
 Solving for $T_2$ yields
 \begin{equation}
     T_2
-    =\frac{TR}{\mathrm{asinh}\left(
-        \cos\theta\ \cot\Delta
+    =\frac{TR}{\sinh^{-1}\left(
+        \cos\theta \cot\Delta
     \right)}.
 \end{equation}
 
@@ -442,7 +446,7 @@ Solving for $T_2$ yields
 % \includegraphics[width=\linewidth]{figures/research/3b348bd2-4197-4327-8081-6c79ef507492-vol02-3d-drift-n2-differences-no-drift.png}
 % \includegraphics[width=\linewidth]{figures/research/37be465c-c194-49cd-be16-49401d206616-vol02-3d-drift-n2-differences-no-drift-log500.png}
 \includegraphics[width=\linewidth]{figures/research/f4c8ede7-82af-4a5d-8945-d229dd3057d8-vol02-3d-drift-n2-differences-vs-varpro4-no-drift.png}
-\caption{In vivo performance of the rapid phase-based $T_2$ mapping methods. Here, no TV denoising of the phase images used for the $N=2$ fits was used. A reference rapid $N=4$ $T_2$ map was generated using the VARPRO technique and is shown along with the $N=4$ phase-based map, $N=2$ map while ignoring spatially varying off-resonance, and $N=2$ while including off-resonance phase correction. Note that the $T_2$ maps are displayed with a logrithmic color scale to better distinguish between tissue types while the difference maps are on a linear color scale.  }
+\caption{In vivo performance of the rapid phase-based $T_2$ mapping methods. Here, no TV denoising of the phase images used for the $N=2$ fits. A reference rapid $N=4$ $T_2$ map was generated using the VARPRO technique and is shown along with the $N=4$ phase-based map, $N=2$ map while ignoring spatially varying off-resonance, and $N=2$ while including off-resonance phase correction. Note that the $T_2$ maps are displayed with a logrithmic color scale to better distinguish between tissue types while the difference maps are on a linear color scale.  }
 \label{fig:dual_pc_3d_brain_no_tv}
 \end{figure}
 

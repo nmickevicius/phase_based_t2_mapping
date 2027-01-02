@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "title": "Vol02 raw RSS magnitude preparation for HD-BET",
+  "goal": "Prepare the true coil RSS input to offline HD-BET; this stage does not perform skull stripping or T2 comparisons.",
+  "method": "Read the verified Scan04 Cartesian raw acquisition. Reconstruct each receiver independently on the existing superior-posterior-left grid. Compute root-sum-of-squares across coils in each phase cycle and use their RMS across all phase cycles as a single input contrast. Save the magnitude and grid metadata for later offline HD-BET integration. Export an axis-aligned RAS NIfTI by permuting and flipping axes without interpolation.",
+  "script": "research/scripts/export_vol02_rss.py",
+  "inputs": [
+    {
+      "name": "rss"
+    }
+  ],
+  "reproduction": {
+    "script": "research/scripts/calculate_vol02_rss.py",
+    "sources": [
+      "research/scripts/calculate_vol02_rss.py",
+      "research/scripts/vol02_volume_recon.py",
+      "research/scripts/calculate_brain_v01_coils.py",
+      "research/scripts/calculate_brain_v02_coils.py"
+    ],
+    "inputs": [
+      {
+        "name": "observations",
+        "resource": "pole-to-pole-bssfp-data",
+        "path": "V02_Scan04_Cartesian_nPCs12_DH1000_TR5_965BW_TA20min.dat",
+        "role": "raw"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "rss",
+        "path": "vol02-rss-input.npz"
+      }
+    ]
+  },
+  "outputs": [
+    {
+      "path": "vol02-rss-input.npz",
+      "title": "Raw-reconstructed RSS magnitude and patient-grid metadata",
+      "kind": "file"
+    },
+    {
+      "path": "vol02-rss-input.nii.gz",
+      "title": "Vol02 RSS NIfTI for external HD-BET",
+      "kind": "file"
+    }
+  ],
+  "timeoutSeconds": 3600,
+  "autoRun": true
+}

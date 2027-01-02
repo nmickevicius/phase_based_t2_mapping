@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "title": "Vol02 three-plane HD-BET mask and RSS quality check",
+  "goal": "Inspect an existing Vol02 HD-BET mask alongside the masked and unmasked RSS input in axial, sagittal, and coronal planes.",
+  "method": "Reconstruct coil RSS from raw Scan04. Render the reconstructed RSS alongside the declared external HD-BET mask; inference is not part of this recipe. Verify matching NIfTI grids and binary labels. Choose the mask’s voxel-count median index on each anatomical axis and show the masked and unmasked RSS with the same intensity window.",
+  "script": "research/scripts/render_vol02_mask_qc.py",
+  "inputs": [
+    {
+      "name": "rss"
+    },
+    {
+      "name": "brain-mask"
+    }
+  ],
+  "timeoutSeconds": 3600,
+  "autoRun": false,
+  "reproduction": {
+    "script": "research/scripts/calculate_vol02_mask_qc.py",
+    "sources": [
+      "research/scripts/calculate_vol02_mask_qc.py",
+      "research/scripts/calculate_vol02_rss.py",
+      "research/scripts/vol02_volume_recon.py",
+      "research/scripts/calculate_brain_v01_coils.py",
+      "research/scripts/calculate_brain_v02_coils.py",
+      "research/scripts/vol02_mask_grid.py"
+    ],
+    "inputs": [
+      {
+        "name": "observations",
+        "resource": "pole-to-pole-bssfp-data",
+        "path": "V02_Scan04_Cartesian_nPCs12_DH1000_TR5_965BW_TA20min.dat",
+        "role": "raw"
+      },
+      {
+        "name": "brain-mask",
+        "resource": "vol02",
+        "path": "vol02-hdbet_bet.nii.gz",
+        "role": "reference"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "rss",
+        "path": "vol02-rss-input.nii.gz"
+      }
+    ]
+  },
+  "outputs": [
+    {
+      "path": "vol02-hdbet-mask-rss-qc.png",
+      "title": "Unmasked RSS, HD-BET mask, and masked RSS in three planes",
+      "kind": "figure",
+      "widthInches": 9,
+      "heightInches": 9
+    },
+    {
+      "path": "vol02-hdbet-mask-rss-qc.pdf",
+      "title": "Unmasked RSS, HD-BET mask, and masked RSS in three planes",
+      "kind": "figure",
+      "widthInches": 9,
+      "heightInches": 9
+    }
+  ]
+}

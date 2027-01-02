@@ -93,7 +93,38 @@ def tv_reference_summaries(volumes, coords):
             for key in ('reference12', 'varpro4')}
 
 
-def main():
+def save_brain_agreement(out, brain, rss, planes, estimates):
+    from vol02_hdbet import WEIGHTS_SHA256
+
+    methods = ('phase4', 'dual_zero', 'dual_known')
+    reference = estimates['varpro4']
+    valid = {key: np.isfinite(estimates[key]) for key in ('varpro4', *methods)}
+    support = brain & np.logical_and.reduce(tuple(valid.values()))
+    if not support.any():
+        raise ValueError('No voxels in the HD-BET mask have all four finite estimates')
+    standard = reference[support].astype(np.float64)
+    arrays = {key: estimates[key][support].astype(np.float64) - standard for key in methods}
+    for plane in planes:
+        name, index, axis = plane['name'], plane['index'], plane['axis']
+        arrays[f'mask_{name}'] = np.take(brain, index, axis=axis)
+        arrays[f'rss_{name}'] = np.take(rss, index, axis=axis)
+    context = dict(
+        reference='N=4 VARPRO', sign='Phase-based minus N=4 VARPRO (ms)',
+        scope='No-drift, non-TV fits; common finite support inside the HD-BET mask; no additional range cutoff.',
+        theta='Known theta is estimated from complementary cycles, not independently measured.',
+        mask_provenance='Fresh HD-BET inference on the reconstructed coil-and-phase-cycle RSS grid; no test-time mirroring.',
+        hd_bet_checkpoint_sha256=WEIGHTS_SHA256,
+        brain_mask_voxels=int(brain.sum()), common_voxels=int(support.sum()),
+        excluded_voxels=int(np.count_nonzero(brain & ~support)),
+        nonfinite_within_brain={key: int(np.count_nonzero(brain & ~keep)) for key, keep in valid.items()},
+        rss_display_max=float(np.percentile(rss[brain & (rss > 0)], 99)),
+        planes=planes,
+    )
+    np.savez_compressed(out / 'vol02-brain-agreement.npz', **arrays,
+                        metadata=np.array(json.dumps(context, default=metadata_scalar, allow_nan=False)))
+
+
+def main(*, include_brain_agreement=True):
     torch.set_num_threads(1)
     inputs = {name: Path(path) for name, path in json.loads(os.environ["STILLTEX_INPUTS"]).items()}
     raw = inputs["observations"]
@@ -101,6 +132,16 @@ def main():
     combined, geometry, timing = combine(raw)
     spacing = np.array(geometry["spacing_mm"])
     mask = prep(combined)
+    if include_brain_agreement:
+        from calculate_vol02_rss import reconstruct_rss
+        from vol02_hdbet import extract_brain
+
+        rss, rss_geometry = reconstruct_rss(raw)
+        if (rss.shape != mask.shape or rss_geometry['axis_order'] != geometry['axis_order']
+                or not np.allclose(rss_geometry['spacing_mm'], spacing, rtol=0, atol=1e-6)):
+            raise ValueError('RSS and T2 grids differ')
+        brain = extract_brain(rss, rss_geometry, inputs['hd-bet-weights'], out)
+        print(f'HD-BET: {int(brain.sum()):,} voxels on the reconstructed RSS grid', flush=True)
     signal_core, raw_core = raw_signal_screen(combined, mask, spacing)
     tissue_labels, compact_masks, segmentation = provisional_brain_labels(combined, mask, spacing, RF)
     coords = np.argwhere(mask)
@@ -220,6 +261,8 @@ def main():
         corrected_finite_voxels=corrected_varpro_voxels,
         no_drift_finite_voxels=int(np.isfinite(no_drift['varpro4']).sum()),
     )
+    if include_brain_agreement:
+        save_brain_agreement(out, brain, rss, planes, no_drift)
     metadata_json = json.dumps(metadata, indent=2, allow_nan=False, default=metadata_scalar) + '\n'
     np.savez_compressed(out / 'vol02-3d-planes.npz', **export)
     (out / 'vol02-3d-metadata.json').write_text(metadata_json)

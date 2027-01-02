@@ -2,7 +2,7 @@
   "version": 1,
   "title": "Vol02 brain: radiological 3D drift-corrected N=2 comparison",
   "goal": "Find nonoverlapping new Vol02 ROI candidates near N=12 reference T2 of 45 ms for white matter-like tissue and 75 ms for cortical gray matter-like tissue; these are provisional contrast labels. Compare the N=2 and N=4 fits using volumetric percent RMSE relative to N=12. Compare the three phase-based fits directly with N=4 VARPRO. Evaluate 3D TV phase-contrast denoising before N=2 inversion.",
-  "method": "Reconstruct the complete raw Cartesian volumes with a two-pass, RAM-only complex coil combination. Verify MDH geometry and use a common patient-axis grid. Apply previous axial-plane complex Gibbs preprocessing throughout the volume. Fit sampled spatially cross-fitted drift from the ten complementary cycles, fit the N=12 reference nonlinearly with the slope fixed, and fit N=4 and both N=2 variants to midpoint-adjusted phases. Screen local RMS heterogeneity separately on two alternating phase-cycle subsets. Erode by voxel footprint clearance from the rejected signal mask; require stable spatial reference T2 (all voxels 30–150 ms, SD at most 5 ms). Use ordered log-RMS mixtures on both alternating-cycle subsets at two bias-smoothing scales; require separable fits and unanimous high model-membership scores. Use interior and peripheral geometry to screen provisional tissue classes. Each sampled voxel footprint must clear rejected or different classes by more than 0.5 mm. Pick up to four 2-mm spheres per class, 12 mm apart, requiring 80% paired coverage; Within tier and spatial stratum, rank by N=12 target deviation, reference homogeneity and paired coverage, not N=2 T2 values. Accept full N=12 ROI means within 10 ms of the requested tissue target. Replay the untargeted selector on the same raw reconstruction and exclude any new sphere overlapping those prior spheres. Prefer strict spheres; if a class has unfilled slots, use 1.5-mm compact spheres with at least three voxels, unanimous across both split images and both smoothing scales within disjoint brightness-rank intervals. Guard those spheres from foreground edges, extreme contrast and opposing ranks. Keep the split local RMS screen but omit its extra erosion for compact ROIs. Keep the reference and paired coverage requirements and distinguish compact exploratory candidates from strict candidates in the table and plot. Report any empty class. Report paired means and SD with 0–150-ms axes unless a measured mean requires expansion. Draw equal-width panels with matched physical aspect ratios. Recompute the original 40–120 ms scout selection on the same scan and offset its sagittal index four slices away from the grid center, retaining its axial and coronal indices. Use bundled Computer Modern font and mathtext without invoking LaTeX. Save only display planes and compact ROI and fit diagnostics, never full maps or coil images. Record all four contrast fits and tabulate sequential candidate losses through tissue-footprint clearance, signal and reference checks, paired coverage, and final selection. Add a separate three-plane figure with all five T2 estimates and signed method-minus-reference maps on paired finite voxels, using a common symmetric difference scale of +/-50 ms and recording display saturation counts. Add a matched zero-drift comparison on the same planes, refitting N=12 and complementary-cycle theta with the linear drift slope fixed to zero and using phase angles without midpoint drift adjustment for N=4 and N=2. Subtract the branch-specific N=12 reference and retain the same display limits. Render two additional zero-drift displays with T2 color scales of 5–500 ms (logarithmic) and 0–200 ms (linear); their signed difference maps retain the same scale and values. Add complex N=4 VARPRO on the same four cycles in both branches. Use unadjusted complex inputs for the no-drift fit and the phase-based midpoint phase rotation with unchanged measured magnitude for the drift-corrected fit. Show N=4 VARPRO and N=4 Phase-based separately and subtract each branch-specific N=12 reference on paired finite voxels. Only display planes are saved for VARPRO. Place VARPRO to the left of Phase-based in both sets of columns and enlarge the colorbar fonts. For each branch, normalize each signed voxelwise error by its paired N=12 value, then compute 100 times the root mean square of those normalized errors. Use the full signal foreground and select finite reference T2 from 30 to 200 ms inclusive. Exclude nonfinite fits and fits above 300 ms, with method-specific and common-support results and coverage. Fit VARPRO across the full signal foreground in each branch, without gating on N=12 T2. The cutoff does not change the display maps. Preserve the N=12 outputs. Add branch-specific three-plane figures with VARPRO, N=4 Phase-based, and both N=2 T2 maps, but no N=12 map. Show only the three signed phase-based-minus-VARPRO difference columns on finite pairs, keeping the existing color scales. Report voxelwise RMSE in ms and percent relative to the branch-specific VARPRO fit, with no N=12 eligibility gate. For the VARPRO comparison, apply the same 30–200 ms inclusive window to VARPRO and exclude nonfinite phase-based fits and those above 300 ms. Report pairwise and common-voxel coverage and errors. Apply the user-supplied wrapped 3D TV solver to the measured antipodal phase contrast within the calibration-eligible signal foreground, cropping to the foreground bounding box without tiling. Keep original cycle magnitudes for median-normalized precision weights, use patient-grid voxel spacing, and fix lambda=0.005 as a weaker-TV sensitivity trial following visual feedback on run 7ca2a996-9dee-42c1-8c27-fa072fda2443 (lambda=0.05), with unchanged eps=0.01 and maxiter=1200 and no tuning against the references. Use baseline phase convention and nuisance calibration; in the drift-corrected branch use the same midpoint rotation before denoising. Require optimizer convergence with unchanged tolerances and record objective, gradient infinity norm, evaluation count and phase-change diagnostics. Invert the TV phase contrast with both zero and estimated theta. Preserve all original figures and metrics, add two no-drift three-plane figures containing both TV N=2 fits, and compare original and TV fits with each reference in both branches using RMSE in ms and percent, same-voxel changes within theta strategy, all-four common support and retained coverage.",
+  "method": "Reconstruct the complete raw Cartesian volumes with a two-pass, RAM-only complex coil combination. Verify MDH geometry and use a common patient-axis grid. Apply previous axial-plane complex Gibbs preprocessing throughout the volume. Fit sampled spatially cross-fitted drift from the ten complementary cycles, fit the N=12 reference nonlinearly with the slope fixed, and fit N=4 and both N=2 variants to midpoint-adjusted phases. Screen local RMS heterogeneity separately on two alternating phase-cycle subsets. Erode by voxel footprint clearance from the rejected signal mask; require stable spatial reference T2 (all voxels 30–150 ms, SD at most 5 ms). Use ordered log-RMS mixtures on both alternating-cycle subsets at two bias-smoothing scales; require separable fits and unanimous high model-membership scores. Use interior and peripheral geometry to screen provisional tissue classes. Each sampled voxel footprint must clear rejected or different classes by more than 0.5 mm. Pick up to four 2-mm spheres per class, 12 mm apart, requiring 80% paired coverage; Within tier and spatial stratum, rank by N=12 target deviation, reference homogeneity and paired coverage, not N=2 T2 values. Accept full N=12 ROI means within 10 ms of the requested tissue target. Replay the untargeted selector on the same raw reconstruction and exclude any new sphere overlapping those prior spheres. Prefer strict spheres; if a class has unfilled slots, use 1.5-mm compact spheres with at least three voxels, unanimous across both split images and both smoothing scales within disjoint brightness-rank intervals. Guard those spheres from foreground edges, extreme contrast and opposing ranks. Keep the split local RMS screen but omit its extra erosion for compact ROIs. Keep the reference and paired coverage requirements and distinguish compact exploratory candidates from strict candidates in the table and plot. Report any empty class. Report paired means and SD with 0–150-ms axes unless a measured mean requires expansion. Draw equal-width panels with matched physical aspect ratios. Recompute the original 40–120 ms scout selection on the same scan and offset its sagittal index four slices away from the grid center, retaining its axial and coronal indices. Use bundled Computer Modern font and mathtext without invoking LaTeX. Save only display planes and compact ROI and fit diagnostics, never full maps or coil images. Record all four contrast fits and tabulate sequential candidate losses through tissue-footprint clearance, signal and reference checks, paired coverage, and final selection. Add a separate three-plane figure with all five T2 estimates and signed method-minus-reference maps on paired finite voxels, using a common symmetric difference scale of +/-50 ms and recording display saturation counts. Add a matched zero-drift comparison on the same planes, refitting N=12 and complementary-cycle theta with the linear drift slope fixed to zero and using phase angles without midpoint drift adjustment for N=4 and N=2. Subtract the branch-specific N=12 reference and retain the same display limits. Render two additional zero-drift displays with T2 color scales of 5–500 ms (logarithmic) and 0–200 ms (linear); their signed difference maps retain the same scale and values. Add complex N=4 VARPRO on the same four cycles in both branches. Use unadjusted complex inputs for the no-drift fit and the phase-based midpoint phase rotation with unchanged measured magnitude for the drift-corrected fit. Show N=4 VARPRO and N=4 Phase-based separately and subtract each branch-specific N=12 reference on paired finite voxels. Only display planes are saved for VARPRO. Place VARPRO to the left of Phase-based in both sets of columns and enlarge the colorbar fonts. For each branch, normalize each signed voxelwise error by its paired N=12 value, then compute 100 times the root mean square of those normalized errors. Use the full signal foreground and select finite reference T2 from 30 to 200 ms inclusive. Exclude nonfinite fits and fits above 300 ms, with method-specific and common-support results and coverage. Fit VARPRO across the full signal foreground in each branch, without gating on N=12 T2. The cutoff does not change the display maps. Preserve the N=12 outputs. Add branch-specific three-plane figures with VARPRO, N=4 Phase-based, and both N=2 T2 maps, but no N=12 map. Show only the three signed phase-based-minus-VARPRO difference columns on finite pairs, keeping the existing color scales. Report voxelwise RMSE in ms and percent relative to the branch-specific VARPRO fit, with no N=12 eligibility gate. For the VARPRO comparison, apply the same 30–200 ms inclusive window to VARPRO and exclude nonfinite phase-based fits and those above 300 ms. Report pairwise and common-voxel coverage and errors. Apply the user-supplied wrapped 3D TV solver to the measured antipodal phase contrast within the calibration-eligible signal foreground, cropping to the foreground bounding box without tiling. Keep original cycle magnitudes for median-normalized precision weights, use patient-grid voxel spacing, and fix lambda=0.005 as a weaker-TV sensitivity trial following visual feedback on run 7ca2a996-9dee-42c1-8c27-fa072fda2443 (lambda=0.05), with unchanged eps=0.01 and maxiter=1200 and no tuning against the references. Use baseline phase convention and nuisance calibration; in the drift-corrected branch use the same midpoint rotation before denoising. Require optimizer convergence with unchanged tolerances and record objective, gradient infinity norm, evaluation count and phase-change diagnostics. Invert the TV phase contrast with both zero and estimated theta. Preserve all original figures and metrics, add two no-drift three-plane figures containing both TV N=2 fits, and compare original and TV fits with each reference in both branches using RMSE in ms and percent, same-voxel changes within theta strategy, all-four common support and retained coverage. Brain-only agreement reconstructs coil RSS over all 12 phase cycles, runs fresh offline HD-BET with the declared official model archive, and compares the unchanged no-drift, non-TV fits on common finite brain voxels.",
   "script": "research/scripts/render_brain_v02_drift_3d.py",
   "inputs": [
     {
@@ -10,6 +10,9 @@
     },
     {
       "name": "metadata"
+    },
+    {
+      "name": "brain-agreement"
     }
   ],
   "reproduction": {
@@ -55,7 +58,10 @@
       "research/vendor/batchfit/signal.py",
       "research/vendor/batchfit/pooled_svnn.py",
       "research/scripts/vol02_tv_phase_contrast.py",
-      "research/vendor/phase_tv3d.py"
+      "research/vendor/phase_tv3d.py",
+      "research/scripts/calculate_vol02_rss.py",
+      "research/scripts/vol02_mask_grid.py",
+      "research/scripts/vol02_hdbet.py"
     ],
     "inputs": [
       {
@@ -63,6 +69,12 @@
         "resource": "pole-to-pole-bssfp-data",
         "path": "V02_Scan04_Cartesian_nPCs12_DH1000_TR5_965BW_TA20min.dat",
         "role": "raw"
+      },
+      {
+        "name": "hd-bet-weights",
+        "resource": "hd-bet-weights",
+        "path": "hd-bet-2.0-weights.zip",
+        "role": "reference"
       }
     ],
     "outputs": [
@@ -73,6 +85,10 @@
       {
         "name": "metadata",
         "path": "vol02-3d-metadata.json"
+      },
+      {
+        "name": "brain-agreement",
+        "path": "vol02-brain-agreement.npz"
       }
     ]
   },
@@ -231,6 +247,53 @@
     {
       "path": "vol02-3d-drift-n2-tv-rmse.json",
       "title": "Matched-voxel RMSE and coverage before and after 3D phase TV",
+      "kind": "statistics"
+    },
+    {
+      "path": "vol02-hdbet-mask-rss-qc.png",
+      "title": "HD-BET mask and RSS on the three T2 map planes",
+      "kind": "figure",
+      "widthInches": 11,
+      "heightInches": 9
+    },
+    {
+      "path": "vol02-hdbet-mask-rss-qc.pdf",
+      "title": "HD-BET mask and RSS on the three T2 map planes",
+      "kind": "figure",
+      "widthInches": 11,
+      "heightInches": 9
+    },
+    {
+      "path": "vol02-hdbet-difference-histograms.png",
+      "title": "Brain-masked signed T2 differences versus N=4 VARPRO",
+      "kind": "figure",
+      "widthInches": 14,
+      "heightInches": 4.2
+    },
+    {
+      "path": "vol02-hdbet-difference-histograms.pdf",
+      "title": "Brain-masked signed T2 differences versus N=4 VARPRO",
+      "kind": "figure",
+      "widthInches": 14,
+      "heightInches": 4.2
+    },
+    {
+      "path": "vol02-hdbet-difference-histograms-annotated.png",
+      "title": "Brain-masked signed T2 differences with bias and RMSE",
+      "kind": "figure",
+      "widthInches": 14,
+      "heightInches": 4.2
+    },
+    {
+      "path": "vol02-hdbet-difference-histograms-annotated.pdf",
+      "title": "Brain-masked signed T2 differences with bias and RMSE",
+      "kind": "figure",
+      "widthInches": 14,
+      "heightInches": 4.2
+    },
+    {
+      "path": "vol02-hdbet-agreement.json",
+      "title": "Brain-masked signed bias and RMSE versus N=4 VARPRO",
       "kind": "statistics"
     }
   ],
